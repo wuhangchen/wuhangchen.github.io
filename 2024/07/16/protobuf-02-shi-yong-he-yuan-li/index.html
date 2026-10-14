@@ -1,0 +1,1249 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="Protobuf 系列（二）：Protobuf 的使用和原理, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="简介什么是 Google Protocol Buffer？假如您在网上搜索，应该会得到类似这样的文字介绍：
+Google Protocol Buffer（简称 Protobuf）是 Google 公司内部的混合语言数据标准，目前已经正在使用">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Protobuf 系列（二）：Protobuf 的使用和原理 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+    <script>
+        var _hmt = _hmt || [];
+        (function () {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        (function(){
+        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+        document.write('<script src="' + src + '" id="sozz"><\/script>');
+        })();
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20261003.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        Protobuf 系列（二）：Protobuf 的使用和原理
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E7%A9%BA%E9%97%B4%E5%91%A8&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 阿尔忒弥斯1号月球火箭，39B发射台，肯尼迪航天中心，佛罗里达州，2022年6月15日 (© EVA MARIE UZCATEGUI/Getty Images)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/Protobuf/" target="_blank">
+                            <span class="chip bg-color">Protobuf</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                            Protobuf
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2024-07-16
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    5.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    22 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h2><p>什么是 Google Protocol Buffer？假如您在网上搜索，应该会得到类似这样的文字介绍：</p>
+<p>Google Protocol Buffer（简称 Protobuf）是 Google 公司内部的混合语言数据标准，目前已经正在使用的有超过 48,162 种报文格式定义和超过 12,183 个 .proto 文件。他们用于 RPC 系统和持续数据存储系统。</p>
+<p>Protocol Buffers 是一种轻便高效的结构化数据存储格式，可以用于结构化数据串行化，或者说序列化。它很适合做数据存储或 RPC 数据交换格式，可用于通讯协议、数据存储等领域的语言无关、平台无关、可扩展的序列化结构数据格式。目前提供了 C++、Java、Python 三种语言的 API。</p>
+<p>或许您和我一样，在第一次看完这些介绍后还是不明白 Protobuf 究竟是什么。那么，一个简单的例子应该比较有助于理解它。</p>
+<h2 id="一个简单的例子"><a href="#一个简单的例子" class="headerlink" title="一个简单的例子"></a>一个简单的例子</h2><h3 id="安装-Google-Protocol-Buffer"><a href="#安装-Google-Protocol-Buffer" class="headerlink" title="安装 Google Protocol Buffer"></a>安装 Google Protocol Buffer</h3><p>下载 Protobuf 的源代码，解压编译安装便可以使用它了。安装步骤如下所示：</p>
+<pre class="line-numbers language-bash"><code class="language-bash"><span class="token function">tar</span> -xzf protobuf-2.1.0.tar.gz
+<span class="token function">cd</span> protobuf-2.1.0
+./configure --prefix<span class="token operator">=</span><span class="token variable">$INSTALL_DIR</span>
+<span class="token function">make</span>
+<span class="token function">make</span> check
+<span class="token function">make</span> <span class="token function">install</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="关于简单例子的描述"><a href="#关于简单例子的描述" class="headerlink" title="关于简单例子的描述"></a>关于简单例子的描述</h3><p>我打算使用 Protobuf 和 C++ 开发一个十分简单的例子程序。该程序由两部分组成：第一部分被称为 Writer，第二部分叫做 Reader。Writer 负责将一些结构化的数据写入一个磁盘文件，Reader 则负责从该磁盘文件中读取结构化数据并打印到屏幕上。</p>
+<p>准备用于演示的结构化数据是 HelloWorld，它包含两个基本数据。</p>
+<h3 id="书写-proto-文件"><a href="#书写-proto-文件" class="headerlink" title="书写 .proto 文件"></a>书写 .proto 文件</h3><p>首先我们需要编写一个 proto 文件，定义我们程序中需要处理的结构化数据。在 protobuf 的术语中，结构化数据被称为 Message。proto 文件非常类似 Java 或者 C 语言的数据定义，例子应用中的 proto 文件内容如下：</p>
+<pre class="line-numbers language-protobuf"><code class="language-protobuf"><span class="token keyword">package</span> lm<span class="token punctuation">;</span>
+<span class="token keyword">message</span> helloworld <span class="token punctuation">{</span>
+  <span class="token builtin">required</span> <span class="token primitive symbol">int32</span>  id  <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// ID</span>
+  <span class="token builtin">required</span> <span class="token primitive symbol">string</span> str <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// str</span>
+  <span class="token builtin">optional</span> <span class="token primitive symbol">int32</span>  opt <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// optional field</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>一个比较好的习惯是认真对待 proto 文件的文件名，比如将命名规则定为 <code>packageName.MessageName.proto</code>。</p>
+<p>在上例中，package 名字叫做 lm，定义了一个消息 helloworld。该消息有三个成员：类型为 int32 的 id，类型为 string 的成员 str，以及一个可选的成员 opt——即消息中可以不包含该成员。</p>
+<h3 id="编译-proto-文件"><a href="#编译-proto-文件" class="headerlink" title="编译 .proto 文件"></a>编译 .proto 文件</h3><p>写好 proto 文件之后就可以用 Protobuf 编译器将该文件编译成目标语言了。本例中我们将使用 C++。</p>
+<p>假设您的 proto 文件存放在 $SRC_DIR 下面，您也想把生成的文件放在同一个目录下，则可以使用如下命令：</p>
+<pre class="line-numbers language-bash"><code class="language-bash">protoc -I<span class="token operator">=</span><span class="token variable">$SRC_DIR</span> --cpp_out<span class="token operator">=</span><span class="token variable">$DST_DIR</span> <span class="token variable">$SRC_DIR</span>/addressbook.proto<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>命令将生成两个文件：</p>
+<ul>
+<li><code>lm.helloworld.pb.h</code>：定义了 C++ 类的头文件</li>
+<li><code>lm.helloworld.pb.cc</code>：C++ 类的实现文件</li>
+</ul>
+<p>在生成的头文件中，定义了一个 C++ 类 helloworld，后面的 Writer 和 Reader 将使用这个类来对消息进行操作。诸如对消息的成员进行赋值、将消息序列化等等都有相应的方法。</p>
+<h3 id="编写-Writer-和-Reader"><a href="#编写-Writer-和-Reader" class="headerlink" title="编写 Writer 和 Reader"></a>编写 Writer 和 Reader</h3><p>如前所述，Writer 将把一个结构化数据写入磁盘，以便其他人来读取。假如我们不使用 Protobuf，其实也有许多的选择。一个可能的方法是将数据转换为字符串，然后将字符串写入磁盘——转换为字符串的方法可以使用 <code>sprintf()</code>，这非常简单，数字 123 可以变成字符串 “123”。</p>
+<p>这样做似乎没有什么不妥，但是仔细考虑一下就会发现，这样的做法对写 Reader 的那个人的要求比较高：Reader 的作者必须了解 Writer 的细节。比如 “123” 可以是单个数字 123，但也可以是三个数字 1、2 和 3，等等。这么说来，我们还必须让 Writer 定义一种分隔符一样的字符，以便 Reader 可以正确读取。但分隔符也许还会引起其他的什么问题。最后我们发现，一个简单的 Helloworld 也需要写许多处理消息格式的代码。</p>
+<p>如果使用 Protobuf，那么这些细节就可以不需要应用程序来考虑了。</p>
+<p>使用 Protobuf，Writer 的工作很简单：需要处理的结构化数据由 .proto 文件描述，经过编译过程后，该数据化结构对应了一个 C++ 的类，并定义在 <code>lm.helloworld.pb.h</code> 中。对于本例，类名为 <code>lm::helloworld</code>。</p>
+<p>Writer 需要 include 该头文件，然后便可以使用这个类了。现在，在 Writer 代码中，将要存入磁盘的结构化数据由一个 <code>lm::helloworld</code> 类的对象表示。它提供了一系列的 get/set 函数用来修改和读取结构化数据中的数据成员，或者叫 field。</p>
+<p>当我们需要将该结构化数据保存到磁盘上时，类 <code>lm::helloworld</code> 已经提供相应的方法来把一个复杂的数据变成一个字节序列，我们可以将这个字节序列写入磁盘。对于想要读取这个数据的程序来说，也只需要使用类 <code>lm::helloworld</code> 的相应反序列化方法来将这个字节序列重新转换回结构化数据。这同我们开始时那个 “123” 的想法类似，不过 Protobuf 想的远远比我们那个粗糙的字符串转换要全面——因此，我们不如放心将这类事情交给 Protobuf 吧。</p>
+<p>Writer 的主要代码如下：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">"lm.helloworld.pb.h"</span></span>
+<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  lm<span class="token operator">::</span>helloworld msg1<span class="token punctuation">;</span>
+  msg1<span class="token punctuation">.</span><span class="token function">set_id</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  msg1<span class="token punctuation">.</span><span class="token function">set_str</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment" spellcheck="true">// Write the new address book back to disk.</span>
+  fstream <span class="token function">output</span><span class="token punctuation">(</span><span class="token string">"./log"</span><span class="token punctuation">,</span> ios<span class="token operator">::</span>out <span class="token operator">|</span> ios<span class="token operator">::</span>trunc <span class="token operator">|</span> ios<span class="token operator">::</span>binary<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>msg1<span class="token punctuation">.</span><span class="token function">SerializeToOstream</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>output<span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">{</span>
+    cerr <span class="token operator">&lt;&lt;</span> <span class="token string">"Failed to write msg."</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>msg1 是一个 helloworld 类的对象，<code>set_id()</code> 用来设置 id 的值。<code>SerializeToOstream</code> 将对象序列化后写入一个 fstream 流。</p>
+<p>Reader 的主要代码如下：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">"lm.helloworld.pb.h"</span></span>
+<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+<span class="token keyword">void</span> <span class="token function">ListMsg</span><span class="token punctuation">(</span><span class="token keyword">const</span> lm<span class="token operator">::</span>helloworld <span class="token operator">&amp;</span> msg<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  cout <span class="token operator">&lt;&lt;</span> msg<span class="token punctuation">.</span><span class="token function">id</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+  cout <span class="token operator">&lt;&lt;</span> msg<span class="token punctuation">.</span><span class="token function">str</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword">int</span> argc<span class="token punctuation">,</span> <span class="token keyword">char</span><span class="token operator">*</span> argv<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  lm<span class="token operator">::</span>helloworld msg1<span class="token punctuation">;</span>
+  <span class="token punctuation">{</span>
+    fstream <span class="token function">input</span><span class="token punctuation">(</span><span class="token string">"./log"</span><span class="token punctuation">,</span> ios<span class="token operator">::</span>in <span class="token operator">|</span> ios<span class="token operator">::</span>binary<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>msg1<span class="token punctuation">.</span><span class="token function">ParseFromIstream</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>input<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+      cerr <span class="token operator">&lt;&lt;</span> <span class="token string">"Failed to parse address book."</span> <span class="token operator">&lt;&lt;</span> endl<span class="token punctuation">;</span>
+      <span class="token keyword">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+  <span class="token function">ListMsg</span><span class="token punctuation">(</span>msg1<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>同样，Reader 声明类 helloworld 的对象 msg1，然后利用 <code>ParseFromIstream</code> 从一个 fstream 流中读取信息并反序列化。此后，ListMsg 中采用 get 方法读取消息的内部信息，并进行打印输出操作。</p>
+<h3 id="运行结果"><a href="#运行结果" class="headerlink" title="运行结果"></a>运行结果</h3><p>运行 Writer 和 Reader 的结果如下：</p>
+<pre class="line-numbers language-text"><code class="language-text">&gt; writer
+&gt; reader
+101
+Hello<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<p>Reader 读取文件 log 中的序列化信息并打印到屏幕上。</p>
+<p>这个例子本身并无意义，但只要您稍加修改就可以将它变成更加有用的程序。比如将磁盘替换为网络 socket，那么就可以实现基于网络的数据交换任务。而存储和交换正是 Protobuf 最有效的应用领域。</p>
+<h2 id="和其他类似技术的比较"><a href="#和其他类似技术的比较" class="headerlink" title="和其他类似技术的比较"></a>和其他类似技术的比较</h2><p>看完这个简单的例子之后，希望您已经能理解 Protobuf 能做什么了。那么您可能会说，世上还有很多其他的类似技术啊，比如 XML、JSON、Thrift 等等，和他们相比，Protobuf 有什么不同呢？</p>
+<p>简单说来，Protobuf 的主要优点就是：简单，快。</p>
+<p>这有测试为证：项目 thrift-protobuf-compare 比较了这些类似的技术，下图显示了该项目的一项测试结果——Total Time：</p>
+<p><img src="img_3.jpeg" alt="性能测试对比：各序列化技术在 Total Time 上的比较，Protobuf 成绩名列前茅"></p>
+<p>Total Time 指一个对象操作的整个时间，包括创建对象、将对象序列化为内存中的字节序列，然后再反序列化的整个过程。从测试结果可以看到 Protobuf 的成绩很好。</p>
+<h3 id="Protobuf-的优点"><a href="#Protobuf-的优点" class="headerlink" title="Protobuf 的优点"></a>Protobuf 的优点</h3><p>Protobuf 有如 XML，不过它更小、更快、也更简单。你可以定义自己的数据结构，然后使用代码生成器生成的代码来读写这个数据结构。你甚至可以在无需重新部署程序的情况下更新数据结构。只需使用 Protobuf 对数据结构进行一次描述，即可利用各种不同语言或从各种不同数据流中对你的结构化数据轻松读写。</p>
+<p>它有一个非常棒的特性，即「向后」兼容性好：人们不必破坏已部署的、依靠「老」数据格式的程序就可以对数据结构进行升级。这样您的程序就可以不必担心因为消息结构的改变而造成的大规模的代码重构或者迁移的问题，因为添加新的消息中的 field 并不会引起已经发布的程序的任何改变。</p>
+<p>Protobuf 语义更清晰，无需类似 XML 解析器的东西（因为 Protobuf 编译器会将 .proto 文件编译生成对应的数据访问类，以对 Protobuf 数据进行序列化、反序列化操作）。</p>
+<p>使用 Protobuf 无需学习复杂的文档对象模型。Protobuf 的编程模式比较友好，简单易学，同时它拥有良好的文档和示例。对于喜欢简单事物的人们而言，Protobuf 比其他的技术更加有吸引力。</p>
+<h3 id="Protobuf-的不足"><a href="#Protobuf-的不足" class="headerlink" title="Protobuf 的不足"></a>Protobuf 的不足</h3><p>Protobuf 与 XML 相比也有不足之处：</p>
+<ul>
+<li>它功能简单，无法用来表示复杂的概念；</li>
+<li>XML 已经成为多种行业标准的编写工具，Protobuf 只是 Google 公司内部使用的工具，在通用性上还差很多；</li>
+<li>由于文本并不适合用来描述数据结构，所以 Protobuf 也不适合用来对基于文本的标记文档（如 HTML）建模。另外，由于 XML 具有某种程度上的自解释性，它可以被人直接读取编辑，在这一点上 Protobuf 不行——它以二进制的方式存储，除非你有 .proto 定义，否则你没法直接读出 Protobuf 的任何内容。</li>
+</ul>
+<h2 id="高级应用话题"><a href="#高级应用话题" class="headerlink" title="高级应用话题"></a>高级应用话题</h2><h3 id="更复杂的-Message"><a href="#更复杂的-Message" class="headerlink" title="更复杂的 Message"></a>更复杂的 Message</h3><p>到这里为止，我们只给出了一个简单的、几乎没有任何用处的例子。在实际应用中，人们往往需要定义更加复杂的 Message。我们用「复杂」这个词，不仅仅是指从个数上说有更多的 fields 或者更多类型的 fields，而是指更加复杂的数据结构。</p>
+<h4 id="嵌套-Message"><a href="#嵌套-Message" class="headerlink" title="嵌套 Message"></a>嵌套 Message</h4><p>嵌套是一个神奇的概念，一旦拥有嵌套能力，消息的表达能力就会非常强大。下面给出一个嵌套 Message 的例子：</p>
+<pre class="line-numbers language-protobuf"><code class="language-protobuf"><span class="token keyword">message</span> Person <span class="token punctuation">{</span>
+  <span class="token builtin">required</span> <span class="token primitive symbol">string</span> name <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token builtin">required</span> <span class="token primitive symbol">int32</span> id <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// Unique ID number for this person.</span>
+  <span class="token builtin">optional</span> <span class="token primitive symbol">string</span> email <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">enum</span> PhoneType <span class="token punctuation">{</span>
+    MOBILE <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    HOME <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    WORK <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword">message</span> PhoneNumber <span class="token punctuation">{</span>
+    <span class="token builtin">required</span> <span class="token primitive symbol">string</span> number <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token builtin">optional</span> PhoneType type <span class="token operator">=</span> <span class="token number">2</span> <span class="token punctuation">[</span>default <span class="token operator">=</span> HOME<span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token builtin">repeated</span> PhoneNumber phone <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在 Message Person 中，定义了嵌套消息 PhoneNumber，并用来定义 Person 消息中的 phone 域。这使得人们可以定义更加复杂的数据结构。</p>
+<h4 id="Import-Message"><a href="#Import-Message" class="headerlink" title="Import Message"></a>Import Message</h4><p>在一个 .proto 文件中，还可以用 Import 关键字引入在其他 .proto 文件中定义的消息，这可以称做 Import Message，或者 Dependency Message。比如下例：</p>
+<pre class="line-numbers language-protobuf"><code class="language-protobuf"><span class="token keyword">import</span> common<span class="token punctuation">.</span>header<span class="token punctuation">;</span>
+
+<span class="token keyword">message</span> youMsg <span class="token punctuation">{</span>
+  <span class="token builtin">required</span> common<span class="token punctuation">.</span>info_header header <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token builtin">required</span> <span class="token primitive symbol">string</span> youPrivateData <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>其中 <code>common.info_header</code> 定义在 <code>common.header</code> 包内。</p>
+<p>Import Message 的用处主要在于提供了方便的代码管理机制，类似 C 语言中的头文件：您可以将一些公用的 Message 定义在一个 package 中，然后在别的 .proto 文件中引入该 package，进而使用其中的消息定义。</p>
+<p>Google Protocol Buffer 可以很好地支持嵌套 Message 和引入 Message，从而让定义复杂的数据结构的工作变得非常轻松愉快。</p>
+<h3 id="动态编译"><a href="#动态编译" class="headerlink" title="动态编译"></a>动态编译</h3><p>一般情况下，使用 Protobuf 的人们都会先写好 .proto 文件，再用 Protobuf 编译器生成目标语言所需要的源代码文件，将这些生成的代码和应用程序一起编译。</p>
+<p>可是在某些情况下，人们无法预先知道 .proto 文件，他们需要动态处理一些未知的 .proto 文件。比如一个通用的消息转发中间件，它不可能预知需要处理怎样的消息。这需要动态编译 .proto 文件，并使用其中的 Message。</p>
+<p>Protobuf 提供了 <code>google::protobuf::compiler</code> 包来完成动态编译的功能。主要的类叫做 Importer，定义在 importer.h 中。下图展示了 Importer 和其它几个重要的类的关系：</p>
+<p><img src="img.gif" alt="Importer 类的关系图：Importer 组合了 SourceTree 与 MultiFileErrorCollector 两个对象"></p>
+<p>Importer 类对象中包含三个主要的对象：处理错误的 MultiFileErrorCollector 类、定义 .proto 文件源目录的 SourceTree 类。</p>
+<p>下面还是通过实例说明这些类的关系和使用。对于给定的 proto 文件，比如 lm.helloworld.proto，在程序中动态编译它只需要很少的一些代码：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">google<span class="token operator">::</span>protobuf<span class="token operator">::</span>compiler<span class="token operator">::</span>MultiFileErrorCollector errorCollector<span class="token punctuation">;</span>
+google<span class="token operator">::</span>protobuf<span class="token operator">::</span>compiler<span class="token operator">::</span>DiskSourceTree sourceTree<span class="token punctuation">;</span>
+google<span class="token operator">::</span>protobuf<span class="token operator">::</span>compiler<span class="token operator">::</span>Importer <span class="token function">importer</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sourceTree<span class="token punctuation">,</span> <span class="token operator">&amp;</span>errorCollector<span class="token punctuation">)</span><span class="token punctuation">;</span>
+sourceTree<span class="token punctuation">.</span><span class="token function">MapPath</span><span class="token punctuation">(</span><span class="token string">""</span><span class="token punctuation">,</span> protosrc<span class="token punctuation">)</span><span class="token punctuation">;</span>
+importer<span class="token punctuation">.</span><span class="token function">import</span><span class="token punctuation">(</span><span class="token string">"lm.helloworld.proto"</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>首先构造一个 importer 对象。构造函数需要两个入口参数：一个是 SourceTree 对象，该对象指定了存放 .proto 文件的源目录；第二个参数是一个 error collector 对象，该对象有一个 <code>AddError</code> 方法，用来处理解析 .proto 文件时遇到的语法错误。</p>
+<p>之后，需要动态编译一个 .proto 文件时，只需调用 importer 对象的 <code>import</code> 方法，非常简单。</p>
+<p>那么我们如何使用动态编译后的 Message 呢？我们需要首先了解几个其他的类。<code>google::protobuf::compiler</code> 包中提供了以下几个类，用来表示一个 .proto 文件中定义的 message 以及 Message 中的 field：</p>
+<p><img src="img_4.jpeg" alt="各 Compiler 类之间的关系：FileDescriptor 对应文件，Descriptor 对应 Message，FieldDescriptor 对应 Field"></p>
+<ul>
+<li>类 <code>FileDescriptor</code> 表示一个编译后的 .proto 文件；</li>
+<li>类 <code>Descriptor</code> 对应该文件中的一个 Message；</li>
+<li>类 <code>FieldDescriptor</code> 描述一个 Message 中的一个具体 Field。</li>
+</ul>
+<p>比如编译完 lm.helloworld.proto 之后，可以通过如下代码得到 lm.helloworld.id 的定义：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">const</span> protobuf<span class="token operator">::</span>Descriptor <span class="token operator">*</span>desc <span class="token operator">=</span>
+    importer_<span class="token punctuation">.</span><span class="token function">pool</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">-</span><span class="token operator">></span><span class="token function">FindMessageTypeByName</span><span class="token punctuation">(</span><span class="token string">"lm.helloworld"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> protobuf<span class="token operator">::</span>FieldDescriptor<span class="token operator">*</span> field <span class="token operator">=</span>
+    desc<span class="token operator">-</span><span class="token operator">></span><span class="token function">pool</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">-</span><span class="token operator">></span><span class="token function">FindFileByName</span><span class="token punctuation">(</span><span class="token string">"id"</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<p>通过 Descriptor、FieldDescriptor 的各种方法和属性，应用程序可以获得各种关于 Message 定义的信息，比如通过 <code>field-&gt;name()</code> 得到 field 的名字。这样，您就可以使用一个动态定义的消息了。</p>
+<h3 id="编写新的-proto-编译器"><a href="#编写新的-proto-编译器" class="headerlink" title="编写新的 proto 编译器"></a>编写新的 proto 编译器</h3><p>随 Google Protocol Buffer 源代码一起发布的编译器 protoc 支持 3 种编程语言：C++、Java 和 Python。但使用 Google Protocol Buffer 的 Compiler 包，您可以开发出支持其他语言的新的编译器。</p>
+<p>类 <code>CommandLineInterface</code> 封装了 protoc 编译器的前端，包括命令行参数的解析、proto 文件的编译等功能。您所需要做的是实现类 <code>CodeGenerator</code> 的派生类，实现诸如代码生成等后端工作。程序的大体框架如图所示：</p>
+<p><img src="img_5.jpeg" alt="XML 编译器框图：CommandLineInterface 前端注册自定义 CodeGenerator 后端"></p>
+<p>在 <code>main()</code> 函数内，生成 CommandLineInterface 的对象 cli，调用其 <code>RegisterGenerator()</code> 方法将新语言的后端代码生成器 yourG 对象注册给 cli 对象，然后调用 cli 的 <code>Run()</code> 方法即可。</p>
+<p>这样生成的编译器和 protoc 的使用方法相同，接受同样的命令行参数。cli 将对用户输入的 .proto 进行词法语法等分析工作，最终生成一个语法树，该树的结构如图所示：</p>
+<p><img src="img_6.jpeg" alt="proto 语法树：根节点为 FileDescriptor 对象，向下依次是 Descriptor 与 FieldDescriptor"></p>
+<p>其根节点为一个 FileDescriptor 对象（请参考「动态编译」一节），并作为输入参数被传入 yourG 的 <code>Generator()</code> 方法。在这个方法内，您可以遍历语法树，然后生成对应的您所需要的代码。简单说来，要想实现一个新的 compiler，您只需要写一个 main 函数，和一个实现了方法 <code>Generator()</code> 的派生类即可。</p>
+<h2 id="Protobuf-的更多细节"><a href="#Protobuf-的更多细节" class="headerlink" title="Protobuf 的更多细节"></a>Protobuf 的更多细节</h2><p>人们一直在强调，同 XML 相比，Protobuf 的主要优点在于性能高。它以高效的二进制方式存储，比 XML 小 3 到 10 倍，快 20 到 100 倍。</p>
+<p>对于这些「小 3 到 10 倍」「快 20 到 100 倍」的说法，严肃的程序员需要一个解释。因此在本文的最后，让我们稍微深入 Protobuf 的内部实现吧。</p>
+<p>有两项技术保证了采用 Protobuf 的程序能获得相对于 XML 极大的性能提高：</p>
+<ol>
+<li>考察 Protobuf 序列化后的信息内容——Protocol Buffer 信息的表示非常紧凑，这意味着消息的体积减少，自然需要更少的资源：比如网络上传输的字节数更少、需要的 IO 更少等，从而提高性能；</li>
+<li>理解 Protobuf 封解包的大致过程，从而理解为什么会比 XML 快很多。</li>
+</ol>
+<h3 id="Protobuf-的-Encoding"><a href="#Protobuf-的-Encoding" class="headerlink" title="Protobuf 的 Encoding"></a>Protobuf 的 Encoding</h3><p>Protobuf 序列化后所生成的二进制消息非常紧凑，这得益于 Protobuf 采用的非常巧妙的 Encoding 方法。考察消息结构之前，首先要介绍一个叫做 Varint 的术语。</p>
+<p>Varint 是一种紧凑的表示数字的方法。它用一个或多个字节来表示一个数字：<strong>值越小的数字使用越少的字节数</strong>。这能减少用来表示数字的字节数。</p>
+<p>比如对于 int32 类型的数字，一般需要 4 个 byte 来表示。但是采用 Varint，对于很小的 int32 类型的数字，则可以用 1 个 byte 来表示。当然凡事都有好的也有不好的一面：采用 Varint 表示法，大的数字则需要 5 个 byte 来表示。从统计的角度来说，一般不会所有消息中的数字都是大数，因此大多数情况下，采用 Varint 后可以用更少的字节数来表示数字信息。</p>
+<p>Varint 中的每个 byte 的最高位 bit 有特殊的含义：如果该位为 1，表示后续的 byte 也是该数字的一部分；如果该位为 0，则结束。其他的 7 个 bit 都用来表示数字。因此小于 128 的数字都可以用一个 byte 表示；大于 128 的数字，比如 300，会用两个字节来表示：<code>1010 1100 0000 0010</code>。</p>
+<p>下图演示了 Google Protocol Buffer 如何解析两个 bytes。注意到最终计算前将两个 byte 的位置相互交换过一次，这是因为 Google Protocol Buffer 字节序采用 little-endian 的方式：</p>
+<p><img src="img_7.jpeg" alt="Varint 编码解析示意：去掉每个字节的最高位后，两个字节交换位置再拼接得到原值"></p>
+<p>消息经过序列化后会成为一个二进制数据流，该流中的数据为一系列的 Key-Value 对：</p>
+<p><img src="img_8.jpeg" alt="Message Buffer 结构：二进制流由一系列 Key-Value 对顺次组成"></p>
+<p>采用这种 Key-Value 结构无需使用分隔符来分割不同的 Field。对于可选的 Field，如果消息中不存在该 field，那么在最终的 Message Buffer 中就没有该 field。这些特性都有助于节约消息本身的大小。</p>
+<p>以上文的消息为例。假设我们生成如下的一个消息 Test1：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">Test1<span class="token punctuation">.</span>id <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+Test1<span class="token punctuation">.</span>str <span class="token operator">=</span> <span class="token string">"hello"</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>则最终的 Message Buffer 中有两个 Key-Value 对：一个对应消息中的 id，另一个对应 str。</p>
+<p>Key 用来标识具体的 field。在解包的时候，Protocol Buffer 根据 Key 就可以知道相应的 Value 应该对应于消息中的哪一个 field。Key 的定义如下：</p>
+<pre class="line-numbers language-text"><code class="language-text">(field_number &lt;&lt; 3) | wire_type<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>可以看到 Key 由两部分组成：第一部分是 field_number，比如消息 lm.helloworld 中 field id 的 field_number 为 1；第二部分为 wire_type，表示 Value 的传输类型。</p>
+<p>Wire Type 可能的类型如下表所示：</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Used For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Varint</td>
+<td>int32, int64, uint32, uint64, sint32, sint64, bool, enum</td>
+</tr>
+<tr>
+<td>1</td>
+<td>64-bit</td>
+<td>fixed64, sfixed64, double</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Length-delimited</td>
+<td>string, bytes, embedded messages, packed repeated fields</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Start group</td>
+<td>Groups (deprecated)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>End group</td>
+<td>Groups (deprecated)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>32-bit</td>
+<td>fixed32, sfixed32, float</td>
+</tr>
+</tbody></table>
+<p>在我们的例子当中，field id 所采用的数据类型为 int32，因此对应的 wire type 为 0。细心的读者或许会注意到在 Type 0 所能表示的数据类型中有 int32 和 sint32 这两个非常类似的数据类型——Google Protocol Buffer 区分它们的主要意图也是为了减少 encoding 后的字节数。</p>
+<p>在计算机内，一个负数一般会被表示为一个很大的整数，因为计算机定义负数的符号位为数字的最高位。如果采用 Varint 表示一个负数，那么一定需要 5 个 byte。为此 Google Protocol Buffer 定义了 sint32 这种类型，采用 zigzag 编码。</p>
+<p>Zigzag 编码用无符号数来表示有符号数字：<strong>正数和负数交错</strong>，这就是 zigzag 这个词的含义了，如图所示：</p>
+<p><img src="img_9.jpeg" alt="ZigZag 编码示意：0、-1、1、-2、2 依次映射为 0、1、2、3、4，正负交错"></p>
+<p>使用 zigzag 编码，绝对值小的数字无论正负都可以采用较少的 byte 来表示，充分利用了 Varint 这种技术。</p>
+<p>其他的数据类型，比如字符串等，则采用类似数据库中 varchar 的表示方法：即用一个 varint 表示长度，然后将其余部分紧跟在这个长度部分之后即可。</p>
+<p>通过以上对 protobuf Encoding 方法的介绍，想必您也已经发现 protobuf 消息的内容小、适于网络传输。假如您对那些技术细节的描述缺乏耐心和兴趣，那么下面这个简单而直观的比较应该能给您更加深刻的印象。</p>
+<p>对于上文的消息，用 Protobuf 序列化后的字节序列为：</p>
+<pre class="line-numbers language-text"><code class="language-text">08 65 12 06 48 65 6C 6C 6F 77<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>而如果用 XML，则类似这样：</p>
+<pre class="line-numbers language-text"><code class="language-text">31 30 31 3C 2F 69 64 3E 3C 6E 61 6D 65 3E 68 65 6C 6C 6F
+3C 2F 6E 61 6D 65 3E 3C 2F 68 65 6C 6C 6F 77 6F 72 6C 64 3E<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>一共 55 个字节。这些奇怪的数字用 ASCII 表示如下：</p>
+<pre class="line-numbers language-text"><code class="language-text">&lt;helloworld&gt;
+  &lt;id&gt;101&lt;/id&gt;
+  &lt;name&gt;hello&lt;/name&gt;
+&lt;/helloworld&gt;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="封解包的速度"><a href="#封解包的速度" class="headerlink" title="封解包的速度"></a>封解包的速度</h3><p>首先我们来了解一下 XML 的封解包过程。XML 需要从文件中读取出字符串，再转换为 XML 文档对象结构模型；之后，再从 XML 文档对象结构模型中读取指定节点的字符串；最后再将这个字符串转换成指定类型的变量。这个过程非常复杂，其中将 XML 文件转换为文档对象结构模型的过程通常需要完成词法文法分析等大量消耗 CPU 的复杂计算。</p>
+<p>反观 Protobuf，它只需要简单地将一个二进制序列，按照指定的格式读取到 C++ 对应的结构类型中就可以了。从上一节的描述可以看到，消息的 decoding 过程也可以通过几个位移操作组成的表达式计算即可完成，速度非常快。</p>
+<p>为了说明这并不是我拍脑袋随意想出来的说法，下面让我们简单分析一下 Protobuf 解包的代码流程。以上文的 Reader 为例，该程序首先调用 msg1 的 <code>ParseFromIstream</code> 方法，这个方法解析从文件读入的二进制数据流，并将解析出来的数据赋予 helloworld 类的相应数据成员。该过程可以用下图表示：</p>
+<p><img src="img_10.jpeg" alt="解包流程图：ParseFromIstream 经 CodedInputStream、WireFormatLite 等完成解码"></p>
+<p>整个解析过程需要 Protobuf 本身的框架代码和由 Protobuf 编译器生成的代码共同完成。Protobuf 提供了基类 Message 以及 Message_lite 作为通用的 Framework，CodedInputStream 类、WireFormatLite 类等提供了对二进制数据的 decode 功能。Protobuf 的解码可以通过几个简单的数学运算完成，无需复杂的词法语法分析，因此 <code>ReadTag()</code> 等方法都非常快。在这个调用路径上的其他类和方法都非常简单，感兴趣的读者可以自行阅读。相对于 XML 的解析过程，以上的流程图实在是非常简单——这也就是 Protobuf 效率高的第二个原因了。</p>
+<h2 id="结束语"><a href="#结束语" class="headerlink" title="结束语"></a>结束语</h2><p>往往了解越多，人们就会越觉得自己无知。我惶恐地发现自己竟然写了一篇关于序列化的文章，文中必然有许多想当然而自以为是的东西，还希望各位能够去伪存真。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>本篇是《<a href="/2024/07/08/protobuf-xi-lie-dao-du/">Protobuf 系列导读</a>》的第二篇，上一篇是<a href="/2024/07/09/protobuf-01-cpp-xu-lie-hua-fang-an-xuan-xing/">《C++ 序列化方案选型心得》</a></li>
+<li><a href="/2024/07/08/protobuf-xi-lie-dao-du/">Protobuf 系列导读</a></li>
+<li>下一篇：<a href="/2024/07/23/protobuf-03-required-optional-repeated/">required、optional 与 repeated</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《Protobuf 系列（二）：Protobuf 的使用和原理》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2024/07/16/protobuf-02-shi-yong-he-yuan-li/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2024/07/23/protobuf-03-required-optional-repeated/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Protobuf 系列（三）：required、optional 与 repeated">
+                        
+                        <span class="card-title">Protobuf 系列（三）：required、optional 与 repeated</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            在 .proto 文件中定义消息字段时，每个字段前面都有一个修饰关键字：required、optional 或 repeated。这三个关键字决定了字段的必选性，也直接影响序列化后的字节流形态。这篇文章结合 protobuf 内部的处理方式
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2024-07-23
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                                    Protobuf
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Protobuf/" target="_blank">
+                        <span class="chip bg-color">Protobuf</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2024/07/09/protobuf-01-cpp-xu-lie-hua-fang-an-xuan-xing/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Protobuf 系列（一）：C++ 序列化方案选型心得">
+                        
+                        <span class="card-title">Protobuf 系列（一）：C++ 序列化方案选型心得</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            程序员在编写应用程序的时候，往往需要将程序的某些数据存储在内存中，然后将其写入某个文件，或是将它传输到网络中的另一台计算机上以实现通讯。这个将程序数据转化成能被存储并传输的格式的过程被称为「序列化」（Serialization），而它的逆过
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-07-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                                    Protobuf
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Protobuf/" target="_blank">
+                        <span class="chip bg-color">Protobuf</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">567.2k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+
+            
+            
+            <br>
+            
+            <span id="busuanzi_container_site_pv" style='display:none'>
+                <i class="fa fa-heart-o"></i>
+                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv" style='display:none'>
+                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
+            </span>
+            
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
+        year - 作为date对象的年份，为4位年份值
+        month - 0-11之间的整数，做为date对象的月份
+        day - 1-31之间的整数，做为date对象的天数
+        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
+        minutes - 0-59之间的整数，做为date对象的分钟数
+        seconds - 0-59之间的整数，做为date对象的秒数
+        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    siteTime();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+    <script src="/libs/others/clicklove.js"></script>
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+    <script type="text/javascript" src="/libs/others/snow.js"></script>
+    
+
+</body>
+
+</html>

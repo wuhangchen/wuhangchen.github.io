@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,33 +284,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/06/04/rpc-40-backup-request/" target="_blank">
+                    <a href="/2025/04/01/go-34-channel-de-nei-bu-shi-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="RPC 系列（四十）：Backup Request 策略">
+                            <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Go 系列（三十四）：channel 的内部实现">
                             
-                            <span class="card-title">RPC 系列（四十）：Backup Request 策略</span>
+                            <span class="card-title">Go 系列（三十四）：channel 的内部实现</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            有时为了保证可用性，需要同时访问两路服务，哪个先返回就取哪个。在 brpc 中，这有多种做法。
-在 Channel 中开启 backup requestChannel 开启 backup request 后，会先向其中一个 server 发
+                            channel 数据结构Go 语言的 channel 是 first-class 的，意味着它可以被存储到变量中，可以作为参数传递给函数，也可以作为函数的返回值返回。作为 Go 语言的核心特征之一，虽然 channel 看上去很高端，但是其
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-06-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-04-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -321,8 +320,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -332,32 +331,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/28/rpc-39-yi-zhi-xing-ha-xi/" target="_blank">
+                    <a href="/2025/03/25/go-33-lian-xu-zhan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="RPC 系列（三十九）：brpc 的一致性哈希">
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="Go 系列（三十三）：连续栈">
                             
-                            <span class="card-title">RPC 系列（三十九）：brpc 的一致性哈希</span>
+                            <span class="card-title">Go 系列（三十三）：连续栈</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            一些场景希望同样的请求尽量落到一台机器上，比如访问缓存集群时，我们往往希望同一种请求能落到同一个后端上，以充分利用其上已有的缓存，不同的机器承载不同的稳定 working set；而不是随机地散落到所有机器上，那样的话会迫使所有机器缓存所有
+                            Go 语言支持 goroutine，每个 goroutine 需要能够运行，所以它们都有自己的栈。假如每个 goroutine 分配固定栈大小并且不能增长，太小则会导致溢出，太大又会浪费空间，无法存在许多的 goroutine。
+为了解决这
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-03-25
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -368,8 +368,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -379,33 +379,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/21/rpc-38-lalb-suan-fa/" target="_blank">
+                    <a href="/2025/03/18/go-32-nei-cun-fen-pei-qi-yu-nei-cun-chi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="RPC 系列（三十八）：lalb 自适应负载均衡">
+                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="Go 系列（三十二）：内存分配器与内存池">
                             
-                            <span class="card-title">RPC 系列（三十八）：lalb 自适应负载均衡</span>
+                            <span class="card-title">Go 系列（三十二）：内存分配器与内存池</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            LALB 全称 Locality-aware load balancing，是一个能把请求及时、自动地送到延时最低的下游的负载均衡算法，特别适合混合部署环境。该算法产生自 DP 系统，现已加入 brpc。
-为什么需要 LALB最常见的分流算
+                            Go 的内存分配器采用了跟 tcmalloc 库相同的实现，是一个带内存池的分配器，底层直接调用操作系统的 mmap 等函数。
+概述作为一个内存池，回忆一下跟它相关的基本部分。首先，它会向操作系统申请大块内存，自己管理这部分内存。然后，它是
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-03-18
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -416,8 +416,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -427,32 +427,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/14/rpc-37-fu-zai-jun-heng/" target="_blank">
+                    <a href="/2025/03/11/go-31-go-nei-cun-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="RPC 系列（三十七）：brpc 的负载均衡">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="Go 系列（三十一）：Go 内存模型">
                             
-                            <span class="card-title">RPC 系列（三十七）：brpc 的负载均衡</span>
+                            <span class="card-title">Go 系列（三十一）：Go 内存模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            上游一般通过命名服务发现所有的下游节点，并通过多种负载均衡方法把流量分配给下游节点。当下游节点出现问题时，它可能会被隔离以提高负载均衡的效率。被隔离的节点会定期被健康检查，成功后重新加入正常节点。理解「命名服务 + 负载均衡 + 健康检查」
+                            内存模型是非常重要的，理解了 Go 的内存模型就可以明白很多奇怪的竞态条件问题，《The Go Memory Model》这篇官方文档非常值得反复读上四五遍。
+这里并不是要翻译这篇文章，英文原文是精确的，但读起来却很晦涩，尤其是 happe
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-03-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -463,8 +464,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -474,32 +475,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/07/rpc-36-zu-he-tong-dao/" target="_blank">
+                    <a href="/2025/03/04/go-30-runtime-de-xi-tong-chu-shi-hua/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="RPC 系列（三十六）：brpc 的组合通道">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Go 系列（三十）：runtime 的系统初始化">
                             
-                            <span class="card-title">RPC 系列（三十六）：brpc 的组合通道</span>
+                            <span class="card-title">Go 系列（三十）：runtime 的系统初始化</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            随着服务规模的增大，对下游的访问流程会越来越复杂，其中往往包含多个同时发起的 RPC 或有复杂的层次结构。但这类代码的多线程陷阱很多，用户可能写出了 bug 也不自知，复现和调试也比较困难。而且实现要么只能支持同步的情况，要么得为异步重写一
+                            整个程序启动是从 _rt0_amd64_darwin 开始的，然后 JMP 到 main，接着到 _rt0_amd64。前面只有一点点汇编代码，做的事情就是通过参数 argc 和 argv 等，确定栈的位置，得到寄存器。下面将从 _rt0_
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-03-04
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -510,8 +511,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -521,33 +522,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/30/rpc-35-brpc-client/" target="_blank">
+                    <a href="/2025/02/25/go-29-diao-du-qi-de-she-ji-yu-yan-hua/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260912.jpg" class="responsive-img" alt="RPC 系列（三十五）：brpc Client 全解">
+                            <img src="/medias/featureimages/bing-20260921.jpg" class="responsive-img" alt="Go 系列（二十九）：调度器的设计与演化">
                             
-                            <span class="card-title">RPC 系列（三十五）：brpc Client 全解</span>
+                            <span class="card-title">Go 系列（二十九）：调度器的设计与演化</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文对应的示例是 example/echo_c++ 中的 client 端代码。
-Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代之的是 brpc::Channel，它代表和一台或一组服务器的交互通道。Client 和
+                            其实讲一个东西，讲它是什么样是不足够的，如果能讲清楚它为什么会是这样子，则会举一反三。为了理解 goroutine 的本质，这里将从最基本的线程池讲起，谈谈 Go 调度设计背后的故事，讲清楚它为什么是这样子。
+线程池先看一些简单点的吧。一个
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-30
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-02-25
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -558,8 +559,8 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -569,32 +570,33 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/23/rpc-34-server-diao-shi/" target="_blank">
+                    <a href="/2025/02/18/go-28-qiang-zhan-shi-diao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="RPC 系列（三十四）：brpc Server 的调试方法">
+                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="Go 系列（二十八）：抢占式调度">
                             
-                            <span class="card-title">RPC 系列（三十四）：brpc Server 的调试方法</span>
+                            <span class="card-title">Go 系列（二十八）：抢占式调度</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            工作线程是否够用查看 /vars/bthread_worker_count 和 /vars/bthread_worker_usage，分别是工作线程的个数和正在被使用的工作线程个数。如果 usage 和 count 接近，说明线程不够用了。
+                            goroutine 本来是设计为协程形式，但是随着调度器的实现越来越成熟，Go 在 1.2 版中开始引入比较初级的抢占式调度。
+从一个 bug 说起Go 在设计之初并没考虑将 goroutine 设计成抢占式的。用户负责让各个 gorout
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-23
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-02-18
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -605,8 +607,8 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -616,42 +618,32 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/16/rpc-33-lian-jie-guan-li/" target="_blank">
+                    <a href="/2025/02/11/go-27-goroutine-de-sheng-lao-bing-si/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="RPC 系列（三十三）：brpc 的连接管理">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Go 系列（二十七）：goroutine 的生老病死">
                             
-                            <span class="card-title">RPC 系列（三十三）：brpc 的连接管理</span>
+                            <span class="card-title">Go 系列（二十七）：goroutine 的生老病死</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            /connections 服务可以查看所有的连接。一个典型的页面如下。
-server 端的连接（server_socket_count: 5）：
-
-
-
-CreatedTime
-RemoteSide
-SSL
-Protocol
-fd
-Bytes
+                            本文将通过 goroutine 的创建、消亡、阻塞和恢复等过程，来观察 Go 语言的调度策略，这里就称之为生老病死吧。整个 Go 语言的调度系统是比较复杂的，为了避免结构体 M 和结构体 P 引入的其它干扰，这里主要将注意力集中到结构体 G
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-16
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-02-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -662,8 +654,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -673,32 +665,32 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/09/rpc-32-vars-bian-liang/" target="_blank">
+                    <a href="/2025/02/04/go-26-diao-du-qi-de-he-xin-shu-ju-jie-gou/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="RPC 系列（三十二）：brpc 的 vars 变量">
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="Go 系列（二十六）：调度器的核心数据结构">
                             
-                            <span class="card-title">RPC 系列（三十二）：brpc 的 vars 变量</span>
+                            <span class="card-title">Go 系列（二十六）：调度器的核心数据结构</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            bvar 是多线程环境下的计数器类库，方便记录和查看用户程序中的各类数值，它利用了 thread local 存储减少了 cache bouncing，相比 UbMonitor（百度内的老计数器库）几乎不会给程序增加性能开销，也快于竞争频繁
+                            Go 的调度的实现，涉及到几个重要的数据结构。运行时库用这几个数据结构来实现 goroutine 的调度，管理 goroutine 和物理线程的运行。这些数据结构分别是结构体 G、结构体 M、结构体 P，以及 Sched 结构体。前三个的定
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-09
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-02-04
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -709,8 +701,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -720,32 +712,41 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/02/rpc-31-bvar-zhi-biao/" target="_blank">
+                    <a href="/2025/01/28/go-25-go-xie-cheng-de-diao-du-gmp-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="RPC 系列（三十一）：bvar 与性能指标">
+                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Go 系列（二十五）：Go 协程的调度·GMP 模型">
                             
-                            <span class="card-title">RPC 系列（三十一）：bvar 与性能指标</span>
+                            <span class="card-title">Go 系列（二十五）：Go 协程的调度·GMP 模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            bvar 是多线程环境下的计数器类库，方便记录和查看用户程序中的各类数值。它利用了 thread local 存储减少了 cache bouncing，相比 UbMonitor（百度内的老计数器库）几乎不会给程序增加性能开销，也快于竞争频繁
+                            阅读本文将收获：
+
+理解 GMP 模型和多线程模型相比的优势
+理解协程调度的时机
+理解逻辑处理器 P 选取协程的策略
+理解如何处理协程长期霸占线程（比如死循环）
+深刻理解系统调用、CPU 上下文切换等操作系统知识
+
+
+提示：GMP 的「用户
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-02
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-01-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -756,8 +757,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -767,32 +768,32 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/03/26/rpc-30-rpcz-guan-ce/" target="_blank">
+                    <a href="/2025/01/21/go-24-nong-dong-goroutine-diao-du-yuan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="RPC 系列（三十）：用 rpcz 观测 RPC">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Go 系列（二十四）：弄懂 goroutine 调度原理">
                             
-                            <span class="card-title">RPC 系列（三十）：用 rpcz 观测 RPC</span>
+                            <span class="card-title">Go 系列（二十四）：弄懂 goroutine 调度原理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            用户能通过 /rpcz 看到最近请求的详细信息，并可以插入注释（annotation）。不同于 tracing system（如 Dapper）以全局视角看到整体系统的延时分布，rpcz 更多是一个调试工具。虽然角色有所不同，但在 brpc
+                            Golang 语言的作者 Rob Pike 说：”Goroutine 是一个与其他 goroutines 并发运行在同一地址空间的 Go 函数或方法。一个运行的程序由一个或更多个 goroutine 组成。它与线程、协程、进程等不同。它是一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-03-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-01-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -803,8 +804,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -814,32 +815,32 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/03/19/rpc-29-gflags-pei-zhi/" target="_blank">
+                    <a href="/2025/01/14/go-23-goroutine-yu-diao-du-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260911.jpg" class="responsive-img" alt="RPC 系列（二十九）：brpc 的 gflags 配置">
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="Go 系列（二十三）：goroutine 与调度器">
                             
-                            <span class="card-title">RPC 系列（二十九）：brpc 的 gflags 配置</span>
+                            <span class="card-title">Go 系列（二十三）：goroutine 与调度器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            brpc 使用 gflags 管理配置。如果你的程序也使用 gflags，那么你应该已经可以修改和 brpc 相关的 flags，你可以浏览 flags 服务了解每个 flag 的具体功能。如果你的程序还没有使用 gflags，我们建议你使
+                            我们都知道 Go 语言是原生支持语言级并发的，这个并发的最小逻辑单元就是 goroutine。goroutine 就是 Go 语言提供的一种用户态线程，当然这种用户态线程是跑在内核级线程之上的。当我们创建了很多的 goroutine，并且它
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-03-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-01-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -850,8 +851,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -876,7 +877,7 @@ Bytes
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">3 / 24</div>
+            <div class="center-align b-text-gray">3 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -897,7 +898,7 @@ Bytes
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>

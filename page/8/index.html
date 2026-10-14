@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,33 +284,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/04/18/docker-36-jia-gou-xiang-jie/" target="_blank">
+                    <a href="/2024/02/27/rpc-26-liu-shi-rpc/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Docker 系列（三十六）：Docker 架构详解">
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="RPC 系列（二十六）：brpc 的流式 RPC">
                             
-                            <span class="card-title">Docker 系列（三十六）：Docker 架构详解</span>
+                            <span class="card-title">RPC 系列（二十六）：brpc 的流式 RPC</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文先从 Docker 的前身 LXC 说起，介绍 Docker 的基本概念、与 OpenStack 的对比，然后深入剖析 Docker 架构中各个模块的职责，最后附上一组常用的容器操作命令演示。
-Docker 的前身：LXCLXC 为 L
+                            概述在一些应用场景中，client 或 server 需要向对面发送大量数据，这些数据非常大或者持续地在产生以至于无法放在一个 RPC 的附件中。比如一个分布式系统的不同节点间传递 replica 或 snapshot。client/ser
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-18
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -321,8 +320,8 @@ Docker 的前身：LXCLXC 为 L
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -332,33 +331,33 @@ Docker 的前身：LXCLXC 为 L
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/04/11/docker-35-ji-ben-jia-gou/" target="_blank">
+                    <a href="/2024/02/20/rpc-25-fu-wu-qi-tui-song/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="Docker 系列（三十五）：Docker 的基本架构">
+                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="RPC 系列（二十五）：brpc 的服务器推送">
                             
-                            <span class="card-title">Docker 系列（三十五）：Docker 的基本架构</span>
+                            <span class="card-title">RPC 系列（二十五）：brpc 的服务器推送</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Docker 采用了 C/S（客户端/服务端）架构，包括客户端和服务端。Docker 守护进程（Daemon）作为服务端接受来自客户端的请求，并处理这些请求（创建、运行、分发容器）。
-客户端和服务端既可以运行在一个机器上，也可通过 sock
+                            server push 指的是 server 端发生某事件后立刻向 client 端发送消息，而不是像通常的 RPC 访问中那样被动地回复 client。brpc 中推荐以如下两种方式实现推送。
+远程事件和本地事件类似，分为两步：注册和通知
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-20
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -369,8 +368,8 @@ Docker 的前身：LXCLXC 为 L
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -380,33 +379,32 @@ Docker 的前身：LXCLXC 为 L
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/04/04/docker-34-duan-kou-ying-she-shi-xian-yuan-li/" target="_blank">
+                    <a href="/2024/02/13/rpc-24-nei-zhi-fu-wu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Docker 系列（三十四）：端口映射的实现原理">
+                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="RPC 系列（二十四）：brpc 内置服务">
                             
-                            <span class="card-title">Docker 系列（三十四）：端口映射的实现原理</span>
+                            <span class="card-title">RPC 系列（二十四）：brpc 内置服务</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            默认情况下，容器可以主动访问到外部网络的连接，但是外部网络无法访问到容器。
-容器访问外部网络的实现容器所有到外部网络的连接，源地址都会被 NAT 成本地系统的 IP 地址，这是使用 iptables 的源地址伪装（MASQUERADE）操作
+                            什么是内置服务内置服务以多种形式展现服务器内部状态，提高你开发和调试服务的效率。brpc 通过 HTTP 协议提供内置服务，可通过浏览器或 curl 访问，服务器会根据 User-Agent 返回纯文本或 html，你也可以添加 ?cons
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -417,8 +415,8 @@ Docker 的前身：LXCLXC 为 L
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -428,36 +426,34 @@ Docker 的前身：LXCLXC 为 L
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/03/28/docker-33-wang-luo-kuai-su-pei-zhi-zhi-nan/" target="_blank">
+                    <a href="/2024/02/06/rpc-23-brpc-server/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="Docker 系列（三十三）：网络快速配置指南">
+                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="RPC 系列（二十三）：brpc Server 全解">
                             
-                            <span class="card-title">Docker 系列（三十三）：网络快速配置指南</span>
+                            <span class="card-title">RPC 系列（二十三）：brpc Server 全解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            下面是一个跟 Docker 网络相关的命令列表。
-其中有些命令选项只有在 Docker 服务启动的时候才能配置，而且不能马上生效：
-
--b BRIDGE 或 --bridge=BRIDGE：指定容器挂载的网桥
---bip=CIDR：定制 d
+                            下面以 Echo 为例说明 brpc Server 的定义与使用方法。
+填写 proto 文件请求、回复、服务的接口均定义在 proto 文件中。
+# 告诉protoc要生成C++ Service基类，如果是java或python，则应分别
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -468,8 +464,8 @@ Docker 的前身：LXCLXC 为 L
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -479,36 +475,33 @@ Docker 的前身：LXCLXC 为 L
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/03/21/docker-32-gao-ji-wang-luo-pei-zhi/" target="_blank">
+                    <a href="/2024/01/30/rpc-22-ding-shi-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="Docker 系列（三十二）：高级网络配置">
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="RPC 系列（二十二）：brpc 的定时器">
                             
-                            <span class="card-title">Docker 系列（三十二）：高级网络配置</span>
+                            <span class="card-title">RPC 系列（二十二）：brpc 的定时器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本章将介绍 Docker 的一些高级网络配置和选项。
-
-注意：本章属于 Docker 高级配置，如果你是初学者，可以暂时跳过本章，直接学习 Docker Compose 一节。
-
-当 Docker 启动时，会自动在主机上创建一个 docke
+                            在几点几分做某件事是 RPC 框架的基本需求，这件事比看上去难。
+让我们先来看看系统提供了些什么：posix 系统能以 signal 方式告知 timer 触发，不过 signal 逼迫我们使用全局变量，写 async-signal-saf
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-30
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -519,8 +512,8 @@ Docker 的前身：LXCLXC 为 L
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -530,33 +523,35 @@ Docker 的前身：LXCLXC 为 L
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/03/14/docker-31-pei-zhi-docker0-wang-qiao/" target="_blank">
+                    <a href="/2024/01/23/rpc-21-io-yu-huan-chong/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="Docker 系列（三十一）：配置 docker0 网桥">
+                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="RPC 系列（二十一）：brpc 的 IO 与缓冲">
                             
-                            <span class="card-title">Docker 系列（三十一）：配置 docker0 网桥</span>
+                            <span class="card-title">RPC 系列（二十一）：brpc 的 IO 与缓冲</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Docker 服务默认会创建一个 docker0 网桥（其上有一个 docker0 内部接口），它在内核层连通了其他的物理或虚拟网卡，这就将所有容器和本地主机都放到同一个物理网络。
-Docker 默认指定了 docker0 接口的 IP 地
+                            一般有三种操作 IO 的方式：
+
+blocking IO：发起 IO 操作后阻塞当前线程直到 IO 结束，标准的同步 IO，如默认行为的 posix read 和 write。
+non-blocking IO：发起 IO 操作后不阻塞，用户
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-23
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -567,8 +562,8 @@ Docker 默认指定了 docker0 接口的 IP 地
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -578,35 +573,34 @@ Docker 默认指定了 docker0 接口的 IP 地
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/03/07/docker-30-pei-zhi-rong-qi-dns/" target="_blank">
+                    <a href="/2024/01/16/rpc-20-nei-cun-guan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="Docker 系列（三十）：配置容器 DNS">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="RPC 系列（二十）：brpc 的内存管理">
                             
-                            <span class="card-title">Docker 系列（三十）：配置容器 DNS</span>
+                            <span class="card-title">RPC 系列（二十）：brpc 的内存管理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            如何自定义配置容器的主机名和 DNS 呢？秘诀就是 Docker 利用虚拟文件来挂载容器的 3 个相关配置文件。
-在容器中使用 mount 命令可以看到挂载信息：
-$ mount
-/dev/disk/by-uuid/1fec...ebdf 
+                            内存管理总是程序中的重要一环，在多线程时代，一个好的内存分配大都在如下两点间权衡：
+
+线程间竞争少。内存分配的粒度大都比较小，对性能敏感，如果不同的线程在大多数分配时会竞争同一份资源或同一把锁，性能将会非常糟糕，原因无外乎和 cache 一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-16
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -617,8 +611,8 @@ $ mount
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -628,35 +622,32 @@ $ mount
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/02/28/docker-29-rong-qi-hu-lian/" target="_blank">
+                    <a href="/2024/01/09/rpc-19-yuan-zi-cao-zuo-zhi-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/27.jpg" class="responsive-img" alt="Docker 系列（二十九）：容器互联">
+                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="RPC 系列（十九）：原子操作指令的选择">
                             
-                            <span class="card-title">Docker 系列（二十九）：容器互联</span>
+                            <span class="card-title">RPC 系列（十九）：原子操作指令的选择</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            如果你之前有 Docker 使用经验，你可能已经习惯了使用 --link 参数来使容器互联。
-随着 Docker 网络的完善，强烈建议大家将容器加入自定义的 Docker 网络来连接多个容器，而不是使用 --link 参数。
-
-注意：--l
+                            我们都知道多核编程常用锁避免多个线程在修改同一个数据时产生 race condition。当锁成为性能瓶颈时，我们又总想试着绕开它，而不可避免地接触了原子指令。但在实践中，用原子指令写出正确的代码是一件非常困难的事，琢磨不透的 race c
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-09
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -667,8 +658,8 @@ $ mount
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -678,34 +669,33 @@ $ mount
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/02/21/docker-28-wai-bu-fang-wen-rong-qi/" target="_blank">
+                    <a href="/2024/01/02/rpc-18-brpc-xian-cheng-ben-di-cun-chu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Docker 系列（二十八）：外部访问容器">
+                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="RPC 系列（十八）：brpc 的线程本地存储">
                             
-                            <span class="card-title">Docker 系列（二十八）：外部访问容器</span>
+                            <span class="card-title">RPC 系列（十八）：brpc 的线程本地存储</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            容器中可以运行一些网络应用，要让外部也可以访问这些应用，可以通过 -P 或 -p 参数来指定端口映射。
-当使用 -P 标记时，Docker 会随机映射一个端口到内部容器开放的网络端口。
-使用 docker container ls 可以看到
+                            本文说明在 bthread 环境下直接使用 pthread-local 可能导致的问题，以及相应的规避方法。
+thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可能改变，这使 pthread_get
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -716,8 +706,8 @@ $ mount
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -727,33 +717,32 @@ $ mount
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/02/14/docker-27-rong-qi-wang-luo-shi-xian/" target="_blank">
+                    <a href="/2023/12/26/rpc-17-bthread-id/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Docker 系列（二十七）：容器网络的底层实现">
+                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="RPC 系列（十七）：bthread_id 详解">
                             
-                            <span class="card-title">Docker 系列（二十七）：容器网络的底层实现</span>
+                            <span class="card-title">RPC 系列（十七）：bthread_id 详解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Docker 的网络实现其实就是利用了 Linux 上的网络命名空间和虚拟网络设备（特别是 veth pair）。建议先熟悉了解这两部分的基本概念再阅读本文。
-首先，要实现网络通信，机器需要至少一个网络接口（物理接口或虚拟接口）来收发数据包
+                            bthread_id 是一个特殊的同步结构，它可以互斥 RPC 过程中的不同环节，也可以在 O(1) 时间内找到 RPC 上下文（即 Controller）。注意，这里我们谈论的是 bthread_id_t，不是 bthread_t（bth
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-12-26
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -764,8 +753,8 @@ $ mount
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -775,36 +764,36 @@ $ mount
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/02/07/docker-26-gua-zai-zhu-ji-mu-lu/" target="_blank">
+                    <a href="/2023/12/19/rpc-16-he-shi-yong-bthread/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Docker 系列（二十六）：挂载主机目录">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="RPC 系列（十六）：何时该用 bthread">
                             
-                            <span class="card-title">Docker 系列（二十六）：挂载主机目录</span>
+                            <span class="card-title">RPC 系列（十六）：何时该用 bthread</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            使用 --mount 标记可以指定挂载一个本地主机的目录到容器中去：
-$ docker run -d -P \
-    --name web \
-    # -v /src/webapp:/usr/share/nginx/html \
-  
+                            brpc 提供了异步接口，所以一个常见的问题是：我应该用异步接口还是 bthread？
+
+提示：简短回答——延时不高时，你应该先用简单易懂的同步接口；不行的话用异步接口；只有在需要多核并行计算时才用 bthread。
+
+为什么不首选回调式的
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-12-19
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -815,8 +804,8 @@ $ docker run -d -P \
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -826,37 +815,32 @@ $ docker run -d -P \
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/01/31/docker-25-shu-ju-juan/" target="_blank">
+                    <a href="/2023/12/12/rpc-15-bthread/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="Docker 系列（二十五）：数据卷">
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="RPC 系列（十五）：bthread 是什么">
                             
-                            <span class="card-title">Docker 系列（二十五）：数据卷</span>
+                            <span class="card-title">RPC 系列（十五）：bthread 是什么</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            数据卷是一个可供一个或多个容器使用的特殊目录，它绕过 UFS（Union File System），可以提供很多有用的特性：
-
-数据卷可以在容器之间共享和重用；
-对数据卷的修改会立马生效；
-对数据卷的更新，不会影响镜像；
-数据卷默认会一直存
+                            bthread 是 brpc 使用的 M:N 线程库，目的是在提高程序的并发度的同时，降低编码难度，并在核数日益增多的 CPU 上提供更好的 scalability 和 cache locality。「M:N」是指 M 个 bthread 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-12-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -867,8 +851,8 @@ $ docker run -d -P \
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -893,7 +877,7 @@ $ docker run -d -P \
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">8 / 24</div>
+            <div class="center-align b-text-gray">8 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -914,7 +898,7 @@ $ docker run -d -P \
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>

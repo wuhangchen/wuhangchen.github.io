@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,33 +284,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/08/boost-boost-split-shi-yong/" target="_blank">
+                    <a href="/2023/01/10/docker-22-da-jian-si-you-cang-ku/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Boost string_algo：split() 字符串切分">
+                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="Docker 系列（二十二）：搭建私有仓库">
                             
-                            <span class="card-title">Boost string_algo：split() 字符串切分</span>
+                            <span class="card-title">Docker 系列（二十二）：搭建私有仓库</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            使用 boost::split() 之前，需要先引用头文件 &lt;boost/algorithm/string.hpp&gt;。
-boost::split() 函数用于切割 string 字符串，将切割之后的字符串放到一个 std::ve
+                            有时候使用 Docker Hub 这样的公共仓库可能不方便，用户可以创建一个本地仓库供私人使用。这里介绍如何使用官方的 registry 镜像搭建一个简单的私有仓库。
+启动私有仓库可以通过获取官方 registry 镜像来运行：
+$ doc
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-10
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -321,8 +322,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -332,35 +333,33 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/01/boost-property-tree/" target="_blank">
+                    <a href="/2023/01/03/docker-21-pi-liang-shan-chu-ting-zhi-de-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Boost property_tree：配置与数据解析">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Docker 系列（二十一）：批量删除已停止的容器">
                             
-                            <span class="card-title">Boost property_tree：配置与数据解析</span>
+                            <span class="card-title">Docker 系列（二十一）：批量删除已停止的容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            既然 Boost 提供了 property_tree 这样好的工具来给 C++ 解析 XML 和 JSON，必须要留有一定的篇幅来讲它。
-原先项目中使用到了 JSON，需要用 C++ 解析一段返回值，JSON 格式如下：
-{
-  &quot
+                            在日常使用 Docker 的过程中，随着容器的反复创建与退出，主机上会积累大量已经停止的容器，逐个执行 docker rm 删除十分繁琐。下面介绍两种批量删除 Docker 中已经停止的容器的方法：
+# 删除所有未运行的容器（已经运行的删除
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-03
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -371,8 +370,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -382,32 +381,34 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/22/boost-asio-duo-xian-cheng-mo-xing/" target="_blank">
+                    <a href="/2022/12/27/docker-20-ps-xian-shi-zhi-ding-lie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="Boost.Asio 多线程模型">
+                            <img src="/medias/featureimages/bing-20260921.jpg" class="responsive-img" alt="Docker 系列（二十）：docker ps 显示指定的列">
                             
-                            <span class="card-title">Boost.Asio 多线程模型</span>
+                            <span class="card-title">Docker 系列（二十）：docker ps 显示指定的列</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost.Asio 有两种支持多线程的方式，第一种方式比较简单：在多线程的场景下，每个线程都持有一个 io_service，并且每个线程都调用各自的 io_service 的 run() 方法（io_service 的运行机制可以看本站的
+                            docker ps 默认会输出一整套列，如果只想查看自己关心的字段，可以通过 --format 参数自定义显示模板。
+自定义显示模板可以自己指定显示的模板，例如：
+$ docker ps --format "table {{.ID}}\t{
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -418,8 +419,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -429,33 +430,50 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/15/boost-asio-tong-bu-vs-yi-bu/" target="_blank">
+                    <a href="/2022/12/20/docker-19-chang-yong-ming-ling-su-cha/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="Boost.Asio：同步 vs 异步">
+                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="Docker 系列（十九）：45 条常用命令速查">
                             
-                            <span class="card-title">Boost.Asio：同步 vs 异步</span>
+                            <span class="card-title">Docker 系列（十九）：45 条常用命令速查</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            同步VS异步Boost.Asio的作者做了一个很惊艳的工作：它可以让你在同步和异步中自由选择，从而更好地适应你的应用。
-在之前的章节中，我们已经学习了各种类型应用的框架，比如同步客户端，同步服务端，异步客户端，异步服务端。它们中的每一个都可
+                            下面整理了 45 条常用的 Docker 命令，每条附上中文用途说明，方便快速查阅。
+
+
+
+命令
+用途
+
+
+
+docker attach container
+依附容器
+
+
+docker build
+构建镜像
+
+
+docker commit
+
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-20
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -466,8 +484,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -477,32 +495,35 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/08/boost-asio-ke-hu-duan-he-fu-wu-duan/" target="_blank">
+                    <a href="/2022/12/13/docker-18-shan-chu-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="Boost.Asio：客户端和服务端">
+                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="Docker 系列（十八）：删除容器">
                             
-                            <span class="card-title">Boost.Asio：客户端和服务端</span>
+                            <span class="card-title">Docker 系列（十八）：删除容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            客户端和服务端在这一章节，我们会深入学习怎样使用 Boost.Asio 建立非凡的客户端和服务端应用。你可以运行并测试它们，而且在理解之后，你可以把它们作为框架来构造自己的应用。本章会大量用到上一章的工具函数，如果对 read_comple
+                            可以使用 docker container rm 来删除一个处于终止状态的容器。例如：
+$ docker container rm trusting_newton
+trusting_newton
+删除运行中的容器如果要删除一个运行中的容器，
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -513,8 +534,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -524,32 +545,35 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/01/boost-io-service-shen-ru-li-jie/" target="_blank">
+                    <a href="/2022/12/06/docker-17-dao-ru-dao-chu-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="深入理解 Boost.Asio 的 io_service">
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Docker 系列（十七）：导入导出容器">
                             
-                            <span class="card-title">深入理解 Boost.Asio 的 io_service</span>
+                            <span class="card-title">Docker 系列（十七）：导入导出容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            IO模型io_service 对象是 asio 框架中的调度器，所有异步 IO 事件都是通过它来分发处理的（io 对象的构造函数中都需要传入一个 io_service 对象）。如果对 Boost.Asio 的整体框架还不熟悉，可以先看本站的
+                            容器既可以导出为快照文件保存到本地，也可以再把快照文件导入为镜像，方便备份和迁移。
+导出容器如果要导出本地某个容器，可以使用 docker export 命令。
+$ docker container ls -a
+CONTAINER ID  
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -560,8 +584,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -571,34 +595,33 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/25/boost-asio-ji-ben-yuan-li/" target="_blank">
+                    <a href="/2022/11/29/docker-16-jin-ru-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="Boost.Asio 基本原理">
+                            <img src="/medias/featureimages/bing-20260914.jpg" class="responsive-img" alt="Docker 系列（十六）：进入容器">
                             
-                            <span class="card-title">Boost.Asio 基本原理</span>
+                            <span class="card-title">Docker 系列（十六）：进入容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost.Asio 基本原理这一章涵盖了使用 Boost.Asio 时必须知道的一些事情。我们也将深入研究比同步编程更复杂、更有乐趣的异步编程。
-网络 API这一部分包含了当使用 Boost.Asio 编写网络应用程序时必须知道的事情。
-
+                            在使用 -d 参数时，容器启动后会进入后台。某些时候需要进入容器进行操作，包括使用 docker attach 命令或 docker exec 命令，推荐大家使用 docker exec 命令，原因会在下面说明。
+attach 命令dock
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-29
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -609,8 +632,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -620,33 +643,34 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/18/boost-asio-ru-men/" target="_blank">
+                    <a href="/2022/11/22/docker-15-qi-dong-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Boost.Asio 入门">
+                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="Docker 系列（十五）：启动容器">
                             
-                            <span class="card-title">Boost.Asio 入门</span>
+                            <span class="card-title">Docker 系列（十五）：启动容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本章先回答两个问题：什么是 Boost.Asio？怎么编译它？在了解的过程中我们会给出一些例子，你也会在发现 Boost.Asio 不仅仅是一个网络库的同时，接触到它最核心的类——io_service。
-什么是Boost.Asio简单来说，
+                            启动容器有两种方式，一种是基于镜像新建一个容器并启动，另外一个是将在终止状态（stopped）的容器重新启动。
+因为 Docker 的容器实在太轻量级了，很多时候用户都是随时删除和新创建容器。
+新建并启动所需要的命令主要为 docker r
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-18
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -657,8 +681,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -668,32 +692,32 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/11/boost-asio-wang-luo-bian-cheng/" target="_blank">
+                    <a href="/2022/11/15/docker-14-dockerfile-zhi-ling-su-cha/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261002.jpg" class="responsive-img" alt="Boost.Asio C++ 网络编程：实战精要">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="Docker 系列（十四）：Dockerfile 指令速查">
                             
-                            <span class="card-title">Boost.Asio C++ 网络编程：实战精要</span>
+                            <span class="card-title">Docker 系列（十四）：Dockerfile 指令速查</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文是《Boost.Asio C++ Network Programming》中文翻译的导览篇，整理了原书的前言与全书目录：读完就能知道这本书讲了什么、阅读前需要准备什么。本站同系列的《Boost.Asio 概览》《Boost.Asio 入
+                            CMD 与 RUN 的区别在于：RUN 是在 build 成镜像时运行的，先于 CMD 和 ENTRYPOINT，且只在创建镜像时执行一次；CMD 则会在每次启动容器的时候运行。下面整理了 Dockerfile 中的常用指令，方便编写时快速
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-15
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -704,8 +728,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -715,32 +739,32 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/04/boost-asio-gai-lan/" target="_blank">
+                    <a href="/2022/11/08/docker-13-gou-jian-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="Boost.Asio 概览：跨平台网络库与 Proactor 模式">
+                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Docker 系列（十三）：构建镜像">
                             
-                            <span class="card-title">Boost.Asio 概览：跨平台网络库与 Proactor 模式</span>
+                            <span class="card-title">Docker 系列（十三）：构建镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost.Asio 是什么Boost.Asio 是一个跨平台的 C++ 网络库，支持 socket、定时器、SSL 等 I/O 对象。理解它之前，需要先弄清两个词：Reactor 和 Proactor——它们是两类 I/O 事件处理模型，
+                            从刚才的 docker commit 的学习中，我们可以了解到，镜像的定制实际上就是定制每一层所添加的配置、文件。如果我们可以把每一层修改、安装、构建、操作的命令都写入一个脚本，用这个脚本来构建、定制镜像，那么之前提及的无法重复的问题、镜像
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -751,8 +775,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -762,32 +786,34 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/12/28/boost-xi-lie-dao-du/" target="_blank">
+                    <a href="/2022/11/01/docker-12-shan-chu-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="Boost 系列导读：Boost.Asio 从入门到多线程">
+                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="Docker 系列（十二）：删除镜像">
                             
-                            <span class="card-title">Boost 系列导读：Boost.Asio 从入门到多线程</span>
+                            <span class="card-title">Docker 系列（十二）：删除镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列围绕 Boost.Asio 展开：先用一篇概览建立设计思想，再沿着「入门 → 基本原理 → 核心类 → 实战 → 对比 → 多线程」的主线逐步深入，最后附带两篇 Boost 工具库的番外。全系列 10 篇，按发文时间顺序读即是推荐阅
+                            如果要删除本地的镜像，可以使用 docker image rm 命令，其格式为：
+$ docker image rm [选项] &lt;镜像1> [&lt;镜像2> ...]
+用 ID、镜像名、摘要删除镜像其中，&lt;镜像&gt; 可以是
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -798,8 +824,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -809,34 +835,34 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/12/21/tcpip-xian-shang-oom-an-li-fen-xi/" target="_blank">
+                    <a href="/2022/10/25/docker-11-lie-chu-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="线上四台机器同一时间全部 OOM：一次排查实录">
+                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Docker 系列（十一）：列出镜像">
                             
-                            <span class="card-title">线上四台机器同一时间全部 OOM：一次排查实录</span>
+                            <span class="card-title">Docker 系列（十一）：列出镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            事发：四台机器同一时间全部 OOM昨天晚上突然短信收到 APM（即 Application Performance Management 的简称，我们内部自己搭建了这样一套系统来对应用的性能、可靠性进行线上的监控和预警）大量告警。
-
-画外音
+                            要想列出已经下载下来的镜像，可以使用 docker image ls 命令。
+$ docker image ls
+REPOSITORY           TAG                 IMAGE ID            CR
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-25
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
-                                    TCP/IP
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -847,8 +873,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/TCP-IP/" target="_blank">
-                            <span class="chip bg-color">TCP/IP</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -873,7 +899,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">13 / 24</div>
+            <div class="center-align b-text-gray">13 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -894,7 +920,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>

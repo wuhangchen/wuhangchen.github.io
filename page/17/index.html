@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,33 +284,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/02/06/gdb-xi-lie-dao-du/" target="_blank">
+                    <a href="/2022/02/22/boost-asio-duo-xian-cheng-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="GDB 系列导读：从入门到多线程调试的完整路径">
+                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Boost.Asio 多线程模型">
                             
-                            <span class="card-title">GDB 系列导读：从入门到多线程调试的完整路径</span>
+                            <span class="card-title">Boost.Asio 多线程模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列把 GDB 相关的知识整理成了一条由浅入深的完整路径：从启动 gdb 的第一步开始，经过命令体系、数据查看，进入线程调试与 attach 场景，最后以死锁实战和多进程进阶收尾。全系列 13 篇，按发文时间顺序读即是推荐阅读顺序。
-第
+                            Boost.Asio 有两种支持多线程的方式，第一种方式比较简单：在多线程的场景下，每个线程都持有一个 io_service，并且每个线程都调用各自的 io_service 的 run() 方法（io_service 的运行机制可以看本站的
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -321,8 +320,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -332,32 +331,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/31/c-qbreakpad/" target="_blank">
+                    <a href="/2022/02/15/boost-asio-tong-bu-vs-yi-bu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="qBreakpad 踩坑记：ARM 平台崩溃转储收集">
+                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="Boost.Asio：同步 vs 异步">
                             
-                            <span class="card-title">qBreakpad 踩坑记：ARM 平台崩溃转储收集</span>
+                            <span class="card-title">Boost.Asio：同步 vs 异步</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 ARM 嵌入式平台上，程序崩溃后往往只留下一句模糊的报错，日志里很难定位到崩溃现场。qBreakpad 是基于 google-breakpad 封装的 Qt 库，可以在程序崩溃时自动生成 dump 文件，方便事后用符号文件还原调用栈。本
+                            同步VS异步Boost.Asio的作者做了一个很惊艳的工作：它可以让你在同步和异步中自由选择，从而更好地适应你的应用。
+在之前的章节中，我们已经学习了各种类型应用的框架，比如同步客户端，同步服务端，异步客户端，异步服务端。它们中的每一个都可
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-15
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -368,8 +368,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -379,33 +379,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/24/shell-shi-yong-ji-qiao/" target="_blank">
+                    <a href="/2022/02/08/boost-asio-ke-hu-duan-he-fu-wu-duan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="Shell 实用技巧集锦">
+                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="Boost.Asio：客户端和服务端">
                             
-                            <span class="card-title">Shell 实用技巧集锦</span>
+                            <span class="card-title">Boost.Asio：客户端和服务端</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Shell 是每个开发者的日常工具，掌握一些高频技巧能显著提升命令行下的工作效率。本文整理了别名定义、后台任务管理、重定向与管道、批量处理、进程管理、磁盘排查等实用技巧，每个技巧都配有可直接运行的示例，方便边看边练。
-alias 命令别名对
+                            客户端和服务端在这一章节，我们会深入学习怎样使用 Boost.Asio 建立非凡的客户端和服务端应用。你可以运行并测试它们，而且在理解之后，你可以把它们作为框架来构造自己的应用。本章会大量用到上一章的工具函数，如果对 read_comple
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-24
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -416,8 +415,8 @@ alias 命令别名对
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -427,32 +426,32 @@ alias 命令别名对
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/17/shell-netstat/" target="_blank">
+                    <a href="/2022/02/01/boost-io-service-shen-ru-li-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="netstat 命令详解">
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="深入理解 Boost.Asio 的 io_service">
                             
-                            <span class="card-title">netstat 命令详解</span>
+                            <span class="card-title">深入理解 Boost.Asio 的 io_service</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            netstat 命令用于显示各种网络相关信息，如网络连接、路由表、接口状态（Interface Statistics）、masquerade 连接、多播成员（Multicast Memberships）等等。它是排查网络问题最常用的工具之一
+                            IO模型io_service 对象是 asio 框架中的调度器，所有异步 IO 事件都是通过它来分发处理的（io 对象的构造函数中都需要传入一个 io_service 对象）。如果对 Boost.Asio 的整体框架还不熟悉，可以先看本站的
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -463,8 +462,8 @@ alias 命令别名对
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -474,33 +473,34 @@ alias 命令别名对
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/10/shell-nc-shang/" target="_blank">
+                    <a href="/2022/01/25/boost-asio-ji-ben-yuan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="nc（netcat）使用指南（上）">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Boost.Asio 基本原理">
                             
-                            <span class="card-title">nc（netcat）使用指南（上）</span>
+                            <span class="card-title">Boost.Asio 基本原理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            nc 即 netcat 命令，这个工具在排查网络故障时非常有用，功能非常强大，因而被业界称为网络界的”瑞士军刀”，请读者务必掌握。默认系统是没有这个命令的，你需要先安装一下。
-nc 命令常见的用法是模拟一个服务器程序被其他客户端连接，或者模
+                            Boost.Asio 基本原理这一章涵盖了使用 Boost.Asio 时必须知道的一些事情。我们也将深入研究比同步编程更复杂、更有乐趣的异步编程。
+网络 API这一部分包含了当使用 Boost.Asio 编写网络应用程序时必须知道的事情。
+
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-10
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-25
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -511,8 +511,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -522,32 +522,33 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/03/shell-jq/" target="_blank">
+                    <a href="/2022/01/18/boost-asio-ru-men/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="jq：命令行 JSON 处理神器">
+                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Boost.Asio 入门">
                             
-                            <span class="card-title">jq：命令行 JSON 处理神器</span>
+                            <span class="card-title">Boost.Asio 入门</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            JSON 是前端编程经常用到的格式，对于 PHP 或者 Python，解析 JSON 都不是什么大事，尤其是 PHP 的 json_encode 和 json_decode 非常好用。而 Linux 下也有这样的神器，就是 jq 命令，对于
+                            本章先回答两个问题：什么是 Boost.Asio？怎么编译它？在了解的过程中我们会给出一些例子，你也会在发现 Boost.Asio 不仅仅是一个网络库的同时，接触到它最核心的类——io_service。
+什么是Boost.Asio简单来说，
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-18
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -558,8 +559,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -569,32 +570,32 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/27/shell-curl/" target="_blank">
+                    <a href="/2022/01/11/boost-asio-wang-luo-bian-cheng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="curl 命令详解与常用示例">
+                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Boost.Asio C++ 网络编程：实战精要">
                             
-                            <span class="card-title">curl 命令详解与常用示例</span>
+                            <span class="card-title">Boost.Asio C++ 网络编程：实战精要</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 Linux 中，curl 是一个利用 URL 规则在命令行下工作的文件传输工具，可以说是一款非常强大的 HTTP 命令行工具。它支持文件的上传和下载，是综合传输工具，但按传统，习惯称 curl 为下载工具。本文先介绍 curl 的常见参
+                            本文是《Boost.Asio C++ Network Programming》中文翻译的导览篇，整理了原书的前言与全书目录：读完就能知道这本书讲了什么、阅读前需要准备什么。本站同系列的《Boost.Asio 概览》《Boost.Asio 入
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -605,8 +606,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -616,33 +617,32 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/20/shell-kuai-su-ding-wei-da-wen-jian/" target="_blank">
+                    <a href="/2022/01/04/boost-asio-gai-lan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="快速定位磁盘中的大文件">
+                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Boost.Asio 概览：跨平台网络库与 Proactor 模式">
                             
-                            <span class="card-title">快速定位磁盘中的大文件</span>
+                            <span class="card-title">Boost.Asio 概览：跨平台网络库与 Proactor 模式</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            作为系统维护人员，你肯定遇到过硬盘被占满的情况。日志文件往往是占用大量磁盘空间的”罪魁祸首”，但要找出这些”隐形”的大块头并非易事。本文介绍几个高效的命令和工具，帮助你快速定位并管理这些占用空间的大文件。
-用 du 查看磁盘使用情况du（d
+                            Boost.Asio 是什么Boost.Asio 是一个跨平台的 C++ 网络库，支持 socket、定时器、SSL 等 I/O 对象。理解它之前，需要先弄清两个词：Reactor 和 Proactor——它们是两类 I/O 事件处理模型，
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-04
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -653,8 +653,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -664,33 +664,32 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/13/shell-ding-shi-shan-chu-30-tian-qian-de-wen-jian/" target="_blank">
+                    <a href="/2021/12/28/boost-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="定时删除 30 天前的文件：cron 与 find">
+                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Boost 系列导读：Boost.Asio 从入门到多线程">
                             
-                            <span class="card-title">定时删除 30 天前的文件：cron 与 find</span>
+                            <span class="card-title">Boost 系列导读：Boost.Asio 从入门到多线程</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            服务器上的日志文件如果一直不清理，迟早会把磁盘占满。最省心的办法是用 Linux 的 cron job 定期执行一条 find 命令，自动删掉 30 天前的旧文件。本文以每天清理 /logs 目录为例，记录完整的配置过程。
-编写清理脚本cr
+                            这个系列围绕 Boost.Asio 展开：先用一篇概览建立设计思想，再沿着「入门 → 基本原理 → 核心类 → 实战 → 对比 → 多线程」的主线逐步深入，最后附带两篇 Boost 工具库的番外。全系列 10 篇，按发文时间顺序读即是推荐阅
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
                                 </a>
                                 
                                 
@@ -701,8 +700,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -712,33 +711,34 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/06/shell-sed-grep-pi-liang-ti-huan-zi-fu-chuan/" target="_blank">
+                    <a href="/2021/12/21/tcpip-xian-shang-oom-an-li-fen-xi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="用 sed + grep 批量替换目录下文件中的字符串">
+                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="线上四台机器同一时间全部 OOM：一次排查实录">
                             
-                            <span class="card-title">用 sed + grep 批量替换目录下文件中的字符串</span>
+                            <span class="card-title">线上四台机器同一时间全部 OOM：一次排查实录</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            改代码时经常遇到这种需求：把整个工程里某个旧字符串全部替换成新的，比如交叉编译工具链从 arm-none-linux-gnueabi- 换成 arm-linux-。手工逐个文件改既慢又容易漏，用 sed 配合 grep 一条命令就能搞定。
+                            事发：四台机器同一时间全部 OOM昨天晚上突然短信收到 APM（即 Application Performance Management 的简称，我们内部自己搭建了这样一套系统来对应用的性能、可靠性进行线上的监控和预警）大量告警。
 
+画外音
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
+                                    TCP/IP
                                 </a>
                                 
                                 
@@ -749,8 +749,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/TCP-IP/" target="_blank">
+                            <span class="chip bg-color">TCP/IP</span>
                         </a>
                         
                     </div>
@@ -760,33 +760,34 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/29/shell-ln-ruan-lian-jie/" target="_blank">
+                    <a href="/2021/12/14/tcpip-select-yuan-ma-jian-xi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="ln -s 软链接使用指南与常见误区">
+                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="select 函数源码简析">
                             
-                            <span class="card-title">ln -s 软链接使用指南与常见误区</span>
+                            <span class="card-title">select 函数源码简析</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 Linux 下，ln -s 用来创建软链接（也叫符号链接），作用类似 Windows 里的快捷方式：它指向真实的源文件或源目录，访问链接就等于访问源。本文整理了软链接的常见用法、容易踩的坑，以及它与硬链接的区别。
-基本用法创建软链接的命
+                            阻塞式 I/O：“有美人兮，见之不忘，一日不见兮，思之如狂。”
+select：“所用皆鹰腾，破敌过箭疾”
+select() 允许一个程序监听多个文件描述符，等待一个或者多个文件描述符的 I/O 操作变成“就绪”状态（比如：可读）。对 sel
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-29
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
+                                    TCP/IP
                                 </a>
                                 
                                 
@@ -797,8 +798,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/TCP-IP/" target="_blank">
+                            <span class="chip bg-color">TCP/IP</span>
                         </a>
                         
                     </div>
@@ -808,34 +809,32 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/22/shell-fen-ge-zi-fu-chuan/" target="_blank">
+                    <a href="/2021/12/07/tcpip-select-poll-epoll-qu-bie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="Shell 分割字符串的常用方法">
+                            <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="select、poll、epoll 的区别与对比">
                             
-                            <span class="card-title">Shell 分割字符串的常用方法</span>
+                            <span class="card-title">select、poll、epoll 的区别与对比</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            处理日志、配置文件或命令输出时，按分隔符把一个字符串切成几段是最常见的操作之一。Shell 下能做这件事的工具不少：cut、awk、IFS、参数展开、tr 各有适用场景，本文逐一给出示例。
-以下示例统一使用这个字符串：
-str="192.1
+                            select，poll，epoll 都是 IO 多路复用的机制。I/O 多路复用就是通过一种机制，可以监视多个描述符，一旦某个描述符就绪（一般是读就绪或者写就绪），能够通知程序进行相应的读写操作。但 select，poll，epoll 本质
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
+                                    TCP/IP
                                 </a>
                                 
                                 
@@ -846,8 +845,8 @@ str="192.1
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/TCP-IP/" target="_blank">
+                            <span class="chip bg-color">TCP/IP</span>
                         </a>
                         
                     </div>
@@ -872,7 +871,7 @@ str="192.1
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">17 / 24</div>
+            <div class="center-align b-text-gray">17 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -893,7 +892,7 @@ str="192.1
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>

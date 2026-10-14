@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,25 +284,25 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/15/docker-xi-lie-dao-du/" target="_blank">
+                    <a href="/2023/06/27/docker-46-qian-yi-docker-cun-chu-mu-lu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="Docker 系列导读：从单机容器到 Kubernetes 的完整路径">
+                            <img src="/medias/featureimages/bing-20261011.jpg" class="responsive-img" alt="Docker 系列（四十六）：迁移 Docker 存储目录">
                             
-                            <span class="card-title">Docker 系列导读：从单机容器到 Kubernetes 的完整路径</span>
+                            <span class="card-title">Docker 系列（四十六）：迁移 Docker 存储目录</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列把 Docker 的知识整理成了一条由浅入深的完整路径：从「Docker 是什么」的第一问开始，经过镜像、容器、仓库三大核心概念与日常操作命令，进入数据管理与网络配置两座大山，再下探到命名空间与控制组的底层实现，最后以 Compos
+                            Docker 的存储位置默认会装在 /var/lib/docker 下面，而一般根目录挂载的盘会比较小（我碰到的）。如果生产上用 Docker，但是 Docker 的存储目录没有改到挂载盘的话，会导致服务器磁盘空间持续增大，到警告上限。因此
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-06-27
                             </span>
                             <span class="publish-author">
                                 
@@ -331,33 +331,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/09/cmake-22-rang-cmake-zhi-chi-gdb-diao-shi/" target="_blank">
+                    <a href="/2023/06/20/docker-45-deviceorresourcebusy/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="CMake 系列（二十二）：让 CMake 支持 GDB 调试">
+                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="Docker 系列（四十五）：Device or resource busy 排错">
                             
-                            <span class="card-title">CMake 系列（二十二）：让 CMake 支持 GDB 调试</span>
+                            <span class="card-title">Docker 系列（四十五）：Device or resource busy 排错</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMake 和 GDB 的结合确实能使 C 或 C++ 的开发工作变得轻松，它们可以共同实现跨平台的项目构建和源代码级别的调试。本文详细介绍如何使用 CMake 配置项目以便使用 GDB 进行调试，并给出一个 C 语言的 demo。
-如何支
+                            在清理 Docker 数据目录、准备重装时执行了 rm -rf /var/lib/docker，结果报错 Device or resource busy。记录一下原因与解决过程。
+现象执行删除命令：
+rm -rf /var/lib/dock
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-09
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-06-20
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -368,8 +369,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -379,33 +380,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/02/cmake-21-lian-jie-dong-tai-ku-bing-zhi-ding-lu-jing/" target="_blank">
+                    <a href="/2023/06/13/docker-44-rong-qi-gui-yi-tui-chu-137/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="CMake 系列（二十一）：链接动态库并指定路径的多种方法">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Docker 系列（四十四）：容器诡异退出的 137 码">
                             
-                            <span class="card-title">CMake 系列（二十一）：链接动态库并指定路径的多种方法</span>
+                            <span class="card-title">Docker 系列（四十四）：容器诡异退出的 137 码</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            实际开发中，需要链接的动态库往往不在系统默认的搜索路径上，这时就需要在 CMake 中显式指定库的位置。本文整理了链接动态库并指定其路径的几种常用方法，并比较各自的适用场景和优缺点。
-方法 1：使用 link_directories 指定全
+                            最近发生了一件诡异的事：跑在一台测试服务器上的一个 Tomcat 的 Docker 容器隔几天都会以 ExitCode: 137 退出。最近几天一直很平稳，没有一个容器退出过，直到今天早上 10 点左右，这台机上所有 Tomcat 容器都一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-02
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-06-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -416,8 +416,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -427,32 +427,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/26/cmake-20-target-sources-bi-mian-quan-ju-bian-liang/" target="_blank">
+                    <a href="/2023/06/06/docker-43-nginx-rong-qi-shi-zhan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="CMake 系列（二十）：用 target_sources 避免全局变量">
+                            <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="Docker 系列（四十三）：Nginx 容器实战">
                             
-                            <span class="card-title">CMake 系列（二十）：用 target_sources 避免全局变量</span>
+                            <span class="card-title">Docker 系列（四十三）：Nginx 容器实战</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            上一篇使用 add_subdirectory() 把项目分割成几个范围有限的 CMakeLists.txt 文件。本文讨论另一种方法：不使用 add_subdirectory()，而是使用模块 include 来组装不同的 CMakeLis
+                            Nginx 是开源的高效的 Web 服务器实现，支持 HTTP、HTTPS、SMTP、POP3、IMAP 等协议。官方在 Docker Hub 上维护了官方镜像仓库，提供了 Nginx 1.0 ~ 1.19.x 各个版本的镜像。
+启动静态页
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-06-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -463,8 +464,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -474,32 +475,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/19/cmake-19-add-subdirectory-zuo-yong-yu/" target="_blank">
+                    <a href="/2023/05/30/docker-42-rong-qi-jiao-cha-bian-yi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="CMake 系列（十九）：add_subdirectory 的作用域">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="Docker 系列（四十二）：X86 平台使用容器交叉编译">
                             
-                            <span class="card-title">CMake 系列（十九）：add_subdirectory 的作用域</span>
+                            <span class="card-title">Docker 系列（四十二）：X86 平台使用容器交叉编译</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            随着项目规模的增长，把所有构建逻辑都集中在一个 CMakeLists.txt 文件里，会让项目越来越难维护。接下来几篇我们讨论构建项目的策略，并限制变量的作用范围和副作用，目的是降低代码的复杂性、简化项目的维护。本文将把一个项目分割成几个范
+                            本文针对在 x86 平台（Ubuntu 系统）如何交叉编译其他平台程序给出思路和解决方案，实践性较强。
+一、思路目的：在 x86 上用 Docker 方式交叉编译 arm 平台程序。有时项目庞大，依赖库之多，以至于用新标准，或 boost 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-05-30
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -510,8 +512,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -521,32 +523,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/12/cmake-18-yuan-ma-fen-cheng-mo-kuai/" target="_blank">
+                    <a href="/2023/05/23/docker-41-dockercompose/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="CMake 系列（十八）：将 CMake 源码分成模块">
+                            <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="Docker 系列（四十一）：Docker Compose">
                             
-                            <span class="card-title">CMake 系列（十八）：将 CMake 源码分成模块</span>
+                            <span class="card-title">Docker 系列（四十一）：Docker Compose</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            项目通常从单个 CMakeLists.txt 文件开始，随着时间的推移，这个文件会逐渐增长。本篇演示一种将 CMakeLists.txt 拆分成更小单元的机制。将 CMakeLists.txt 拆分为模块有几个动机，这些模块可以包含在主 C
+                            Compose 是 Docker 官方编排（Orchestration）项目之一，负责快速地部署分布式应用。本文将介绍 Compose 项目的定位以及安装方式。
+Compose 简介Compose 定位为「定义和运行多容器 Docker 应
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-05-23
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -557,8 +560,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -568,32 +571,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/05/cmake-17-han-shu-yu-hong-chong-yong-dai-ma/" target="_blank">
+                    <a href="/2023/05/16/docker-40-xian-zhi-rong-qi-cpu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="CMake 系列（十七）：用函数和宏重用代码">
+                            <img src="/medias/featureimages/bing-20260911.jpg" class="responsive-img" alt="Docker 系列（四十）：限制容器可用的 CPU">
                             
-                            <span class="card-title">CMake 系列（十七）：用函数和宏重用代码</span>
+                            <span class="card-title">Docker 系列（四十）：限制容器可用的 CPU</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            任何编程语言中，函数都允许我们抽象（隐藏）细节并避免代码重复，CMake 也不例外。本篇将以宏和函数为例进行讨论，并介绍一个宏，用于方便地定义测试并设置测试的顺序。我们的目标是定义一个宏，用来替换 add_test 和 set_tests_
+                            默认情况下，容器可以使用的宿主机 CPU 资源是不受限制的。和内存资源的使用一样，如果不对容器可以使用的 CPU 资源进行限制，一旦发生容器内程序异常使用 CPU 的情况，很可能把整个主机的 CPU 资源耗尽，从而导致更大的灾难。本文将介绍
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-05
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-05-16
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -604,8 +607,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -615,32 +618,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/28/cmake-16-googletest-dan-yuan-ce-shi/" target="_blank">
+                    <a href="/2023/05/09/docker-39-kong-zhi-zu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260928.jpg" class="responsive-img" alt="CMake 系列（十六）：用 Google Test 做单元测试">
+                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="Docker 系列（三十九）：控制组（Cgroups）">
                             
-                            <span class="card-title">CMake 系列（十六）：用 Google Test 做单元测试</span>
+                            <span class="card-title">Docker 系列（三十九）：控制组（Cgroups）</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本篇演示如何在 CMake 的帮助下使用 Google Test 框架实现单元测试。Google Test 不仅仅是一个头文件，更是一个库，包含需要构建和链接的源文件。可以把它们与我们的代码项目放在一起，但为了使代码项目更加轻量级，我们选择
+                            控制组（cgroups）是 Linux 内核的一个特性，主要用来对共享资源进行隔离、限制、审计等。只有能控制分配到容器的资源，才能避免当多个容器同时运行时对系统资源的竞争。
+控制组技术最早是由 Google 的程序员在 2006 年提出，L
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-05-09
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -651,8 +655,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -662,32 +666,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/21/cmake-15-jian-ce-boost-ku/" target="_blank">
+                    <a href="/2023/05/02/docker-38-ming-ming-kong-jian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="CMake 系列（十五）：检测 Boost 库">
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="Docker 系列（三十八）：命名空间（Namespaces）">
                             
-                            <span class="card-title">CMake 系列（十五）：检测 Boost 库</span>
+                            <span class="card-title">Docker 系列（三十八）：命名空间（Namespaces）</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost 是一组 C++ 通用库。这些库提供了许多现代 C++ 项目不可或缺、但 C++ 标准尚未提供的功能，例如元编程、处理可选参数和文件系统操作等组件。其中许多特性后来被 C++11、C++14 和 C++17 标准所采纳，但对于需要
+                            命名空间是 Linux 内核一个强大的特性。每个容器都有自己单独的命名空间，运行在其中的应用都像是在独立的操作系统中运行一样。命名空间保证了容器之间彼此互不影响。
+PID 命名空间不同用户的进程就是通过 pid 命名空间隔离开的，且不同命名
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-05-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -698,8 +703,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -709,33 +714,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/14/cmake-14-jian-ce-eigen-ku/" target="_blank">
+                    <a href="/2023/04/25/docker-37-di-ceng-shi-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260917.jpg" class="responsive-img" alt="CMake 系列（十四）：检测 Eigen 库">
+                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Docker 系列（三十七）：Docker 的底层实现">
                             
-                            <span class="card-title">CMake 系列（十四）：检测 Eigen 库</span>
+                            <span class="card-title">Docker 系列（三十七）：Docker 的底层实现</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            BLAS 库为矩阵和向量操作提供了标准化接口，不过这个接口是用 Fortran 语言书写的。虽然已经展示过如何在 C++ 中直接使用这些库，但在现代 C++ 程序中，我们希望有更高级的接口。
-纯头文件实现的 Eigen 库使用模板编程来提供
+                            Docker 底层的核心技术包括 Linux 上的命名空间（Namespaces）、控制组（Control groups）、Union 文件系统（Union file systems）和容器格式（Container format）。
+传统的
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-25
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -746,8 +751,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -757,32 +762,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/07/cmake-13-jian-ce-python-ku/" target="_blank">
+                    <a href="/2023/04/18/docker-36-jia-gou-xiang-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="CMake 系列（十三）：检测 Python 库">
+                            <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="Docker 系列（三十六）：Docker 架构详解">
                             
-                            <span class="card-title">CMake 系列（十三）：检测 Python 库</span>
+                            <span class="card-title">Docker 系列（三十六）：Docker 架构详解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            可以使用 Python 工具来分析和操作程序的输出。然而，还有更强大的方法可以将解释语言（如 Python）与编译语言（如 C 或 C++）组合在一起使用。一种是扩展 Python，通过编译成共享库的 C 或 C++ 模块为 Python 
+                            本文先从 Docker 的前身 LXC 说起，介绍 Docker 的基本概念、与 OpenStack 的对比，然后深入剖析 Docker 架构中各个模块的职责，最后附上一组常用的容器操作命令演示。
+Docker 的前身：LXCLXC 为 L
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-18
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -793,8 +799,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -804,32 +810,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/31/cmake-12-jian-ce-python-jie-shi-qi/" target="_blank">
+                    <a href="/2023/04/11/docker-35-ji-ben-jia-gou/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="CMake 系列（十二）：检测 Python 解释器">
+                            <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="Docker 系列（三十五）：Docker 的基本架构">
                             
-                            <span class="card-title">CMake 系列（十二）：检测 Python 解释器</span>
+                            <span class="card-title">Docker 系列（三十五）：Docker 的基本架构</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Python 是一种非常流行的语言。许多项目使用 Python 编写的工具来打包主程序和库，或者在配置或构建过程中使用 Python 脚本。在这些情况下，需要确保运行时对 Python 解释器的依赖也得到满足。本示例将展示如何检测和使用 P
+                            Docker 采用了 C/S（客户端/服务端）架构，包括客户端和服务端。Docker 守护进程（Daemon）作为服务端接受来自客户端的请求，并处理这些请求（创建、运行、分发容器）。
+客户端和服务端既可以运行在一个机器上，也可通过 sock
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -840,8 +847,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -866,7 +873,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">11 / 24</div>
+            <div class="center-align b-text-gray">11 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -887,7 +894,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>

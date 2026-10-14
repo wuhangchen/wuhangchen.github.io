@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,32 +284,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/24/cmake-11-chu-li-bian-yi-qi-xiang-guan-de-yuan-dai-ma/" target="_blank">
+                    <a href="/2023/04/04/docker-34-duan-kou-ying-she-shi-xian-yuan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="CMake 系列（十一）：处理与编译器相关的源代码">
+                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Docker 系列（三十四）：端口映射的实现原理">
                             
-                            <span class="card-title">CMake 系列（十一）：处理与编译器相关的源代码</span>
+                            <span class="card-title">Docker 系列（三十四）：端口映射的实现原理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个方法与前面的方法类似：我们将使用 CMake 来编译依赖于环境的条件源代码，本例中该依赖是编译器。为了可移植性，我们应尽量避免编写新代码，但遇到有依赖的情况也要去解决，特别是在使用历史代码或处理编译器相关工具（如 sanitizers）
+                            默认情况下，容器可以主动访问到外部网络的连接，但是外部网络无法访问到容器。
+容器访问外部网络的实现容器所有到外部网络的连接，源地址都会被 NAT 成本地系统的 IP 地址，这是使用 iptables 的源地址伪装（MASQUERADE）操作
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-24
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-04-04
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -320,8 +321,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -331,34 +332,36 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/17/cmake-10-chu-li-ping-tai-xiang-guan-de-yuan-dai-ma/" target="_blank">
+                    <a href="/2023/03/28/docker-33-wang-luo-kuai-su-pei-zhi-zhi-nan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="CMake 系列（十）：处理与平台相关的源代码">
+                            <img src="/medias/featureimages/bing-20260918.jpg" class="responsive-img" alt="Docker 系列（三十三）：网络快速配置指南">
                             
-                            <span class="card-title">CMake 系列（十）：处理与平台相关的源代码</span>
+                            <span class="card-title">Docker 系列（三十三）：网络快速配置指南</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            理想情况下，应该避免依赖于平台的源代码，但是有时我们没有选择，特别是当要求配置和编译不是自己编写的代码时。本示例中，将演示如何使用 CMake 根据操作系统编译源代码。
+                            下面是一个跟 Docker 网络相关的命令列表。
+其中有些命令选项只有在 Docker 服务启动的时候才能配置，而且不能马上生效：
 
-提示：本示例包含一个 C++ 示例，在 CMake 3.5 或更高版
+-b BRIDGE 或 --bridge=BRIDGE：指定容器挂载的网桥
+--bip=CIDR：定制 d
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -369,8 +372,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -380,32 +383,36 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/10/cmake-09-jian-ce-cao-zuo-xi-tong/" target="_blank">
+                    <a href="/2023/03/21/docker-32-gao-ji-wang-luo-pei-zhi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="CMake 系列（九）：检测操作系统">
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="Docker 系列（三十二）：高级网络配置">
                             
-                            <span class="card-title">CMake 系列（九）：检测操作系统</span>
+                            <span class="card-title">Docker 系列（三十二）：高级网络配置</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMake 是一组跨平台工具。不过，了解操作系统（OS）上执行的配置或构建步骤也很重要，与操作系统相关的 CMake 代码会根据操作系统启用条件编译，或者在可用或必要时使用特定于编译器的扩展。本示例中，我们将通过一个不需要编译任何源代码的示
+                            本章将介绍 Docker 的一些高级网络配置和选项。
+
+注意：本章属于 Docker 高级配置，如果你是初学者，可以暂时跳过本章，直接学习 Docker Compose 一节。
+
+当 Docker 启动时，会自动在主机上创建一个 docke
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-10
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -416,8 +423,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -427,32 +434,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/03/cmake-08-jiao-ben-kong-zhi-liu/" target="_blank">
+                    <a href="/2023/03/14/docker-31-pei-zhi-docker0-wang-qiao/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="CMake 系列（八）：脚本控制流">
+                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="Docker 系列（三十一）：配置 docker0 网桥">
                             
-                            <span class="card-title">CMake 系列（八）：脚本控制流</span>
+                            <span class="card-title">Docker 系列（三十一）：配置 docker0 网桥</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本章前面的示例中，已经使用过 if-else-endif。CMake 还提供了创建循环的语言工具：foreach-endforeach 和 while-endwhile。两者都可以与 break() 结合使用，以便尽早从循环中跳出。本示例将
+                            Docker 服务默认会创建一个 docker0 网桥（其上有一个 docker0 内部接口），它在内核层连通了其他的物理或虚拟网卡，这就将所有容器和本地主机都放到同一个物理网络。
+Docker 默认指定了 docker0 接口的 IP 地
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -463,8 +471,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -474,34 +482,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/04/26/cmake-07-she-zhi-bian-yi-qi-xuan-xiang/" target="_blank">
+                    <a href="/2023/03/07/docker-30-pei-zhi-rong-qi-dns/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="CMake 系列（七）：设置编译器选项">
+                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Docker 系列（三十）：配置容器 DNS">
                             
-                            <span class="card-title">CMake 系列（七）：设置编译器选项</span>
+                            <span class="card-title">Docker 系列（三十）：配置容器 DNS</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            前面的示例展示了如何探测 CMake，从而获得关于编译器的信息，以及如何切换项目中的编译器。本篇的任务是控制项目的编译器标志。CMake 为调整或扩展编译器标志提供了很大的灵活性，可以选择下面两种方法：
-
-CMake 将编译选项视为目标属性
+                            如何自定义配置容器的主机名和 DNS 呢？秘诀就是 Docker 利用虚拟文件来挂载容器的 3 个相关配置文件。
+在容器中使用 mount 命令可以看到挂载信息：
+$ mount
+/dev/disk/by-uuid/1fec...ebdf 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-03-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -512,8 +521,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -523,32 +532,35 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/04/19/cmake-06-qie-huan-gou-jian-lei-xing/" target="_blank">
+                    <a href="/2023/02/28/docker-29-rong-qi-hu-lian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="CMake 系列（六）：切换构建类型">
+                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="Docker 系列（二十九）：容器互联">
                             
-                            <span class="card-title">CMake 系列（六）：切换构建类型</span>
+                            <span class="card-title">Docker 系列（二十九）：容器互联</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMake 可以配置构建类型，例如 Debug、Release 等。配置时，可以为 Debug 或 Release 构建设置相关的选项或属性，例如编译器和链接器标志。控制生成构建系统使用的配置变量是 CMAKE_BUILD_TYPE。该变量
+                            如果你之前有 Docker 使用经验，你可能已经习惯了使用 --link 参数来使容器互联。
+随着 Docker 网络的完善，强烈建议大家将容器加入自定义的 Docker 网络来连接多个容器，而不是使用 --link 参数。
+
+注意：--l
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -559,8 +571,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -570,34 +582,34 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/04/12/cmake-05-zhi-ding-bian-yi-qi/" target="_blank">
+                    <a href="/2023/02/21/docker-28-wai-bu-fang-wen-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="CMake 系列（五）：指定编译器">
+                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="Docker 系列（二十八）：外部访问容器">
                             
-                            <span class="card-title">CMake 系列（五）：指定编译器</span>
+                            <span class="card-title">Docker 系列（二十八）：外部访问容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            前面的示例中，我们还没有过多考虑如何选择编译器。CMake 可以根据平台和生成器选择编译器，还能将编译器标志设置为默认值。然而，我们通常希望能够控制编译器的选择。后面的示例中，我们还将考虑构建类型的选择，并展示如何控制编译器标志。
-
-提示：
+                            容器中可以运行一些网络应用，要让外部也可以访问这些应用，可以通过 -P 或 -p 参数来指定端口映射。
+当使用 -P 标记时，Docker 会随机映射一个端口到内部容器开放的网络端口。
+使用 docker container ls 可以看到
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -608,8 +620,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -619,32 +631,33 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/04/05/cmake-04-yong-tiao-jian-kong-zhi-bian-yi/" target="_blank">
+                    <a href="/2023/02/14/docker-27-rong-qi-wang-luo-shi-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="CMake 系列（四）：用条件控制编译">
+                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="Docker 系列（二十七）：容器网络的底层实现">
                             
-                            <span class="card-title">CMake 系列（四）：用条件控制编译</span>
+                            <span class="card-title">Docker 系列（二十七）：容器网络的底层实现</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            前面几篇的示例比较简单，CMake 的执行流是线性的：从一组源文件到单个可执行文件，或者再生成静态库/动态库。为了确保完全控制构建项目、配置、编译和链接所涉及的所有步骤的执行流，CMake 提供了自己的语言。本篇将探索条件结构 if-els
+                            Docker 的网络实现其实就是利用了 Linux 上的网络命名空间和虚拟网络设备（特别是 veth pair）。建议先熟悉了解这两部分的基本概念再阅读本文。
+首先，要实现网络通信，机器需要至少一个网络接口（物理接口或虚拟接口）来收发数据包
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-05
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -655,8 +668,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -666,32 +679,36 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/29/cmake-03-gou-jian-he-lian-jie-jing-tai-ku-yu-dong-tai-ku/" target="_blank">
+                    <a href="/2023/02/07/docker-26-gua-zai-zhu-ji-mu-lu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="CMake 系列（三）：构建和链接静态库与动态库">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Docker 系列（二十六）：挂载主机目录">
                             
-                            <span class="card-title">CMake 系列（三）：构建和链接静态库与动态库</span>
+                            <span class="card-title">Docker 系列（二十六）：挂载主机目录</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            上一篇中，我们只用单个源文件构建可执行文件。实际项目中往往会有多个源文件，通常分布在不同子目录中。这种实践有助于理顺项目的源代码结构，支持模块化、代码重用和关注点分离，还可以简化并加速项目的重新编译。本篇将展示如何将源代码编译成库，以及如何
+                            使用 --mount 标记可以指定挂载一个本地主机的目录到容器中去：
+$ docker run -d -P \
+    --name web \
+    # -v /src/webapp:/usr/share/nginx/html \
+  
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-29
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -702,8 +719,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -713,32 +730,37 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/22/cmake-02-qie-huan-gou-jian-sheng-cheng-qi/" target="_blank">
+                    <a href="/2023/01/31/docker-25-shu-ju-juan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="CMake 系列（二）：切换构建生成器">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Docker 系列（二十五）：数据卷">
                             
-                            <span class="card-title">CMake 系列（二）：切换构建生成器</span>
+                            <span class="card-title">Docker 系列（二十五）：数据卷</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMake 是一个构建系统生成器，可以使用单个 CMakeLists.txt 为不同平台上的不同工具集配置项目。您可以在 CMakeLists.txt 中描述构建系统必须执行的操作，以配置并编译代码；基于这些指令，CMake 将为所选的构建
+                            数据卷是一个可供一个或多个容器使用的特殊目录，它绕过 UFS（Union File System），可以提供很多有用的特性：
+
+数据卷可以在容器之间共享和重用；
+对数据卷的修改会立马生效；
+对数据卷的更新，不会影响镜像；
+数据卷默认会一直存
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-31
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -749,8 +771,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -760,34 +782,35 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/15/cmake-01-bian-yi-di-yi-ge-ke-zhi-xing-wen-jian/" target="_blank">
+                    <a href="/2023/01/24/docker-24-shu-ju-guan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="CMake 系列（一）：编译第一个可执行文件">
+                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="Docker 系列（二十四）：数据管理">
                             
-                            <span class="card-title">CMake 系列（一）：编译第一个可执行文件</span>
+                            <span class="card-title">Docker 系列（二十四）：数据管理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本篇将演示如何用 CMake 配置并构建一个最简单的项目：整个项目只有一个源文件，最终生成一个可执行文件。我们以 C++ 为例进行讨论。
+                            这篇介绍如何在 Docker 内部以及容器之间管理数据。在容器中管理数据主要有两种方式：
 
-提示：本示例在 CMake 3.5 或更高版本中有效，并已在 GNU/Linux、macOS 和 W
+数据卷（Data Volumes）：容器内数据直接映射到本地主机环境；
+数据卷容器（Data Volume Containers）：使用特定容器维护
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-24
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -798,8 +821,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -809,32 +832,34 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/14/cmake-xi-lie-dao-du/" target="_blank">
+                    <a href="/2023/01/17/docker-23-si-you-cang-ku-gao-ji-pei-zhi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/3.jpg" class="responsive-img" alt="CMake 系列导读：从第一个可执行文件到工程化构建的完整路径">
+                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Docker 系列（二十三）：私有仓库的高级配置">
                             
-                            <span class="card-title">CMake 系列导读：从第一个可执行文件到工程化构建的完整路径</span>
+                            <span class="card-title">Docker 系列（二十三）：私有仓库的高级配置</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列把 CMake 的核心用法整理成了一条由浅入深的完整路径：从把单个源文件编译成可执行文件的第一步开始，经过构建类型与编译器选项的精细控制，进入操作系统与外部库的环境检测，再到函数、宏、模块化的工程化组织，最后以动态库链接和 GDB 
+                            在搭建了具有基础功能的私有仓库之后，可以使用 Docker Compose 搭建一个拥有权限认证、TLS 的私有仓库。
+新建一个文件夹，以下步骤均在该文件夹中进行。
+如果你拥有一个域名，国内各大云服务商均提供免费的站点证书，也可以使用 op
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -845,8 +870,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -871,7 +896,7 @@ CMake 将编译选项视为目标属性
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">12 / 24</div>
+            <div class="center-align b-text-gray">12 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -892,7 +917,7 @@ CMake 将编译选项视为目标属性
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>

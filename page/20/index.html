@@ -258,12 +258,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E4%B8%96%E7%95%8C%E5%80%99%E9%B8%9F%E6%97%A5&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 蒙特雷湾上空的双冠鸬鹚，加利福尼亚州，美国 (© Hiroya Minakuchi/Minden Pictures)
+    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
     </a>
 </div>
 
@@ -284,32 +284,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/05/04/linux-fork-pre/" target="_blank">
+                    <a href="/2021/05/31/gdb-attach-bu-bei-yun-xu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="fork 思想起源：从 Conway 论文说起">
+                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="GDB attach 报错 Operation not permitted 的解决">
                             
-                            <span class="card-title">fork 思想起源：从 Conway 论文说起</span>
+                            <span class="card-title">GDB attach 报错 Operation not permitted 的解决</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            fork 的思想比 UNIX 早出现几年，大约是 1963 年，比 UNIX 在 PDP-7 上的第一个版本早了 6 年。1963 年，计算机科学家 Melvin Conway 写下论文 A Multiprocessor System De
+                            在进入gdb后，直接使用 attach ID，出现下面的情况：
+Could not attach to process.  If your uid matches the uid of the target
+process, check t
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-05-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-31
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
                                 </a>
                                 
                                 
@@ -320,8 +322,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
                         </a>
                         
                     </div>
@@ -331,27 +333,526 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261009.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/04/28/c-enable-shared-from-this/" target="_blank">
+                    <a href="/2021/05/19/gdb-diao-shi-yi-yun-xing-jin-cheng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="enable_shared_from_this 的使用场景">
+                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="GDB attach 调试已运行的进程">
                             
-                            <span class="card-title">enable_shared_from_this 的使用场景</span>
+                            <span class="card-title">GDB attach 调试已运行的进程</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            enable_shared_from_this 是一个模板类，定义于头文件 &lt;memory&gt;，其原型为：
-template&lt; class T > class enable_shared_from_this;
-作用std::
+                            例子#include &lt;stdio.h>
+#include &lt;pthread.h>
+void *thread_func(void *p_arg)
+{
+    while (1)
+    {
+        printf("%s\
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-19
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/05/07/gdb-zhi-yun-xing-yi-ge-xian-cheng/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="GDB 锁定调度器：只让一个线程运行">
+                            
+                            <span class="card-title">GDB 锁定调度器：只让一个线程运行</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            例子#include &lt;stdio.h>
+#include &lt;pthread.h>
+int a = 0;
+int b = 0;
+void *thread1_func(void *p_arg)
+{
+    while (1)
+  
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/04/25/gdb-diao-shi-duo-xian-cheng/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="GDB 调试多线程：从创建示例到逐线程调试">
+                            
+                            <span class="card-title">GDB 调试多线程：从创建示例到逐线程调试</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            1. 线程的查看首先创建两个线程：
+#include &lt;stdio.h>
+#include &lt;unistd.h>
+#include &lt;pthread.h>
+#include &lt;stdlib.h>
+#include &
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-25
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/04/13/gdb-cha-kan-xian-cheng-xin-xi/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="GDB 查看线程信息">
+                            
+                            <span class="card-title">GDB 查看线程信息</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            例子#include &lt;stdio.h>
+#include &lt;pthread.h>
+void *thread_func(void *p_arg)
+{
+    while (1)
+    {
+        printf("%s\
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-13
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/04/01/gdb-bian-liang-cha-kan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="GDB 变量查看：print、display 与 watch">
+                            
+                            <span class="card-title">GDB 变量查看：print、display 与 watch</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            前言在启动调试以及设置断点之后，就到了我们非常关键的一步——查看变量。GDB 调试最大的目的之一就是走查代码，查看运行结果是否符合预期。既然如此，我们就不得不了解一些查看各种类型变量的方法，以帮助我们进一步定位问题。
+准备工作本文辅助说明程
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-01
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/03/20/gdb-chang-yong-ming-ling-su-cha/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="GDB 常用命令速查">
+                            
+                            <span class="card-title">GDB 常用命令速查</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            gdb 是一个在 UNIX 环境下的命令行调试工具。如果需要使用 gdb 调试程序，请在 gcc 时加上 -g 选项。下面的命令部分是简化版，比如使用 l 代替 list 等等。
+1. 基本命令1）进入GDB：
+# gdb test
+tes
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-20
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/03/08/gdb-diao-shi-ji-chu/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="GDB 调试基础：启动、断点与单步执行">
+                            
+                            <span class="card-title">GDB 调试基础：启动、断点与单步执行</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            gdb 是一个强大的命令行调试工具，下面的内容按照调试一个程序的完整流程展开：启动程序、设置断点、单步执行、查看状态，直到定位问题。
+在GDB中运行程序一、启动程序如果在启动 gdb 时没有指明程序，可以使用命令 file 或 exec-f
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-08
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/02/24/gdb-cheng-xu-diao-shi-zhi-nan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="程序调试工具箱：GDB 入门与常用分析工具">
+                            
+                            <span class="card-title">程序调试工具箱：GDB 入门与常用分析工具</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            GDB 是 GNU 发布的、运行在 UNIX/Linux 下的命令行调试器，也是 Linux 下 C/C++ 程序员必不可少的工具。它的命令很多，但日常调试只需掌握其中约十个。本文先从一个完整的调试过程讲起，再延伸介绍 pstack、str
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-24
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/02/12/gdb-ban-ben-xin-xi/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="GDB 查看版本信息">
+                            
+                            <span class="card-title">GDB 查看版本信息</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            技巧在向 GDB 官方或社区报告 bug、查阅文档确认当前版本是否支持某个特性时，都需要先弄清楚自己所使用的 GDB 版本。使用 gdb 时，如果想查看 gdb 版本信息，可以使用 show version 命令：
+(gdb) show v
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-12
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/02/06/gdb-xi-lie-dao-du/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="GDB 系列导读：从入门到多线程调试的完整路径">
+                            
+                            <span class="card-title">GDB 系列导读：从入门到多线程调试的完整路径</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            这个系列把 GDB 相关的知识整理成了一条由浅入深的完整路径：从启动 gdb 的第一步开始，经过命令体系、数据查看，进入线程调试与 attach 场景，最后以死锁实战和多进程进阶收尾。全系列 13 篇，按发文时间顺序读即是推荐阅读顺序。
+第
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-06
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/GDB/" class="post-category" target="_blank">
+                                    GDB
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/GDB/" target="_blank">
+                            <span class="chip bg-color">GDB</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2021/01/31/c-qbreakpad/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261002.jpg" class="responsive-img" alt="qBreakpad 踩坑记：ARM 平台崩溃转储收集">
+                            
+                            <span class="card-title">qBreakpad 踩坑记：ARM 平台崩溃转储收集</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            在 ARM 嵌入式平台上，程序崩溃后往往只留下一句模糊的报错，日志里很难定位到崩溃现场。qBreakpad 是基于 google-breakpad 封装的 Qt 库，可以在程序崩溃时自动生成 dump 文件，方便事后用符号文件还原调用栈。本
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-31
                             </span>
                             <span class="publish-author">
                                 
@@ -378,498 +879,6 @@ template&lt; class T > class enable_shared_from_this;
                 </div>
             </div>
             
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/04/22/linux-jin-cheng-yu-nei-cun-guan-li/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="Linux 进程与内存管理">
-                            
-                            <span class="card-title">Linux 进程与内存管理</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            在讨论 Linux 的性能问题时，我们常常会遇到这样一些问题：
-
-Linux 能否满足硬实时的需求？
-多核环境下多线程如何执行？
-系统的内存究竟耗到哪里去了？
-我写的应用程序究竟耗了多少内存？
-什么是内存泄漏？如何判定内存是否真的泄漏？
-C
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-22
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/04/10/linux-jin-cheng-guan-li-mian-shi-ti/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="Linux 进程管理面试题精讲">
-                            
-                            <span class="card-title">Linux 进程管理面试题精讲</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            题目一：进程有哪几种状态（生命周期）？平时学的是五种状态：新建、就绪、运行、阻塞、终止。但在 Linux 里能查看到的更加详细，下面命令的 STAT 列就展示了进程状态：
-$ ps -aux
-状态有很多种，看首字母即可，其余不必太在意：
-
-
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-10
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/03/29/linux-jin-cheng-xian-cheng-mo-xing/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="Linux 进程与线程模型">
-                            
-                            <span class="card-title">Linux 进程与线程模型</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            UNIX 的传统倾向于把一个任务交给一个进程全权受理。但一个任务内部往往不止一个执行流——就像公司里所有人做同一件事，每个人只负责一部分，粒度减小后各事情可以同时进行，同时大家又共享着所有资源。于是就有了线程：线程就是共享资源的不同的执行流
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-29
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/03/17/linux-jiang-shi-jin-cheng/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="Linux 僵尸进程的产生与处理">
-                            
-                            <span class="card-title">Linux 僵尸进程的产生与处理</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            可能很少有人意识到，一个进程调用 exit 之后，它并非马上就消失，而是留下一个称为僵尸进程（Zombie）的数据结构。在 Linux 进程的几种状态中，僵尸进程非常特殊：它已经放弃了几乎所有内存空间，没有任何可执行代码，也不能被调度，仅仅
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-17
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/03/05/linux-gu-er-jin-cheng-yu-jiang-shi-jin-cheng/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="Linux 孤儿进程与僵尸进程">
-                            
-                            <span class="card-title">Linux 孤儿进程与僵尸进程</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            子进程的结束和父进程的运行是异步的——父进程永远无法预测子进程什么时候结束。那么，会不会因为父进程太忙来不及 wait 子进程，或者不知道子进程何时结束，而丢失子进程结束时的状态信息呢？答案是：不会。
-UNIX 提供了一种机制来保证：只要父
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-05
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/02/20/linux-jin-cheng-zhuang-tai-xiang-jie/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="Linux 进程状态详解">
-                            
-                            <span class="card-title">Linux 进程状态详解</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            有同事问到 top 命令里的 running、sleep、stop、zombie 等进程状态分别是什么意思，于是借这个机会整理一下 Linux 系统里的进程状态。
-概述进程（Process）即当前正在运行的计算机程序的实例。每个进程都有一些
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-02-20
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/02/06/linux-shu-ju-lei-xing-json/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="JSON/YAML 数据模型">
-                            
-                            <span class="card-title">JSON/YAML 数据模型</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            从结构上看，所有的数据最终都可以分解成三种类型：
-
-标量（scalar）：一个单独的字符串或数字，如”北京”。
-序列（sequence）：若干相关数据按顺序并列，又称数组（array）或列表（list），如”北京，上海”。
-映射（mappi
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-02-06
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/01/23/linux-cha-xun-duan-kou-zhan-yong/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="Linux 查看端口占用">
-                            
-                            <span class="card-title">Linux 查看端口占用</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            一、lsof 查看端口占用用 lsof -i:端口号 可以查看某一端口的占用情况：
-# lsof -i:8000
-COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
-lwfs  
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-01-23
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2020/01/09/linux-nc/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="Linux nc(netcat) 使用指南">
-                            
-                            <span class="card-title">Linux nc(netcat) 使用指南</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            netcat 号称 TCP/IP 的瑞士军刀，以体积小（可执行文件约 200KB）、功能灵活著称，各大发行版默认安装。netcat 主要有 GNU 版本和 OpenBSD 版本，两者在 debian/ubuntu 下均可安装（Windows
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-01-09
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2019/12/26/linux-netstat/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Linux netstat 查看网络状态">
-                            
-                            <span class="card-title">Linux netstat 查看网络状态</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            netstat 用于显示各种网络相关信息，如网络连接、路由表、接口状态、masquerade 连接、多播成员等。
-输出信息含义执行 netstat 后，输出分为两部分：
-Active Internet connections (w/o se
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-12-26
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
         </div>
     </article>
 
@@ -887,7 +896,7 @@ Active Internet connections (w/o se
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">20 / 24</div>
+            <div class="center-align b-text-gray">20 / 28</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -908,7 +917,7 @@ Active Internet connections (w/o se
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">484.3k</span>
+            <span class="white-color">567.2k</span>
             
 
             <br>
