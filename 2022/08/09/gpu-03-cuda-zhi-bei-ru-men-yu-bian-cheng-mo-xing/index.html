@@ -1,0 +1,1217 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="GPU 系列（三）：CUDA C++ 编程指北（一）·入门与编程模型, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="这是 CUDA C++ 编程指北系列的第一章，梳理 CUDA 的入门概念与编程模型：先讲为什么要用 GPU，再介绍 CUDA 的核心抽象——kernel、线程层级、内存层级与异构编程，最后聊一聊计算能力。
+GPU 的优势为什么要用 GPU ">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>GPU 系列（三）：CUDA C++ 编程指北（一）·入门与编程模型 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20261011.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        GPU 系列（三）：CUDA C++ 编程指北（一）·入门与编程模型
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/GPU/" target="_blank">
+                            <span class="chip bg-color">GPU</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/GPU/" class="post-category" target="_blank">
+                            GPU
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-08-09
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>这是 CUDA C++ 编程指北系列的第一章，梳理 CUDA 的入门概念与编程模型：先讲为什么要用 GPU，再介绍 CUDA 的核心抽象——kernel、线程层级、内存层级与异构编程，最后聊一聊计算能力。</p>
+<h2 id="GPU-的优势"><a href="#GPU-的优势" class="headerlink" title="GPU 的优势"></a>GPU 的优势</h2><p>为什么要用 GPU 呢？相比 CPU，GPU 强在两点。</p>
+<p>GPU 和 CPU 之间的能力差异，源于它们是为不同的目标设计的：CPU 旨在以尽可能快的速度执行一系列操作（称为线程），并且可以同时执行几十个这样的线程；而 GPU 旨在以并行方式执行数千个线程，通过分摊较慢的单线程性能来换取更大的吞吐量。</p>
+<p>GPU 专门用于高度并行计算，因此设计时更多的晶体管被用于数据处理，而不是数据缓存和流控制。可以理解为 CPU 有几十员大将，而 GPU 则有几千名将士。</p>
+<p>将更多的晶体管用于数据处理（例如浮点运算），对于高度并行计算是有益的；GPU 可以通过计算来隐藏内存访问延迟，而不是依赖大型数据缓存和复杂的流控制来避免长时间的内存访问延迟，这一点要注意。</p>
+<p>隐藏延迟怎么理解呢？一般来说，一个应用程序会有顺序部分和并行部分（就像打仗既要有大将也要有士兵），因此系统设计上让 GPU 和 CPU 混合使用以最大化整体性能。具有高度并行性的应用程序，可以利用 GPU 的大规模并行特性实现比 CPU 更高的性能。</p>
+<h2 id="CUDA"><a href="#CUDA" class="headerlink" title="CUDA"></a>CUDA</h2><p>CUDA 是一个支持并行的编程模型，支持很多语言，目前最多的就是和 C++ 结合，当然也可以和 Python 配合，比如 pycuda。</p>
+<p>CUDA 配备了一个软件环境，允许开发人员使用 C++ 作为高级编程语言。除此之外，它还支持其他语言、应用程序编程接口或基于指令的方法，如 FORTRAN、DirectCompute、OpenACC。</p>
+<p>CUDA 并行编程模型的设计目标是让开发者更好更容易地上手，同时对熟悉标准编程语言（如 C）的程序员保持较低的学习曲线（如果会 C++，学 CUDA 会快很多）。</p>
+<p>它的核心是三个关键抽象——线程组层次结构（thread groups hierarchy）、共享内存（shared memories）和屏障同步（barrier synchronization）——作为最小化语言扩展简单地暴露给程序员（即在 C++ 基础语法上稍作扩展）。</p>
+<p>这些抽象提供了细粒度的数据并行性和线程并行性，它们嵌套在粗粒度的数据并行性和任务并行性之内。它们指导程序员将问题划分为可以由线程块独立并行解决的粗粒度子问题，并将每个子问题进一步划分为可以由块内所有线程合作并行解决的更细粒度的部分。</p>
+<p>上述说白了就是：我们可以利用 CUDA 的特性合理安排要执行的任务，划分子任务，让这些线程可以更好地执行我们的算法。</p>
+<p>这种分解保留了语言的表达性，允许线程在解决每个子问题时进行合作，同时实现了自动可扩展性。实际上，每个线程块都可以在 GPU 内的任何可用多处理器上按任何顺序调度，无论是并行还是顺序，因此一份编译后的 CUDA 程序可以在任意数量的多处理器上执行，只有运行时系统需要知道物理多处理器的数量。也就是说，同一份 CUDA 代码可以在不同 GPU 上跑（不过想要极致性能的话，还是需要对特定 GPU 进行调优）。</p>
+<p>运行时系统需要知道当前的显卡有多少个 SM，然后按照情况分配。</p>
+<p>这种可扩展的编程模型允许 GPU 架构通过简单地扩展多处理器和内存分区的数量，来覆盖广泛的市场范围：从高性能的发烧友级 GeForce GPU 和专业的 Quadro、Tesla 计算产品，到各种价格低廉的主流 GeForce GPU。</p>
+<p>GPU 是由很多流多处理器（SM，Streaming Multiprocessor）构成的。一个多线程程序被分成执行彼此独立的线程块，分发给各个 SM，因此具有更多处理器的 GPU 会比处理器较少的 GPU 跑得更快。再通俗点：3080 跑得比 3060 快，因为 3080 的 SM 比 3060 多。</p>
+<h2 id="CUDA-编程模型"><a href="#CUDA-编程模型" class="headerlink" title="CUDA 编程模型"></a>CUDA 编程模型</h2><p>本节介绍 CUDA 编程模型背后的主要概念，并概述它们在 C++ 中的呈现方式。</p>
+<h2 id="Kernel"><a href="#Kernel" class="headerlink" title="Kernel"></a>Kernel</h2><p>CUDA C++ 通过允许程序员定义称为 kernel 的 C++ 函数来扩展 C++。当 kernel 被调用时，它将由 N 个不同的 CUDA 线程并行执行 N 次，而不像常规 C++ 函数那样只执行一次。</p>
+<p>使用 <code>__global__</code> 声明说明符定义 kernel，并且对于给定的 kernel 调用，执行该 kernel 的 CUDA 线程数使用新的 <code>&lt;&lt;&lt;…&gt;&gt;&gt;</code> 执行配置语法指定。执行 kernel 的每个线程都被赋予一个唯一的线程 ID，可以在 kernel 内部通过内置变量访问。</p>
+<p>作为示例，以下代码使用内置变量 <code>threadIdx</code> 将大小为 N 的两个向量 A 和 B 相加，并将结果存储到向量 C 中：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// Kernel definition</span>
+__global__ <span class="token keyword">void</span> <span class="token function">VecAdd</span><span class="token punctuation">(</span><span class="token keyword">float</span><span class="token operator">*</span> A<span class="token punctuation">,</span> <span class="token keyword">float</span><span class="token operator">*</span> B<span class="token punctuation">,</span> <span class="token keyword">float</span><span class="token operator">*</span> C<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">int</span> i <span class="token operator">=</span> threadIdx<span class="token punctuation">.</span>x<span class="token punctuation">;</span>
+    C<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> A<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> B<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment" spellcheck="true">// Kernel invocation with N threads</span>
+    VecAdd<span class="token operator">&lt;&lt;</span><span class="token operator">&lt;</span><span class="token number">1</span><span class="token punctuation">,</span> N<span class="token operator">>></span><span class="token operator">></span><span class="token punctuation">(</span>A<span class="token punctuation">,</span> B<span class="token punctuation">,</span> C<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这里，执行 <code>VecAdd()</code> 的 N 个线程中，每个都执行一次成对加法（pair-wise addition）。</p>
+<h2 id="线程层级（Thread-Hierarchy）"><a href="#线程层级（Thread-Hierarchy）" class="headerlink" title="线程层级（Thread Hierarchy）"></a>线程层级（Thread Hierarchy）</h2><p>为了方便起见，<code>threadIdx</code> 是一个三元素向量，以便使用一维、二维或三维线程索引来标识线程，形成一维、二维或三维线程块，类似下面的定义：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">dim3 threadIdx<span class="token punctuation">,</span> blockDim<span class="token punctuation">,</span> blockIdx<span class="token punctuation">;</span>
+<span class="token keyword">struct</span> __device_builtin__ dim3
+<span class="token punctuation">{</span>
+    <span class="token keyword">unsigned</span> <span class="token keyword">int</span> x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> z<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在这些场景下，比如 vector、matrix、volume 等数据格式，使用这种三元素向量操作就很方便了。一个线程的索引和其线程 ID 之间有直接关系：对于一维块，它们是相同的；对于大小为 (Dx, Dy) 的二维块，索引为 (x, y) 的线程的 ID 是 <code>x + y*Dx</code>；对于大小为 (Dx, Dy, Dz) 的三维块，索引为 (x, y, z) 的线程的 ID 是 <code>x + y*Dx + z*Dx*Dy</code>。</p>
+<p>例如，以下代码将两个大小为 NxN 的矩阵 A 和 B 相加，并将结果存储到矩阵 C 中：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// Kernel definition</span>
+__global__ <span class="token keyword">void</span> <span class="token function">MatAdd</span><span class="token punctuation">(</span><span class="token keyword">float</span> A<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token keyword">float</span> B<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">,</span>
+                       <span class="token keyword">float</span> C<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">int</span> i <span class="token operator">=</span> threadIdx<span class="token punctuation">.</span>x<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> j <span class="token operator">=</span> threadIdx<span class="token punctuation">.</span>y<span class="token punctuation">;</span>
+    C<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> A<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">+</span> B<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment" spellcheck="true">// Kernel invocation with one block of N * N * 1 threads</span>
+    <span class="token keyword">int</span> numBlocks <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    dim3 <span class="token function">threadsPerBlock</span><span class="token punctuation">(</span>N<span class="token punctuation">,</span> N<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    MatAdd<span class="token operator">&lt;&lt;</span><span class="token operator">&lt;</span>numBlocks<span class="token punctuation">,</span> threadsPerBlock<span class="token operator">>></span><span class="token operator">></span><span class="token punctuation">(</span>A<span class="token punctuation">,</span> B<span class="token punctuation">,</span> C<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>每个 block 的线程数是有限制的，因为一个 block 中的所有线程都应该驻留在同一个流多处理器核心上，并且必须共享该核心的有限内存资源（如何更好地分配资源是提升性能的一个考虑点）。在当前 GPU 上，一个线程块最多可以包含 1024 个线程。</p>
+<p>但是，一个 kernel 可以由多个形状相同的线程块执行，因此总线程数等于每个 block 中的线程数乘以 block 数。</p>
+<p>block 被组织成一维、二维或三维网格（grid）。网格中的线程块数量通常由正在处理的数据大小决定，这通常超过系统中处理器的数量（一般超过的话，就会分批送进去，一个跑完换另一个跑）。这是因为 GPU 是为大规模并行处理设计的，它可以同时处理大量的线程；即使实际的物理处理器数量有限，GPU 也可以通过在不同的线程块和线程之间切换来实现高效率。这种设计使得 GPU 能够高效地处理大量数据，即使这些数据远远超过了实际的处理器数量。</p>
+<p>这种组织方式提供了灵活性，允许程序员根据处理的数据或问题的性质来选择最合适的布局。例如，处理图像时可能会选择二维网格，因为图像本身就是二维的。</p>
+<p><code>&lt;&lt;&lt;…&gt;&gt;&gt;</code> 语法中指定的每个块内线程数和每个网格内块数，可以是 int 或 dim3 类型。二维块或网格可以像上面的示例那样指定。</p>
+<p>网格中的每个块都可以通过 kernel 中可访问的一维、二维或三维唯一索引（通过内置 <code>blockIdx</code> 变量）进行标识。线程块的尺寸可通过 kernel 中的内置 <code>blockDim</code> 变量访问。</p>
+<p>将前面的 <code>MatAdd()</code> 示例扩展到处理多个块，代码如下：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// Kernel definition</span>
+__global__ <span class="token keyword">void</span> <span class="token function">MatAdd</span><span class="token punctuation">(</span><span class="token keyword">float</span> A<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token keyword">float</span> B<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">,</span>
+                       <span class="token keyword">float</span> C<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">int</span> i <span class="token operator">=</span> blockIdx<span class="token punctuation">.</span>x <span class="token operator">*</span> blockDim<span class="token punctuation">.</span>x <span class="token operator">+</span> threadIdx<span class="token punctuation">.</span>x<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> j <span class="token operator">=</span> blockIdx<span class="token punctuation">.</span>y <span class="token operator">*</span> blockDim<span class="token punctuation">.</span>y <span class="token operator">+</span> threadIdx<span class="token punctuation">.</span>y<span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>i <span class="token operator">&lt;</span> N <span class="token operator">&amp;&amp;</span> j <span class="token operator">&lt;</span> N<span class="token punctuation">)</span>
+        C<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> A<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">+</span> B<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment" spellcheck="true">// Kernel invocation</span>
+    dim3 <span class="token function">threadsPerBlock</span><span class="token punctuation">(</span><span class="token number">16</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    dim3 <span class="token function">numBlocks</span><span class="token punctuation">(</span>N <span class="token operator">/</span> threadsPerBlock<span class="token punctuation">.</span>x<span class="token punctuation">,</span> N <span class="token operator">/</span> threadsPerBlock<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    MatAdd<span class="token operator">&lt;&lt;</span><span class="token operator">&lt;</span>numBlocks<span class="token punctuation">,</span> threadsPerBlock<span class="token operator">>></span><span class="token operator">></span><span class="token punctuation">(</span>A<span class="token punctuation">,</span> B<span class="token punctuation">,</span> C<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>16x16（256 个线程）的线程块大小在这种情况下虽然是任意选择的，但通常都会选择这样的尺寸。与之前一样，网格被创建为具有足够数量的块，以便每个矩阵元素拥有一个线程。为了简单起见，本例假设每个维度上网格中的线程数可以被该维度上每个块中的线程数整除，尽管不必如此。</p>
+<p>要求线程块能够独立执行：它们必须能够以任何顺序、并行或串行地执行。这种独立性要求允许将线程块按任意顺序跨越任意数量的核心进行调度，使程序员能够编写随着核心数量扩展而扩展的代码。</p>
+<p>由于线程块可以独立地、在任何核心上、按任何顺序执行，程序员编写的代码可以随核心数量的增加而自动扩展。这意味着，如果今天的 GPU 有 16 个核心，而明天的 GPU 有 32 个核心，相同的代码可以在新的 GPU 上运行得更快，因为它可以利用更多的核心来并行处理数据。</p>
+<p>在一个块内部，线程通过共享数据和同步它们的执行来协作处理各自的任务。更准确地说，可以在 kernel 函数中通过调用 <code>__syncthreads()</code> 内置函数来指定同步点；<code>__syncthreads()</code> 作为屏障，在所有线程等待之后才允许其中任何一个继续执行。除了 <code>__syncthreads()</code> 之外，Cooperative Groups API 还提供了丰富多彩的线程同步原语。</p>
+<p>为了有效地协作，共享内存应该是靠近每个处理器核心的低延迟内存（类似于 L1 缓存），而 <code>__syncthreads()</code> 开销不大。</p>
+<h2 id="Thread-Block-Clusters"><a href="#Thread-Block-Clusters" class="headerlink" title="Thread Block Clusters"></a>Thread Block Clusters</h2><p>引入 NVIDIA Compute Capability 9.0 后，CUDA 编程模型引入了一种可选的层次结构，称为 Thread Block Clusters（线程块集群），由线程块组成。与线程块在流多处理器上保证同时调度一样，集群中的线程块也保证在 GPU 中的 GPU Processing Cluster（GPC）上同时调度。</p>
+<p>类似于线程块，集群也可以按照一维、二维或三维进行组织。集群中的线程块数量可以由用户定义，CUDA 支持最多 8 个线程块作为便携式集群大小。请注意，当 GPU 硬件或 MIG 配置过小而无法支持 8 个多处理器时，最大集群大小将相应减小。对这些较小配置以及支持超过 8 个线程块集群大小的较大配置的识别是特定于架构的，可以使用 <code>cudaOccupancyMaxPotentialClusterSize</code> API 查询得到。</p>
+<p>原先的 NVIDIA 结构中，基本的运算部件是 SM（对应编程视角就是 Thread Block，一个 Thread Block 会映射到一个 SM 上），SM 之下就是 L2 Cache 层次了。在 SM 内部，或者说在 Thread Block 内部的线程之间，是可以在 Shared Memory 中获得数据局部性的（线程间数据共享）。</p>
+<p>H100 显卡提出了一个新的「逻辑视角」层次：Thread Cluster，一个 Cluster 内部包含多个 Thread Blocks（也就对应着多个 SM）。为了做到 Cluster 内部的数据共享，硬件和软件上做了几件事——这部分内容正在更新中。</p>
+<h2 id="内存层级"><a href="#内存层级" class="headerlink" title="内存层级"></a>内存层级</h2><p>CUDA 线程在执行过程中可以从多个内存空间访问数据。每个线程都有私有的 local memory；每个线程块都有 shared memory，对于该块中的所有线程可见，并且与该块具有相同的生命周期。同一 thread block cluster 中的线程块可以在彼此的共享内存上执行读取、写入和原子操作。所有线程都可以访问相同的全局内存。</p>
+<p>还有两个额外的只读内存空间可供所有线程访问：常量和纹理内存空间。全局、常量和纹理内存空间针对不同类型的内存使用进行了优化。纹理内存还提供了不同的寻址模式，以及针对某些特定数据格式的过滤（filtering）功能。</p>
+<p>全局、常量以及纹理内存空间在同一应用程序的多次 kernel 启动之间是持续存在的。</p>
+<h2 id="异构编程"><a href="#异构编程" class="headerlink" title="异构编程"></a>异构编程</h2><p>CUDA 编程模型假设 CUDA 线程在一个物理独立的设备上执行，该设备作为运行 C++ 程序的主机的协处理器。例如，当 kernel 在 GPU 上执行，而 C++ 程序的其余部分在 CPU 上执行时，就是这种情况。</p>
+<p>CUDA 编程模型还假设主机和设备都在 DRAM 中维护自己独立的内存空间，分别称为主机内存（host memory）和设备内存（device memory）。因此，程序通过调用 CUDA 运行时来管理对 kernel 可见的全局、常量和纹理内存空间，这包括设备内存的分配和释放，以及主机和设备内存之间的数据传输。</p>
+<p>统一内存（Unified Memory）提供了托管内存来连接主机和设备内存空间。系统中所有的 CPU 和 GPU 都可以访问托管内存，它作为一个具有共同地址空间的单一、连贯的内存映像。这种能力使设备内存能够超额订阅，并且通过消除显式地在主机和设备上镜像数据的需要，可以极大地简化移植应用程序的任务。</p>
+<blockquote>
+<p><strong>注意</strong>：在 host 上代码是串行运行的，而在 device 上是并行运行的。</p>
+</blockquote>
+<h2 id="异步-SIMT-编程模型"><a href="#异步-SIMT-编程模型" class="headerlink" title="异步 SIMT 编程模型"></a>异步 SIMT 编程模型</h2><p>在 CUDA 编程模型中，线程是进行计算或内存操作的最低抽象级别。从基于 NVIDIA Ampere GPU 架构的设备开始，CUDA 编程模型通过异步编程模型提供了对内存操作的加速。异步编程模型定义了与 CUDA 线程相关的异步操作行为，定义了用于同步 CUDA 线程之间的异步屏障行为，还解释和定义了如何使用 <code>cuda::memcpy_async</code> 在 GPU 上进行计算的同时异步移动全局内存中的数据。</p>
+<h2 id="异步操作"><a href="#异步操作" class="headerlink" title="异步操作"></a>异步操作</h2><p>异步操作被定义为由 CUDA 线程启动并异步执行的操作，就像由另一个线程执行一样。在良好形式的程序中，一个或多个 CUDA 线程与异步操作同步。启动异步操作的 CUDA 线程不需要是同步线程之一。</p>
+<p>这样的异步线程（类似于线程）始终与启动异步操作的 CUDA 线程相关联。异步操作使用同步对象来同步完成该操作。这种同步对象可以由用户显式管理（例如 <code>cuda::memcpy_async</code>），也可以在库内隐式管理（例如 <code>cooperative_groups::memcpy_async</code>）。</p>
+<p>同步对象可以是 <code>cuda::barrier</code> 或 <code>cuda::pipeline</code>。这些同步对象可用于不同的线程范围（thread scope），范围定义了可能使用同步对象与异步操作同步的线程集合。下表定义了 CUDA C++ 中可用的线程范围及其可与每个范围进行同步的线程。</p>
+<table>
+<thead>
+<tr>
+<th>线程范围</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cuda::thread_scope::thread_scope_thread</code></td>
+<td>只有发起异步操作的 CUDA 线程参与同步。</td>
+</tr>
+<tr>
+<td><code>cuda::thread_scope::thread_scope_block</code></td>
+<td>与发起线程处于同一线程块中的所有或任意 CUDA 线程参与同步。</td>
+</tr>
+<tr>
+<td><code>cuda::thread_scope::thread_scope_device</code></td>
+<td>与发起线程处于同一 GPU 设备中的所有或任意 CUDA 线程参与同步。</td>
+</tr>
+<tr>
+<td><code>cuda::thread_scope::thread_scope_system</code></td>
+<td>与发起线程处于同一系统中的所有或任意 CUDA 或 CPU 线程参与同步。</td>
+</tr>
+</tbody></table>
+<p>这些线程范围是标准 C++ 在 CUDA 标准 C++ 库（libcu++）中的扩展实现。</p>
+<h2 id="计算能力（Compute-Capability）"><a href="#计算能力（Compute-Capability）" class="headerlink" title="计算能力（Compute Capability）"></a>计算能力（Compute Capability）</h2><p>设备的计算能力由版本号表示，有时也称为「SM 版本」。此版本号标识 GPU 硬件支持的功能，并在运行时由应用程序用于确定当前 GPU 上可用的硬件特性和/或指令。</p>
+<p>计算能力包括主要修订号 X 和次要修订号 Y，并以 X.Y 表示。</p>
+<p>具有相同主要修订号的设备具有相同的核心架构。基于 NVIDIA Hopper GPU 架构的设备主要修订号为 9，基于 NVIDIA Ampere GPU 架构的设备主要修订号为 8，基于 Volta 架构的设备主要修订号为 7，基于 Pascal 架构的设备主要修订号为 6，基于 Maxwell 架构的设备主要修订号为 5，基于 Kepler 架构的设备主要修订号为 3。</p>
+<p>次要修订号对应核心体系结构中递增的改进，可能包括新功能。</p>
+<p>Turing 是计算能力 7.5 设备使用的体系结构，它是基于 Volta 体系结构的增量更新。</p>
+<p>不同的计算能力对数据类型的支持也不一样。</p>
+<p>特定 GPU 的计算能力版本不应与 CUDA 版本混淆（例如 CUDA 7.5、CUDA 8、CUDA 9），后者是 CUDA 软件平台的版本。CUDA 平台由应用程序开发人员使用，以创建可在许多代 GPU 架构上运行的应用程序，包括尚未发明的未来 GPU 架构。虽然新版 CUDA 平台通常通过支持该体系结构的计算能力版本来添加对新 GPU 体系结构的本机支持，但新版 CUDA 平台通常还包括独立于硬件生成的软件功能。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/08/02/gpu-02-cuda-bian-cheng-ru-men-ji-jian/">GPU 系列（二）：CUDA 编程入门极简</a></li>
+<li><a href="/2022/07/25/gpu-xi-lie-dao-du/">GPU 系列导读</a></li>
+<li>下一篇：<a href="/2022/08/16/gpu-04-cuda-zhi-bei-bian-cheng-jie-kou/">GPU 系列（四）：CUDA C++ 编程指北（二）·编程接口</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《GPU 系列（三）：CUDA C++ 编程指北（一）·入门与编程模型》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/08/09/gpu-03-cuda-zhi-bei-ru-men-yu-bian-cheng-mo-xing/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/08/10/duo-jin-cheng-duo-xian-cheng-02-linux-jin-cheng-chu-bu-liao-jie/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="多进程多线程系列（二）：Linux 进程初步了解">
+                        
+                        <span class="card-title">多进程多线程系列（二）：Linux 进程初步了解</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            进程是操作系统中最基础的概念之一。本文从进程的定义出发，整理进程的特性、进程的创建与终止、进程组与会话，以及多进程编程中需要留意的竞态条件等基础知识。
+进程进程，是计算机中的程序关于某数据集合上的一次运行活动，是系统进行资源分配和调度的基本
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-10
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/08/05/duo-jin-cheng-duo-xian-cheng-01-cao-zuo-xi-tong-jin-cheng-yu-xian-cheng/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="多进程多线程系列（一）：操作系统、进程与线程">
+                        
+                        <span class="card-title">多进程多线程系列（一）：操作系统、进程与线程</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            作为软件开发者，我们几乎只需要知道计算机硬件由 CPU、内存和 I/O 设备组成就可以了，其他细节不一定要详细地了解。本文我们将简单介绍计算机的层次化结构和操作系统；而后讨论 Linux 中的进程与线程。
+层次化的好处都有啥？层次化的好处都
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-05
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

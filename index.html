@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -304,28 +311,17 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
 
 
-            <div class="cover-btns">
-                <a href="#indexCard" class="waves-effect waves-light btn">
-                    <i class="fa fa-angle-double-down"></i>开始阅读
-                </a>
-
-                
-                <a href="https://github.com/wuhangchen" class="waves-effect waves-light btn" target="_blank">
-                    <i class="fa fa-github-alt"></i>Github
-                </a>
-                
-            </div>
             <div class="cover-social-link">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
@@ -445,7 +441,384 @@ $(function () {
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/05/08/duan-ce-xiao-mo-xing-tensorrt-hou-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/3.jpg" class="responsive-img" alt="端侧小模型后端实战（六）：TensorRT 在 Jetson 上的引擎构建" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型后端实战（六）：TensorRT 在 Jetson 上的引擎构建</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            Jetson 上的推理优化有个绕不开的前提：TensorRT 的引擎文件不是「转换一次、到处拷贝」的通用产物。它绑定具体的 GPU 型号、CUDA 版本、TensorRT 版本，在同一块板子上能跑的 .engine，换一块型号或环境不同的板
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-05-08
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/05/01/duan-ce-xiao-mo-xing-onnxruntime-hou-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="端侧小模型后端实战（五）：ONNX Runtime 的跨平台兜底" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型后端实战（五）：ONNX Runtime 的跨平台兜底</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            做端侧推理的工程同学大概都经历过这样的场景：模型在 PC 上跑得好好的，一上板子就要换一套 SDK、换一种模型格式、换一份推理代码，原本三天能收敛的验证，硬生生拖成两周。更麻烦的是，当某个厂商的 NPU 路径调不通时，团队连一个「能跑起来但
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-05-01
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/04/24/duan-ce-xiao-mo-xing-mnn-hou-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            端侧小模型里有一类需求很别扭：模型本身不大，几 MB 而已，但部署环境很不确定。同一套人脸检测、手势识别、人体检测模型，算法同学在 x86 上调试，工程同学要把它编进 Android 手机和车机。如果为每个平台各维护一份模型、各写一套加载代
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-04-24
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/04/17/duan-ce-xiao-mo-xing-acl-hou-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261013.jpg" class="responsive-img" alt="端侧小模型后端实战（三）：ACL 在海思 SVP 上的内存与缓存" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型后端实战（三）：ACL 在海思 SVP 上的内存与缓存</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            在摄像头这条产品线上，硬件换代比模型迭代快得多。一台 IPC 定型之后，检测网络可能两年不动，主控却已经从上一代方案换成了 Hi3403；车载座舱也一样，同一套状态识别模型要在不同批次的模组上跑。这类设备的共同点很一致：算力有限、内存紧张，
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-04-17
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/04/10/duan-ce-xiao-mo-xing-hiai-hou-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="端侧小模型后端实战（二）：HiAI 在麒麟 NPU 上的集成" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型后端实战（二）：HiAI 在麒麟 NPU 上的集成</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            华为这条线在端侧推理里有点特殊。HiAI 是华为自家的推理通道，绑定麒麟 SoC 的 NPU，文档和示例更新得慢，接口命名还停留在早期 Java demo 的年代；但在存量的华为手机和平板上，它几乎是唯一能稳定调用 NPU 的通道。所以这个
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-04-10
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/04/03/duan-ce-xiao-mo-xing-qnn-hou-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="端侧小模型后端实战（一）：QNN 的模型转换、加载与推理" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型后端实战（一）：QNN 的模型转换、加载与推理</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            端侧小模型真正的麻烦，很少在模型自己身上。车载座舱里的端侧视觉任务，跑的都是几 MB 的轻量网络：人体检测（例如 DEIM）、手掌检测、手部关键点检测、手势识别，结构谈不上新，训练一轮能用很久。麻烦在于它们要同时落在骁龙车机和手机上，SoC
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-04-03
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/03/27/duan-ce-tui-li-liu-chong-hou-duan-tong-yi-feng-zhuang/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260917.jpg" class="responsive-img" alt="端侧小模型六种推理后端的统一封装实战" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型六种推理后端的统一封装实战</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            ⚡ 编译期切换 · 六种 NPU · 同一条生命周期
+端侧推理这个话题，一聊就容易聊成大模型。但真正量大面广的，是那些几 MB 的小模型：人体检测、手掌检测、手部关键点检测、手势识别、人脸检测。它们跑在车机、手机、IPC 摄像头里，模型换不
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-03-27
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/03/27/duan-ce-xiao-mo-xing-xi-lie-dao-du/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="端侧小模型系列导读：六种推理后端的实战路线图" loading="lazy">
+                            
+                            <span class="card-title">端侧小模型系列导读：六种推理后端的实战路线图</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            端侧推理的工程量，大半不在模型上。同一个模型，换成高通的芯片要走 QNN，换成麒麟要走 HiAI，换成海思的摄像头方案要走 SVP ACL；算法同学在 PC 上用 ONNX Runtime 验证，工程同学在 Jetson 上用 Tensor
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-03-27
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
@@ -453,7 +826,7 @@ $(function () {
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260918.jpg" class="responsive-img" alt="端侧大模型性能调优在高通芯片上实战">
+                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="端侧大模型性能调优在高通芯片上实战" loading="lazy">
                             
                             <span class="card-title">端侧大模型性能调优在高通芯片上实战</span>
                         </div>
@@ -501,7 +874,7 @@ $(function () {
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="高通 QNN 全景拆解（二）：从模型量化到模型推理的完整部署实战">
+                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="高通 QNN 全景拆解（二）：从模型量化到模型推理的完整部署实战" loading="lazy">
                             
                             <span class="card-title">高通 QNN 全景拆解（二）：从模型量化到模型推理的完整部署实战</span>
                         </div>
@@ -551,7 +924,7 @@ Step 1：模型获取从
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="高通 QNN 全景拆解（一）：从框架到硬件的完整软件栈">
+                            <img src="/medias/featureimages/bing-20261015.jpg" class="responsive-img" alt="高通 QNN 全景拆解（一）：从框架到硬件的完整软件栈" loading="lazy">
                             
                             <span class="card-title">高通 QNN 全景拆解（一）：从框架到硬件的完整软件栈</span>
                         </div>
@@ -602,7 +975,7 @@ Step 1：模型获取从
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Jetson 系列（四）：V4L2 到底是什么">
+                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="Jetson 系列（四）：V4L2 到底是什么" loading="lazy">
                             
                             <span class="card-title">Jetson 系列（四）：V4L2 到底是什么</span>
                         </div>
@@ -645,398 +1018,23 @@ Step 1：模型获取从
                 </div>
             </div>
             
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/03/05/gao-tong-qnn-xi-lie-dao-du/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="高通 QNN 系列导读：端侧 AI 部署三部曲">
-                            
-                            <span class="card-title">高通 QNN 系列导读：端侧 AI 部署三部曲</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            如果你在做端侧 AI——手机、车机还是 IoT——高通的 QNN 都绕不过去。这个系列三篇，从软件栈全景讲到部署实战，再讲到性能调优，按发文时间顺序读即是推荐阅读顺序。
-全系列
-高通 QNN 全景拆解（一）：从框架到硬件的完整软件栈：六层软
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-03-05
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/高通QNN/" class="post-category" target="_blank">
-                                    高通QNN
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/高通QNN/" target="_blank">
-                            <span class="chip bg-color">高通QNN</span>
-                        </a>
-                        
-                    </div>
-                    
+        </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
                 </div>
             </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/03/02/jetson-yolov8-quan-lian-lu-jia-su/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Jetson 系列（三）：YOLOv8 + 相机 pipeline 全链路加速">
-                            
-                            <span class="card-title">Jetson 系列（三）：YOLOv8 + 相机 pipeline 全链路加速</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            “模型在 PC 上跑得飞快，一上 Orin 就卡成 PPT？”
-“TensorRT 引擎建好了，但端到端延迟还是高得离谱？”
-在工业 AI 视觉落地中，全链路性能才是王道。从相机采集 → 图像预处理 → 模型推理 → 后处理输出，任何一环的
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-03-02
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Jetson/" class="post-category" target="_blank">
-                                    Jetson
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Jetson/" target="_blank">
-                            <span class="chip bg-color">Jetson</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/02/25/jetson-yolo-tui-li-you-hua/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="Jetson 系列（二）：跑满帧目标检测——从 5FPS 到接近硬件极限">
-                            
-                            <span class="card-title">Jetson 系列（二）：跑满帧目标检测——从 5FPS 到接近硬件极限</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            YOLO11 + TensorRT FP16 + V4L2 零拷贝 + 双缓冲流水线，榨干 Jetson Orin Nano Super 的每一帧性能
-第一章：前言——为什么你的 Jetson 跑 YOLO 只有 5FPS？如果你刚拿到一块
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-02-25
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Jetson/" class="post-category" target="_blank">
-                                    Jetson
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Jetson/" target="_blank">
-                            <span class="chip bg-color">Jetson</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/02/20/jetson-an-zhuang-jetpack/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Jetson 系列（一）：Orin 安装 Jetpack">
-                            
-                            <span class="card-title">Jetson 系列（一）：Orin 安装 Jetpack</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            在本文中，您将找到在主机上安装 Jetpack 的指南。本部分假设您已经安装了 NVIDIA SDK Manager，要了解 SDK Manager，请查看安装 SDK Manager 部分。
-以下小节介绍了在主机上安装 Jetpack 5
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-02-20
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Jetson/" class="post-category" target="_blank">
-                                    Jetson
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Jetson/" target="_blank">
-                            <span class="chip bg-color">Jetson</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/02/16/jetson-xi-lie-dao-du/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="Jetson 系列导读：从环境搭建到视觉流水线">
-                            
-                            <span class="card-title">Jetson 系列导读：从环境搭建到视觉流水线</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            这个系列记录 Jetson Orin 上的完整视觉开发路径：先把环境搭起来，再把目标检测榨到硬件极限，然后打通相机到推理的全链路，最后补上 V4L2 这块底层拼图。4 篇文章按发文时间顺序读即是推荐阅读顺序。
-全系列
-Jetson 系列（一
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-02-16
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Jetson/" class="post-category" target="_blank">
-                                    Jetson
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Jetson/" target="_blank">
-                            <span class="chip bg-color">Jetson</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/02/15/llm-tou-ji-jie-ma/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="LLM 推理系列（七）：投机解码（Speculative Decoding）">
-                            
-                            <span class="card-title">LLM 推理系列（七）：投机解码（Speculative Decoding）</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            概述投机解码（Speculative Decoding）是一种新兴技术，用于加速大型语言模型（LLM）的推理过程。该方法不仅能够显著提升推理速度，还能保持解码质量，因此受到广泛关注。本文将简要介绍投机解码的实现原理，并探讨对该算法原始实现的
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-02-15
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/LLM/" class="post-category" target="_blank">
-                                    LLM
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/LLM/" target="_blank">
-                            <span class="chip bg-color">LLM</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/02/10/llm-nei-cun-rong-liang/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="LLM 推理系列（六）：内存容量——端侧 AI 的入场券">
-                            
-                            <span class="card-title">LLM 推理系列（六）：内存容量——端侧 AI 的入场券</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            LLM 内存占用的构成：三大核心部分的量化分析要理解内存瓶颈，首先需要精确拆解 LLM 在运行时到底消耗了什么。其内存占用主要由三个动态和静态的部分构成，每一部分都有其详细的计算规则。
-1. 模型权重（Model Weights）这是模型最
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-02-10
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/LLM/" class="post-category" target="_blank">
-                                    LLM
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/LLM/" target="_blank">
-                            <span class="chip bg-color">LLM</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/02/05/llm-nei-cun-dai-kuan/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="LLM 推理系列（五）：内存带宽——端侧 LLM 的第一瓶颈">
-                            
-                            <span class="card-title">LLM 推理系列（五）：内存带宽——端侧 LLM 的第一瓶颈</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            在 AI 大模型席卷一切的今天，我们都期待手机成为真正的”口袋里的AI大脑”。但你有没有感觉，手机上的 AI 助手总是慢半拍？无论是想让它快速总结一篇长文，还是在图片编辑时使用”AI消除”功能，那种等待的延迟感，总在提醒我们”理想与现实的差
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-02-05
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/LLM/" class="post-category" target="_blank">
-                                    LLM
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/LLM/" target="_blank">
-                            <span class="chip bg-color">LLM</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
         </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -1046,7 +1044,7 @@ Jetson 系列（一
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">1 / 28</div>
+            <div class="center-align b-text-gray">1 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -1059,6 +1057,10 @@ Jetson 系列（一
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -1067,29 +1069,13 @@ Jetson 系列（一
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -1120,14 +1106,12 @@ Jetson 系列（一
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -1137,7 +1121,7 @@ Jetson 系列（一
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -1159,15 +1143,7 @@ Jetson 系列（一
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1176,8 +1152,110 @@ Jetson 系列（一
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1207,12 +1285,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1221,8 +1299,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1239,8 +1315,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

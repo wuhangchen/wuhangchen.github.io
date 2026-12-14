@@ -1,0 +1,1554 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="GPU 系列（五）：深入 GPU 硬件架构, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="一、导言对于大多数图形渲染开发者，GPU 是既熟悉又陌生的部件：熟悉的是每天都需要跟它打交道，陌生的是 GPU 就如一个黑盒，不知道其内部硬件架构，更无从谈及其运行机制。
+本文以 NVIDIA 作为主线，将试图全面且深入地剖析 GPU 的硬">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>GPU 系列（五）：深入 GPU 硬件架构 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/17.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        GPU 系列（五）：深入 GPU 硬件架构
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/GPU/" target="_blank">
+                            <span class="chip bg-color">GPU</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/GPU/" class="post-category" target="_blank">
+                            GPU
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-08-23
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    9.7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    37 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="一、导言"><a href="#一、导言" class="headerlink" title="一、导言"></a>一、导言</h2><p>对于大多数图形渲染开发者，GPU 是既熟悉又陌生的部件：熟悉的是每天都需要跟它打交道，陌生的是 GPU 就如一个黑盒，不知道其内部硬件架构，更无从谈及其运行机制。</p>
+<p>本文以 NVIDIA 作为主线，将试图全面且深入地剖析 GPU 的硬件架构及运行机制，主要涉及 PC 桌面级的 GPU，不会覆盖移动端、专业计算、图形工作站级别的 GPU。</p>
+<p>若要通读本文，要求读者有一定图形学的基础，了解 GPU 渲染管线，最好写过 HLSL、GLSL 等 shader 代码。</p>
+<h3 id="1-1-为何要了解-GPU？"><a href="#1-1-为何要了解-GPU？" class="headerlink" title="1.1 为何要了解 GPU？"></a>1.1 为何要了解 GPU？</h3><p>了解 GPU 硬件架构和理解运行机制，笔者认为好处多多：既能更游刃有余地发挥 GPU 的强大性能，也能为渲染性能的分析、优化和调试提供思路与方向，还有助于理解图形 API 与引擎渲染模块背后的运作机制。</p>
+<h3 id="1-2-内容要点"><a href="#1-2-内容要点" class="headerlink" title="1.2 内容要点"></a>1.2 内容要点</h3><p>本文的内容要点提炼如下：GPU 的概念、历史与功能；GPU 的宏观与微观物理结构，以及 NVIDIA 各代典型架构；GPU 的运行机制，包括渲染总览、逻辑管线、SIMD 与 SIMT、co-issue、分支语句、Early-Z、统一着色器架构、像素块等关键技术，以及资源机制与 Shader 运行机制和利用扩展例证；最后是 CPU 与 GPU 的对比、渲染优化建议和 GPU 的未来展望。</p>
+<h3 id="1-3-带着问题阅读"><a href="#1-3-带着问题阅读" class="headerlink" title="1.3 带着问题阅读"></a>1.3 带着问题阅读</h3><p>适当带着问题去阅读技术文章，通常能加深理解和记忆，阅读本文可带着以下问题：</p>
+<ol>
+<li>GPU 是如何与 CPU 协调工作的？</li>
+<li>GPU 也有缓存机制吗？有几层？它们的速度差异多少？</li>
+<li>GPU 的渲染流程有哪些阶段？它们的功能分别是什么？</li>
+<li>Early-Z 技术是什么？发生在哪个阶段？这个阶段还会发生什么？会产生什么问题？如何解决？</li>
+<li>SIMD 和 SIMT 是什么？它们的好处是什么？co-issue 呢？</li>
+<li>GPU 是并行处理的么？若是，硬件层是如何设计和实现的？</li>
+<li>GPC、TPC、SM 是什么？Warp 又是什么？它们和 Core、Thread 之间的关系如何？</li>
+<li>顶点着色器（VS）和像素着色器（PS）可以是同一处理单元吗？为什么？</li>
+<li>像素着色器（PS）的最小处理单位是 1 像素吗？为什么？会带来什么影响？</li>
+<li>Shader 中的 if、for 等语句会降低渲染效率吗？为什么？</li>
+<li>如下图，渲染相同面积的图形，三角形数量少（左）的还是数量多（右）的效率更快？为什么？</li>
+</ol>
+<p><img src="img_8.png" alt="渲染相同面积的方形区域：左侧仅由 2 个大三角形构成，右侧由 4x4 网格细分成 32 个小三角形"></p>
+<ol start="12">
+<li>GPU Context 是什么？有什么作用？</li>
+<li>造成渲染瓶颈的问题很可能有哪些？该如何避免或优化它们？</li>
+</ol>
+<p>如果阅读完本文，能够非常清晰地回答以上所有问题，那么，恭喜你掌握到本文的精髓了！</p>
+<h2 id="二、GPU-概述"><a href="#二、GPU-概述" class="headerlink" title="二、GPU 概述"></a>二、GPU 概述</h2><h3 id="2-1-GPU-是什么？"><a href="#2-1-GPU-是什么？" class="headerlink" title="2.1 GPU 是什么？"></a>2.1 GPU 是什么？</h3><p>GPU 全称是 Graphics Processing Unit，图形处理单元。它的功能最初与名字一致，是专门用于绘制图像和处理图元数据的特定芯片，后来渐渐加入了其它很多功能。</p>
+<p><img src="img.jpeg" alt="NVIDIA GPU 芯片实物图：绿色 PCB 封装上的 NVIDIA 显示核心"></p>
+<p>我们日常讨论 GPU 和显卡时，经常混为一谈，严格来说是有所区别的。GPU 是显卡（Video card、Display card、Graphics card）最核心的部件，但除了 GPU，显卡还有散热器、通讯元件、与主板和显示器连接的各类插槽。</p>
+<p>对于 PC 桌面，生产 GPU 的厂商主要有两家：NVIDIA 和 AMD。当然，NVIDIA 和 AMD 也都生产移动端、图形工作站类型的 GPU。此外，生产移动端显卡的厂商还有 ARM、Imagination Technology、高通等公司。</p>
+<h3 id="2-2-GPU-历史"><a href="#2-2-GPU-历史" class="headerlink" title="2.2 GPU 历史"></a>2.2 GPU 历史</h3><p>GPU 自上世纪 90 年代出现雏形以来，经过 20 多年的发展，已经发展成不仅仅是渲染图形这么简单，还包含了数学计算、物理模拟、AI 运算等功能。</p>
+<h4 id="2-2-1-NV-GPU-发展史"><a href="#2-2-1-NV-GPU-发展史" class="headerlink" title="2.2.1 NV GPU 发展史"></a>2.2.1 NV GPU 发展史</h4><p>GPU 的发展有清晰的时间脉络，历代旗舰产品（如 NV30、NV40）的渲染画面及其特性都标志着当时的技术节点。从中可以看出来，GPU 硬件是伴随着图形 API 标准、游戏一起发展的，并且它们形成了相辅相成、相互促进的良性关系。</p>
+<h4 id="2-2-2-NV-GPU-架构发展史"><a href="#2-2-2-NV-GPU-架构发展史" class="headerlink" title="2.2.2 NV GPU 架构发展史"></a>2.2.2 NV GPU 架构发展史</h4><p>众所周知，CPU 的发展符合摩尔定律：每 18 个月速度翻倍。</p>
+<p><img src="img_9.png" alt="处理芯片晶体管数量按摩尔定律增长（1971 年至 2011 年从 2300 个增长到 26 亿个），右侧为 Intel 创始人摩尔本人"></p>
+<p>而 NVIDIA 创始人黄仁勋在很多年前曾信誓旦旦地说，GPU 的速度和功能要超越摩尔定律，每 6 个月就翻一倍。NV 的 GPU 发展史证明，他确实做到了！GPU 的提速幅率远超 CPU：</p>
+<p><img src="img_10.png" alt="NVIDIA GPU 与 Intel CPU 的理论浮点性能（GFLOP/s）对比曲线：从 GeForce FX 5800 到 GeForce 780 Ti，GPU 单精度、双精度性能的提升速度远超 CPU"></p>
+<p>NVIDIA GPU 架构历经多次变革，从起初的 Tesla 发展到最新的 Turing 架构，发展史可分为以下时间节点。</p>
+<p>下图是部分 GPU 架构的发展历程：</p>
+<p><img src="img_11.png" alt="NVIDIA GPU 架构每瓦性能演进时间线：Tesla（引入 CUDA）、Fermi（支持 FP64）、Kepler（动态并行）、Maxwell（更高能效）、Pascal（统一内存、堆叠 DRAM 与 NVLINK）"></p>
+<h3 id="2-3-GPU-的功能"><a href="#2-3-GPU-的功能" class="headerlink" title="2.3 GPU 的功能"></a>2.3 GPU 的功能</h3><p>现代 GPU 除了绘制图形外，还担当了很多额外的功能，综合起来包括：通用数学计算、物理模拟、AI 运算等方面。</p>
+<h2 id="三、GPU-物理架构"><a href="#三、GPU-物理架构" class="headerlink" title="三、GPU 物理架构"></a>三、GPU 物理架构</h2><h3 id="3-1-GPU-宏观物理结构"><a href="#3-1-GPU-宏观物理结构" class="headerlink" title="3.1 GPU 宏观物理结构"></a>3.1 GPU 宏观物理结构</h3><p>由于纳米工艺的引入，GPU 可以将数以亿计的晶体管和电子器件集成在一个小小的芯片内。从宏观物理结构上看，现代大多数桌面级 GPU 的大小跟数枚硬币同等大小，部分甚至比一枚硬币还小（下图）。</p>
+<p><img src="img_1.jpeg" alt="比硬币还小的移动端显示芯片（高通骁龙 853）与硬币的实物对比"></p>
+<p>当 GPU 结合散热风扇、PCI 插槽、HDMI 接口等部件之后，就组成了显卡（下图）。</p>
+<p><img src="img_2.jpeg" alt="结合了散热风扇、PCB 与显示输出接口的 NVIDIA TITAN RTX 显卡"></p>
+<p>显卡不能独立工作，需要装载在主板上，结合 CPU、内存、显存、显示器等硬件设备，组成完整的 PC 机。</p>
+<p><img src="img_3.jpeg" alt="搭载了显卡的主板"></p>
+<h3 id="3-2-GPU-微观物理结构"><a href="#3-2-GPU-微观物理结构" class="headerlink" title="3.2 GPU 微观物理结构"></a>3.2 GPU 微观物理结构</h3><p>GPU 的微观结构因不同厂商、不同架构都会有所差异，但核心部件、概念、以及运行机制大同小异。下面将展示部分架构的 GPU 微观物理结构。</p>
+<h4 id="3-2-1-NVidia-Tesla-架构"><a href="#3-2-1-NVidia-Tesla-架构" class="headerlink" title="3.2.1 NVidia Tesla 架构"></a>3.2.1 NVidia Tesla 架构</h4><p><img src="img_12.png" alt="NVIDIA Tesla 架构总览框图：7 个 TPC（各含 2 个 SM），SM 内含 I-Cache、MT Issue、C-Cache、8 个 SP、2 个 SFU 与共享内存，经互联网络连接 ROP、L2 缓存与 DRAM"></p>
+<p>Tesla 微观架构总览图如上，它的主要特性和概念包括：以 TPC（Texture/Processor Cluster，纹理/处理器簇）为中间层级，每个 TPC 包含若干个 SM（Stream Multiprocessor，流式多处理器）；SM 内部由多个 SP（Streaming Processor，流式处理器）承担运算，并配备 <code>SFU</code>（Special Function Unit，特殊功能单元）、共享内存与纹理单元；芯片级则通过互联网络连接 ROP、L2 缓存、DRAM 与显示接口等模块。</p>
+<h4 id="3-2-2-NVidia-Fermi-架构"><a href="#3-2-2-NVidia-Fermi-架构" class="headerlink" title="3.2.2 NVidia Fermi 架构"></a>3.2.2 NVidia Fermi 架构</h4><p><img src="img_13.png" alt="NVIDIA Fermi 架构框图：左侧为芯片整体布局（SM 阵列、L2 缓存、GigaThread 与 DRAM），右侧为单个 SM 细节（warp 调度器与分发单元、32,768×32-bit 寄存器文件、32 个 Core、16 个 LD/ST、4 个 SFU 与 64KB 共享内存/L1 缓存）"></p>
+<p>Fermi 架构如上图，它的特性如下：每个 CUDA 处理器拥有完整流水线的整数运算单元（ALU）和浮点运算单元（FPU）；相比前代拥有更多的处理核心和更快的算术运算；寄存器文件容量为 32,768 × 32-bit；内存受 SECDED（Single-Error Correct Double-Error Detect）ECC 纠错码保护；SM 内配备 warp 调度器与分发单元、LD/ST 单元和 SFU，底部为 64KB 共享内存/L1 缓存与 Uniform Cache。</p>
+<h4 id="3-2-3-NVidia-Maxwell-架构"><a href="#3-2-3-NVidia-Maxwell-架构" class="headerlink" title="3.2.3 NVidia Maxwell 架构"></a>3.2.3 NVidia Maxwell 架构</h4><p><img src="img_14.png" alt="Maxwell 架构 GM204 GPU 框图：4 个 GPC、每个 GPC 含 4 个 SMM，顶部为 GigaThread Engine，中部为 L2 缓存与显存控制器"></p>
+<p>采用了 Maxwell 的 GM204，拥有 4 个 GPC，每个 GPC 有 4 个 SM，对比 Tesla 架构来说，在处理单元上有了很大的提升。</p>
+<h4 id="3-2-4-NVidia-Kepler-架构"><a href="#3-2-4-NVidia-Kepler-架构" class="headerlink" title="3.2.4 NVidia Kepler 架构"></a>3.2.4 NVidia Kepler 架构</h4><p><img src="img_15.png" alt="Kepler 架构 SMX 内部结构：4 个 warp 调度器与 8 个分发单元、65,536×32-bit 寄存器文件、192 个 Core 与 64 个 DP 单元、32 个 LD/ST 与 32 个 SFU、64KB 共享内存/L1 缓存及 48KB 只读数据缓存"></p>
+<p>Kepler 除了在硬件上有了提升、有了更多处理单元之外，还将 SM 升级到了 SMX。SMX 是改进的架构，支持动态创建渲染线程（下图），以降低延迟。</p>
+<p><img src="img_16.png" alt="动态并行（Dynamic Parallelism）示意：Kepler GPU 可根据数据动态启动新线程，无需像 Fermi 那样每轮都返回 CPU"></p>
+<h4 id="3-2-5-NVidia-Turing-架构"><a href="#3-2-5-NVidia-Turing-架构" class="headerlink" title="3.2.5 NVidia Turing 架构"></a>3.2.5 NVidia Turing 架构</h4><p><img src="img_17.png" alt="Turing 架构 TU102 GPU 整体框图：6 个 GPC（各含 6 个 TPC 与光栅化引擎），每个 SM 配备 RT Core，中部为 L2 缓存，底部为高速 Hub 与 NVLink（两组 x8 链路）"></p>
+<p>上图是采纳了 Turing 架构的 TU102 GPU，它的特点如下：整体由 6 个 GPC 组成，每个 GPC 包含多个 TPC 和一个光栅化引擎（Raster Engine）；每个 TPC 含两个 SM，每个 SM 都配备了独立的 RT Core（光线追踪核心）和 Tensor Core；图元由 PolyMorph Engine 分发处理；芯片级配备大容量 L2 缓存、PCI Express 3.0 主机接口、高速 Hub 与 NVLink 高速互连。</p>
+<p>单个 SM 的结构图如下：</p>
+<p><img src="img_18.png" alt="Turing 架构单个 SM 内部结构：4 个处理块（各含 warp 调度器与分发单元、16,384×32-bit 寄存器文件、INT32/FP32 核心、Tensor Core、4 个 LD/ST 与 1 个 SFU），共享 96KB L1 数据缓存/共享内存、纹理单元与 RT Core"></p>
+<p>每个 SM 包含：4 组处理块，每组拥有独立的 warp 调度器、16,384 × 32-bit 寄存器文件、INT32 与 FP32 核心、Tensor Core、4 个 LD/ST 单元和 1 个 SFU；整个 SM 共享 96KB 可配置的 L1 数据缓存/共享内存、4 个纹理单元（Tex）以及 1 个 RT Core。</p>
+<p>TU102 GPU 芯片实物图：</p>
+<p><img src="img_19.png" alt="TU102 GPU 芯片实物图：可见 SM 阵列、L2 缓存与显存控制器的布局"></p>
+<h3 id="3-3-GPU-架构的共性"><a href="#3-3-GPU-架构的共性" class="headerlink" title="3.3 GPU 架构的共性"></a>3.3 GPU 架构的共性</h3><p>纵观上一节的所有 GPU 架构，可以发现它们虽然有所差异，但存在着很多相同的概念和部件：GPC（图形处理簇）、TPC（纹理处理簇）、<code>SM</code>（流式多处理器）、Core（运算核心）、<code>SFU</code>、LD/ST 单元、<code>warp</code> 调度器与分发单元、<code>PolyMorph Engine</code>、光栅化引擎（Raster Engine）、<code>ROP</code>、寄存器文件、共享内存、L1/L2 缓存以及 <code>Crossbar</code> 互联网络等。</p>
+<p>以上各个部件的用途将在下一章详细阐述。</p>
+<p>GPU 为什么会有这么多层级且有这么多雷同的部件？答案是 GPU 的任务是天然并行的，现代 GPU 的架构皆是以高度并行能力而设计的。</p>
+<h2 id="四、GPU-运行机制"><a href="#四、GPU-运行机制" class="headerlink" title="四、GPU 运行机制"></a>四、GPU 运行机制</h2><h3 id="4-1-GPU-渲染总览"><a href="#4-1-GPU-渲染总览" class="headerlink" title="4.1 GPU 渲染总览"></a>4.1 GPU 渲染总览</h3><p>由上一章可得知，现代 GPU 有着相似的结构，有很多相同的部件，在运行机制上，也有很多共同点。下面是 Fermi 架构的运行机制总览图：</p>
+<p><img src="img_20.png" alt="基于 Fermi 逻辑管线的 NVIDIA 架构运行机制总览图：warp 调度与分支分歧处理，以及 Fermi/Kepler/Maxwell 架构的演进对比"></p>
+<p>从 Fermi 开始 NVIDIA 使用类似的原理架构，使用一个 <code>GigaThread Engine</code> 来管理所有正在进行的工作，GPU 被划分成多个 <code>GPC</code>（Graphics Processing Cluster，图形处理簇），每个 GPC 拥有多个 <code>SM</code>（SMX、SMM）和一个光栅化引擎（Raster Engine），它们其中有很多的连接，最显著的是 <code>Crossbar</code>，它可以连接 GPC 和其它功能性模块（例如 ROP 或其他子系统）。</p>
+<p>程序员编写的 shader 是在 SM 上完成的。每个 SM 包含许多为线程执行数学运算的 Core（核心）。例如，一个线程可以是顶点或像素着色器调用。这些 Core 和其它单元由 <code>Warp Scheduler</code> 驱动，Warp Scheduler 管理一组 32 个线程作为 <code>warp</code>（线程束）并将要执行的指令移交给 Dispatch Units。</p>
+<p>GPU 中实际有多少这些单元（每个 GPC 有多少个 SM，多少个 GPC……）取决于芯片配置本身。例如，GM204 有 4 个 GPC，每个 GPC 有 4 个 SM，但 Tegra X1 有 1 个 GPC 和 2 个 SM，它们均采用 Maxwell 设计。SM 设计本身（内核数量、指令单位、调度程序……）也随着时间的推移而发生变化，并帮助使芯片变得如此高效，可以从高端台式机扩展到笔记本电脑移动。</p>
+<p><img src="img_21.png" alt="Fermi 架构单个 SM 的结构示意：PolyMorph Engine、指令缓存、2 个 warp 调度器与分发单元、32,768×32-bit 寄存器文件、32 个 Core、LD/ST 与 SFU、64KB 共享内存/L1 缓存及纹理单元"></p>
+<p>如上图，对于某些 GPU（如 Fermi 部分型号）的单个 SM，包含：32 个运算核心（Core）、2 个 warp 调度器及配套的指令分发单元、16 个加载/存储单元（LD/ST）、4 个特殊功能单元（SFU）、32,768 × 32-bit 的寄存器文件，以及 64KB 可配置的共享内存/L1 缓存和纹理单元。</p>
+<h3 id="4-2-GPU-逻辑管线"><a href="#4-2-GPU-逻辑管线" class="headerlink" title="4.2 GPU 逻辑管线"></a>4.2 GPU 逻辑管线</h3><p>了解上一节的部件和概念之后，可以深入阐述 GPU 的渲染过程和步骤。下面将以 Fermi 家族的 SM 为例，进行逻辑管线的详细说明。</p>
+<ol>
+<li><p>程序通过图形 API（DX、GL、WEBGL）发出 drawcall 指令，指令会被推送到驱动程序，驱动会检查指令的合法性，然后会把指令放到 GPU 可以读取的 <code>Pushbuffer</code> 中。</p>
+</li>
+<li><p>经过一段时间或者显式调用 flush 指令后，驱动程序把 Pushbuffer 的内容发送给 GPU，GPU 通过主机接口（<code>Host Interface</code>）接受这些命令，并通过前端（Front End）处理这些命令。</p>
+</li>
+<li><p>在图元分配器（<code>Primitive Distributor</code>）中开始工作分配，处理 index buffer 中的顶点产生三角形并分成批次（batches），然后发送给多个 GPC。这一步的理解就是提交上来 n 个三角形，分配给这几个 GPC 同时处理。</p>
+</li>
+</ol>
+<p><img src="img_23.png" alt="SM 内 warp 的调度与 lock-step 执行示意：32 个线程组成的 warp 整体推进，if/else 分支分歧会拉长整个 warp 的执行时间"></p>
+<ol start="4">
+<li><p>在 GPC 中，每个 SM 中的 <code>PolyMorph Engine</code> 负责通过三角形索引（triangle indices）取出三角形的数据（vertex data），即图中的 Vertex Fetch 模块。</p>
+</li>
+<li><p>在获取数据之后，在 SM 中以 32 个线程为一组的线程束（warp）来调度，来开始处理顶点数据。warp 是典型的单指令多线程（<code>SIMT</code>，SIMD 单指令多数据的升级）的实现，也就是 32 个线程同时执行的指令是一模一样的，只是线程数据不一样，这样的好处就是一个 warp 只需要一套逻辑对指令进行解码和执行就可以了，芯片可以做得更小更快，之所以可以这么做是由于 GPU 需要处理的任务是天然并行的。</p>
+</li>
+<li><p>SM 的 warp 调度器会按照顺序分发指令给整个 warp，单个 warp 中的线程会锁步（<code>lock-step</code>）执行各自的指令，如果线程碰到不激活执行的情况也会被遮掩（be masked out）。被遮掩的原因有很多，例如当前的指令是 if(true) 的分支，但是当前线程的数据的条件是 false，或者循环的次数不一样（比如 for 循环次数 n 不是常量，或被 break 提前终止了但是别的还在走），因此在 shader 中的分支会显著增加时间消耗，在一个 warp 中的分支除非 32 个线程都走到 if 或者 else 里面，否则相当于所有的分支都走了一遍，线程不能独立执行指令而是以 warp 为单位，而这些 warp 之间才是独立的。</p>
+</li>
+<li><p>warp 中的指令可以被一次完成，也可能经过多次调度，例如通常 SM 中的 LD/ST（加载存取）单元数量明显少于基础数学操作单元。</p>
+</li>
+<li><p>由于某些指令比其他指令需要更长的时间才能完成，特别是内存加载，warp 调度器可能会简单地切换到另一个没有内存等待的 warp，这是 GPU 如何克服内存读取延迟的关键，只是简单地切换活动线程组。为了使这种切换非常快，调度器管理的所有 warp 在寄存器文件中都有自己的寄存器。这里就会有个矛盾产生，shader 需要越多的寄存器，就会给 warp 留下越少的空间，就会产生越少的 warp，这时候在碰到内存延迟的时候就会只是等待，而没有可以运行的 warp 可以切换。</p>
+</li>
+</ol>
+<p><img src="img_24.png" alt="GPU 内部渲染流程示意：顶点获取 → 顶点着色器 → 曲面细分/几何着色器 → 光栅化 → 像素着色器 → ROP，各阶段经 L1/L2 缓存与 DRAM 交换数据"></p>
+<ol start="9">
+<li>一旦 warp 完成了 vertex-shader 的所有指令，运算结果会被 Viewport Transform 模块处理，三角形会被裁剪然后准备栅格化，GPU 会使用 L1 和 L2 缓存来进行 vertex-shader 和 pixel-shader 的数据通信。</li>
+</ol>
+<p><img src="img_25.png" alt="一个三角形覆盖多个屏幕分块（A、B），可能由不同 GPC 上的多个光栅引擎分别处理"></p>
+<ol start="10">
+<li>接下来这些三角形将被分割，再分配给多个 GPC，三角形的范围决定着它将被分配到哪个光栅引擎（Raster Engine），每个 Raster Engine 覆盖了多个屏幕上的 tile，这等于把三角形的渲染分配到多个 tile 上面。也就是像素阶段就把按三角形划分变成了按显示的像素划分了。</li>
+</ol>
+<p><img src="img_26.png" alt="工作分配 Crossbar 将三角形分派给多组光栅引擎与 SM 上的 Attribute Setup 单元"></p>
+<ol start="11">
+<li><p>SM 上的 Attribute Setup 保证了从 vertex-shader 来的数据经过插值后是 pixel-shader 可读的。</p>
+</li>
+<li><p>GPC 上的光栅引擎（Raster Engine）在它接收到的三角形上工作，来负责这些三角形的像素信息的生成（同时会处理裁剪 Clipping、背面剔除和 Early-Z 剔除）。</p>
+</li>
+<li><p>32 个像素线程将被分成一组，或者说 8 个 2x2 的像素块，这是在像素着色器上面的最小工作单元，在这个像素线程内，如果没有被三角形覆盖就会被遮掩，SM 中的 warp 调度器会管理像素着色器的任务。</p>
+</li>
+<li><p>接下来的阶段就和 vertex-shader 中的逻辑步骤完全一样，但是变成了在像素着色器线程中执行。由于不耗费任何性能可以获取一个像素内的值，导致锁步执行非常便利，所有的线程可以保证所有的指令可以在同一点。</p>
+</li>
+</ol>
+<p><img src="img_27.png" alt="像素数据经 Crossbar 进入多个 ROP 单元，与帧缓冲（FB）交互完成深度测试与混合"></p>
+<ol start="15">
+<li>最后一步，现在像素着色器已经完成了颜色的计算还有深度值的计算，在这个点上，我们必须考虑三角形的原始 API 顺序，然后才将数据移交给 <code>ROP</code>（Render Output Unit，渲染输出单元），一个 ROP 内部有很多 ROP 单元，在 ROP 单元中处理深度测试和 framebuffer 的混合，深度和颜色的设置必须是原子操作，否则两个不同的三角形在同一个像素点就会有冲突和错误。</li>
+</ol>
+<h3 id="4-3-GPU-技术要点"><a href="#4-3-GPU-技术要点" class="headerlink" title="4.3 GPU 技术要点"></a>4.3 GPU 技术要点</h3><p>由于上一节主要阐述 GPU 内部的工作流程和机制，为了简洁性，省略了很多知识点和过程，本节将对它们做进一步补充说明。</p>
+<h4 id="4-3-1-SIMD-和-SIMT"><a href="#4-3-1-SIMD-和-SIMT" class="headerlink" title="4.3.1 SIMD 和 SIMT"></a>4.3.1 SIMD 和 SIMT</h4><p><code>SIMD</code>（Single Instruction Multiple Data）是单指令多数据，在 GPU 的 ALU 单元内，一条指令可以处理多维向量（一般是 4D）的数据。比如，有以下 shader 指令：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">float4 c <span class="token operator">=</span> a <span class="token operator">+</span> b<span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// a, b 都是 float4 类型</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>对于没有 SIMD 的处理单元，需要 4 条指令将 4 个 float 数值相加，汇编伪代码如下：</p>
+<pre class="line-numbers language-text"><code class="language-text">ADD c.x, a.x, b.x
+ADD c.y, a.y, b.y
+ADD c.z, a.z, b.z
+ADD c.w, a.w, b.w<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<p>但有了 SIMD 技术，只需一条指令即可处理完：</p>
+<pre class="line-numbers language-text"><code class="language-text">SIMD_ADD c, a, b<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><img src="img_28.png" alt="SIMD 单指令同时完成 float4 四个分量的加法 c = a + b"></p>
+<p><code>SIMT</code>（Single Instruction Multiple Threads，单指令多线程）是 SIMD 的升级版，可对 GPU 中单个 SM 中的多个 Core 同时处理同一指令，并且每个 Core 存取的数据可以是不同的。</p>
+<pre class="line-numbers language-text"><code class="language-text">SIMT_ADD c, a, b<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>上述指令会被同时送入在单个 SM 中被编组的所有 Core 中，同时执行运算，但 a、b、c 的值可以不一样：</p>
+<p><img src="img_29.png" alt="SIMT 执行示意：同一条 c = a + b 指令由 SM 内多个 Core 同时执行，各 Core 的数据各不相同"></p>
+<h4 id="4-3-2-co-issue"><a href="#4-3-2-co-issue" class="headerlink" title="4.3.2 co-issue"></a>4.3.2 co-issue</h4><p><code>co-issue</code> 是为了解决 SIMD 运算单元无法充分利用的问题。例如下图，由于 float 数量的不同，ALU 利用率从 100% 依次下降为 75%、50%、25%。</p>
+<p><img src="img_30.png" alt="向量维度不同导致 ALU 利用率递减：MAD（4D，100%）、DP3（3D，75%）、MUL（2D，50%）、ADD（1D，25%）"></p>
+<p>为了解决着色器在低维向量的利用率低的问题，可以通过合并 1D 与 3D 或 2D 与 2D 的指令。例如下图，DP3 指令用了 3D 数据，ADD 指令只有 1D 数据，co-issue 会自动将它们合并，在同一个 ALU 只需一个指令周期即可执行完。</p>
+<p><img src="img_31.png" alt="co-issue 将 DP3（3D）与 ADD（1D）两条指令合并到一个指令周期执行，达到 100% 利用率"></p>
+<p>但是，对于向量运算单元（Vector ALU），如果其中一个变量既是操作数又是存储数的情况，无法启用 co-issue 技术：</p>
+<p><img src="img_32.png" alt="无法 co-issue 的示例：ADD 的目标寄存器 r2.w 同时是前一条 DP3 的写入目标"></p>
+<p>于是标量指令着色器（Scalar Instruction Shader）应运而生，它可以有效地组合任何向量，开启 co-issue 技术，充分发挥 SIMD 的优势。</p>
+<h4 id="4-3-3-if-else-语句"><a href="#4-3-3-if-else-语句" class="headerlink" title="4.3.3 if-else 语句"></a>4.3.3 if-else 语句</h4><p><img src="img_33.png" alt="8 个 ALU 执行 if-else 时的分支分歧示意：部分 ALU 走 true 分支、部分被遮掩空转，最坏情况利用率仅 1/8"></p>
+<p>如上图，SM 中有 8 个 ALU（Core），由于 SIMD 的特性，每个 ALU 的数据不一样，导致 if-else 语句在某些 ALU 中执行的是 true 分支（黄色），有些 ALU 执行的是 false 分支（灰蓝色），这样导致很多 ALU 的执行周期被浪费掉了（即 masked out），拉长了整个执行周期。最坏的情况，同一个 SM 中只有 1/8（8 是同一个 SM 的线程数，不同架构的 GPU 有所不同）的利用率。</p>
+<p>同样，for 循环也会导致类似的情形，例如以下 shader 代码：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">void</span> <span class="token function">func</span><span class="token punctuation">(</span><span class="token keyword">int</span> count<span class="token punctuation">,</span> <span class="token keyword">int</span> breakNum<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">;</span> i<span class="token operator">&lt;</span>count<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> breakNum<span class="token punctuation">)</span>
+            <span class="token keyword">break</span><span class="token punctuation">;</span>
+        <span class="token keyword">else</span>
+            <span class="token comment" spellcheck="true">// do something</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>由于每个 ALU 的 count 不一样，加上有 break 分支，导致最快执行完 shader 的 ALU 可能是最慢的 N 分之一的时间，但由于 SIMD 的特性，最快的那个 ALU 依然要等待最慢的 ALU 执行完毕，才能接下一组指令的活！也就白白浪费了很多时间周期。</p>
+<h4 id="4-3-4-Early-Z"><a href="#4-3-4-Early-Z" class="headerlink" title="4.3.4 Early-Z"></a>4.3.4 Early-Z</h4><p>早期 GPU 的渲染管线的深度测试是在像素着色器之后才执行（下图），这样会造成很多本不可见的像素执行了耗性能的像素着色器计算。</p>
+<p><img src="img_34.png" alt="早期 GPU 渲染管线：深度测试位于像素着色器之后，不可见像素也要执行耗时的像素着色计算"></p>
+<p>后来，为了减少像素着色器的额外消耗，将深度测试提至像素着色器之前（下图），这就是 <code>Early-Z</code> 技术的由来。</p>
+<p><img src="img_35.png" alt="Early-Z 管线：深度测试提前至像素着色器之前执行预剔除"></p>
+<p>Early-Z 技术可以将很多无效的像素提前剔除，避免它们进入耗时严重的像素着色器。Early-Z 剔除的最小单位不是 1 像素，而是像素块（pixel quad，2x2 个像素，详见 4.3.6 节「像素块（Pixel Quad）」）。</p>
+<p>但是，以下情况会导致 Early-Z 失效：在像素着色器中执行 Alpha Test 或使用 discard 指令丢弃像素；在像素着色器中手动写入或修改深度值；关闭深度测试或深度写入。</p>
+<p>此外，Early-Z 技术会导致一个问题：深度数据冲突（depth data hazard）。</p>
+<p><img src="img_36.png" alt="深度数据冲突示意：深度 10 正处于 Early-Z 的 Z read/Z test 阶段（缓存深度 15），而深度 5 已进入 Alpha test 与 Z write 阶段"></p>
+<p>例子要结合上图，假设数值深度值 5 已经经过 Early-Z 即将写入 Frame Buffer，而深度值 10 刚好处于 Early-Z 阶段，读取并对比当前缓存的深度值 15，结果就是 10 通过了 Early-Z 测试，会覆盖掉比自己小的深度值 5，最终 frame buffer 的深度值是错误的结果。</p>
+<p>避免深度数据冲突的方法之一是在写入深度值之前，再次与 frame buffer 的值进行对比：</p>
+<p><img src="img_37.png" alt="避免深度冲突的管线：在 Z write 之前增加 2nd Z read 与 2nd Z test，再次与 Frame buffer 中的深度值对比"></p>
+<h4 id="4-3-5-统一着色器架构（Unified-Shader-Architecture）"><a href="#4-3-5-统一着色器架构（Unified-Shader-Architecture）" class="headerlink" title="4.3.5 统一着色器架构（Unified Shader Architecture）"></a>4.3.5 统一着色器架构（Unified Shader Architecture）</h4><p>在早期的 GPU，顶点着色器和像素着色器的硬件结构是独立的，它们各有各的寄存器、运算单元等部件。这样很多时候，会造成顶点着色器与像素着色器之间任务的不平衡。对于顶点数量多的任务，像素着色器空闲状态多；对于像素多的任务，顶点着色器的空闲状态多（下图）。</p>
+<p><img src="img_38.png" alt="非统一着色器架构：VS 与 PS 硬件相互独立，负载不均衡时大量硬件闲置（上为几何密集型负载，下为像素密集型负载）"></p>
+<p>于是，为了解决 VS 和 PS 之间的不平衡，引入了统一着色器架构（<code>Unified Shader Architecture</code>）。用了此架构的 GPU，VS 和 PS 用的都是相同的 Core。也就是，同一个 Core 既可以是 VS 又可以是 PS。</p>
+<p><img src="img_39.png" alt="统一着色器架构：VS 与 PS 共用相同的 Core，几何密集与像素密集型负载都能获得最优利用率"></p>
+<p>这样就解决了不同类型着色器之间的不平衡问题，还可以减少 GPU 的硬件单元，压缩物理尺寸和耗电量。此外，VS、PS 还可以和其它着色器（几何、曲面细分、计算）统一为一体。</p>
+<p><img src="img_40.png" alt="统一渲染管线示意：Vertex、Pixel、Geometry（DX10 新增）、Compute（CUDA、DX11 Compute、OpenCL）、Physics 等任务统一由同一纹理 + 浮点处理器承担，再经 ROP 写入内存"></p>
+<h4 id="4-3-6-像素块（Pixel-Quad）"><a href="#4-3-6-像素块（Pixel-Quad）" class="headerlink" title="4.3.6 像素块（Pixel Quad）"></a>4.3.6 像素块（Pixel Quad）</h4><p>上一节步骤 13 提到：</p>
+<blockquote>
+<p>32 个像素线程将被分成一组，或者说 8 个 2x2 的像素块，这是在像素着色器上面的最小工作单元，在这个像素线程内，如果没有被三角形覆盖就会被遮掩，SM 中的 warp 调度器会管理像素着色器的任务。</p>
+</blockquote>
+<p>也就是说，在像素着色器中，会将相邻的四个像素作为不可分隔的一组，送入同一个 SM 内 4 个不同的 Core。</p>
+<p>为什么像素着色器处理的最小单元是 2x2 的像素块？笔者推测有以下原因：</p>
+<ol>
+<li>简化和加速像素分派的工作。</li>
+<li>精简 SM 的架构，减少硬件单元数量和尺寸。</li>
+<li>降低功耗，提高效能比。</li>
+<li>无效像素虽然不会被存储结果，但可辅助有效像素求导函数（详见 4.6 节「利用扩展例证」）。</li>
+</ol>
+<p>这种设计虽然有其优势，但同时，也会激化过绘制（<code>Over Draw</code>）的情况，损耗额外的性能。比如下图中，白色的三角形只占用了 3 个像素（绿色），按我们普通的思维，只需要 3 个 Core 绘制 3 次就可以了。</p>
+<p><img src="img_41.png" alt="白色三角形只占用 3 个像素（绿色）的示意"></p>
+<p>但是，由于上面的 3 个像素分别占据了不同的像素块（橙色分隔），实际上需要占用 12 个 Core 绘制 12 次（下图）。</p>
+<p><img src="img_42.png" alt="3 个像素分属不同的 2x2 像素块（橙色分隔），实际需占用 12 个 Core 绘制 12 次"></p>
+<p>这就会额外消耗 300% 的硬件性能，导致了更加严重的过绘制情况。</p>
+<p>更多细节可参阅虚幻官方关于实时渲染深入探究的视频教学。</p>
+<h3 id="4-4-GPU-资源机制"><a href="#4-4-GPU-资源机制" class="headerlink" title="4.4 GPU 资源机制"></a>4.4 GPU 资源机制</h3><p>本节将阐述 GPU 的内存访问、资源管理等机制。</p>
+<h4 id="4-4-1-内存架构"><a href="#4-4-1-内存架构" class="headerlink" title="4.4.1 内存架构"></a>4.4.1 内存架构</h4><p>部分架构的 GPU 与 CPU 类似，也有多级缓存结构：寄存器、L1 缓存、L2 缓存、GPU 显存、系统显存。</p>
+<p><img src="img_43.png" alt="CPU-Style 多级存储架构：SM → L1 缓存 → L2 缓存 → GPU 显存 → 系统内存，逐级变慢"></p>
+<p>它们的存取速度从寄存器到系统内存依次变慢：</p>
+<table>
+<thead>
+<tr>
+<th>存储类型</th>
+<th>寄存器</th>
+<th>共享内存</th>
+<th>L1 缓存</th>
+<th>L2 缓存</th>
+<th>纹理、常量缓存</th>
+<th>全局内存</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>访问周期</td>
+<td>1</td>
+<td>1~32</td>
+<td>1~32</td>
+<td>32~64</td>
+<td>400~600</td>
+<td>400~600</td>
+</tr>
+</tbody></table>
+<p>由此可见，shader 直接访问寄存器、L1、L2 缓存还是比较快的，但访问纹理、常量缓存和全局内存非常慢，会造成很高的延迟。</p>
+<p>上面的多级缓存结构可被称为「CPU-Style」，还存在 GPU-Style 的内存架构：</p>
+<p><img src="img_44.png" alt="GPU-Style 内存架构：Fetch/Decode 与 8 个 ALU、128KB 执行上下文，无传统大缓存层级，需 150 GB/sec 高带宽直连内存"></p>
+<p>这种架构的特点是 ALU 多，GPU 上下文（<code>Context</code>）多，吞吐量高，依赖高带宽与系统内存交换数据。</p>
+<h4 id="4-4-2-GPU-Context-和延迟"><a href="#4-4-2-GPU-Context-和延迟" class="headerlink" title="4.4.2 GPU Context 和延迟"></a>4.4.2 GPU Context 和延迟</h4><p>由于 SIMT 技术的引入，导致很多同一个 SM 内的很多 Core 并不是独立的，当它们当中有部分 Core 需要访问到纹理、常量缓存和全局内存时，就会导致非常大的卡顿（Stall）。</p>
+<p>例如有 4 组上下文（Context），它们共用同一组运算单元 ALU。假设第一组 Context 需要访问缓存或内存，会导致 2~3 个周期的延迟，此时调度器会激活第二组 Context 以利用 ALU；当第二组 Context 访问缓存或内存又卡住，会依次激活第三、第四组 Context，直到第一组 Context 恢复运行或所有都被激活。</p>
+<p>延迟的后果是每组 Context 的总体执行时间被拉长了。但是，越多 Context 可用就越可以提升运算单元的吞吐量，比如下图的 18 组 Context 的架构可以最大化地提升吞吐量：</p>
+<p><img src="img_49.png" alt="18 组执行上下文（Context）共用 Fetch/Decode 与同一组 ALU，可最大化提升吞吐量"></p>
+<h4 id="4-4-3-CPU-GPU-异构系统"><a href="#4-4-3-CPU-GPU-异构系统" class="headerlink" title="4.4.3 CPU-GPU 异构系统"></a>4.4.3 CPU-GPU 异构系统</h4><p>根据 CPU 和 GPU 是否共享内存，可分为两种类型的 CPU-GPU 架构：</p>
+<p><img src="img_50.png" alt="CPU-GPU 异构架构对比：左为分离式（Discrete，各自拥有独立的缓存与内存，经 PCI-e 通讯），右为耦合式（Coupled，共享缓存与内存）"></p>
+<p>上图左是分离式架构，CPU 和 GPU 各自有独立的缓存和内存，它们通过 PCI-e 等总线通讯。这种结构的缺点在于 PCI-e 相对于两者具有低带宽和高延迟，数据的传输成了其中的性能瓶颈。目前使用非常广泛，如 PC、智能手机等。</p>
+<p>上图右是耦合式架构，CPU 和 GPU 共享内存和缓存。AMD 的 APU 采用的就是这种结构，目前主要使用在游戏主机中，如 PS4。</p>
+<p>在存储管理方面，分离式结构中 CPU 和 GPU 各自拥有独立的内存，两者共享一套虚拟地址空间，必要时会进行内存拷贝。对于耦合式结构，GPU 没有独立的内存，与 CPU 共享系统内存，由 MMU 进行存储管理。</p>
+<h4 id="4-4-4-GPU-资源管理模型"><a href="#4-4-4-GPU-资源管理模型" class="headerlink" title="4.4.4 GPU 资源管理模型"></a>4.4.4 GPU 资源管理模型</h4><p>下图是分离式架构的资源管理模型：</p>
+<p><img src="img_51.png" alt="分离式架构的 GPU 资源管理模型：命令经 Channel 提交至 Context，配合页表与 DMA 在设备内存与主机内存之间访问"></p>
+<p>更多细节可以阅读论文《Data Transfer Matters for GPU Computing》。</p>
+<h4 id="4-4-5-CPU-GPU-数据流"><a href="#4-4-5-CPU-GPU-数据流" class="headerlink" title="4.4.5 CPU-GPU 数据流"></a>4.4.5 CPU-GPU 数据流</h4><p>分离式架构的 CPU-GPU 数据流程如下：</p>
+<ol>
+<li>将主存的处理数据复制到显存中。</li>
+<li>CPU 指令驱动 GPU。</li>
+<li>GPU 中的每个运算单元并行处理。此步会从显存存取数据。</li>
+<li>GPU 将显存结果传回主存。</li>
+</ol>
+<h4 id="4-4-6-显像机制"><a href="#4-4-6-显像机制" class="headerlink" title="4.4.6 显像机制"></a>4.4.6 显像机制</h4><p>渲染完成的画面数据会存放在帧缓冲（Frame Buffer）中，由显示控制器读取并通过显示接口输出到显示器。为了避免画面撕裂，通常采用前后双缓冲交换的机制，交换时机一般对齐垂直同步（VSync）信号。</p>
+<h3 id="4-5-Shader-运行机制"><a href="#4-5-Shader-运行机制" class="headerlink" title="4.5 Shader 运行机制"></a>4.5 Shader 运行机制</h3><p>Shader 代码也跟传统的 C++ 等语言类似，需要将面向人类的高级语言（GLSL、HLSL、CGSL）通过编译器转成面向机器的二进制指令，二进制指令可转译成汇编代码，以便技术人员查阅和调试。</p>
+<p><img src="img_52.png" alt="Shader 编译流程：高级语言经编译成为汇编代码，再转译为二进制指令"></p>
+<p>由高级语言编译成汇编指令的过程通常是在离线阶段执行，以减轻运行时的消耗。</p>
+<p>在执行阶段，CPU 端将 shader 二进制指令经由 PCI-e 推送到 GPU 端，GPU 在执行代码时，会用 Context 将指令分成若干 Channel 推送到各个 Core 的存储空间。</p>
+<p>对现代 GPU 而言，可编程的阶段越来越多，包含但不限于：顶点着色器（Vertex Shader）、曲面细分控制着色器（Tessellation Control Shader）、几何着色器（Geometry Shader）、像素/片元着色器（Fragment Shader）、计算着色器（Compute Shader）等。</p>
+<p><img src="img_53.png" alt="可编程渲染管线示意：顶点、曲面细分控制/求值、几何与片元着色器经图元装配与光栅化串联，各阶段通过输入/输出变量与 Uniform 变量传递数据"></p>
+<p>这些着色器形成流水线式的并行化的渲染管线。下面将配合具体的例子说明。</p>
+<p>下段是计算漫反射的经典代码：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">sampler mySamp<span class="token punctuation">;</span>
+Texture2D<span class="token operator">&lt;</span>float3<span class="token operator">></span> myTex<span class="token punctuation">;</span>
+float3 lightDir<span class="token punctuation">;</span>
+
+float4 <span class="token function">diffuseShader</span><span class="token punctuation">(</span>float3 norm<span class="token punctuation">,</span> float2 uv<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    float3 kd<span class="token punctuation">;</span>
+    kd <span class="token operator">=</span> myTex<span class="token punctuation">.</span><span class="token function">Sample</span><span class="token punctuation">(</span>mySamp<span class="token punctuation">,</span> uv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    kd <span class="token operator">*</span><span class="token operator">=</span> <span class="token function">clamp</span><span class="token punctuation">(</span> <span class="token function">dot</span><span class="token punctuation">(</span>lightDir<span class="token punctuation">,</span> norm<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token function">float4</span><span class="token punctuation">(</span>kd<span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>经过编译后成为汇编代码：</p>
+<pre class="line-numbers language-text"><code class="language-text">&lt;diffuseShader&gt;:
+sample r0, v4, t0, s0
+mul    r3, v0, cb0[0]
+madd   r3, v1, cb0[1], r3
+madd   r3, v2, cb0[2], r3
+clmp   r3, r3, l(0.0), l(1.0)
+mul    o0, r0, r3
+mul    o1, r1, r3
+mul    o2, r2, r3
+mov    o3, l(1.0)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在执行阶段，以上汇编代码会被 GPU 推送到执行上下文（Execution Context），然后 ALU 会逐条获取（Fetch）、解码（Decode）汇编指令，并执行它们。</p>
+<p><img src="img_54.png" alt="单个 ALU 逐条获取、解码并执行 diffuseShader 汇编指令的示意"></p>
+<p>以上示例图只是单个 ALU 的执行情况，实际上，GPU 有几十甚至上百个执行单元在同时执行 shader 指令：</p>
+<p><img src="img_55.png" alt="GPU 上 16 个核心同时执行 16 路指令流的示意"></p>
+<p>对于 SIMT 架构的 GPU，汇编指令有所不同，变成了 SIMT 特定指令代码：</p>
+<pre class="line-numbers language-text"><code class="language-text">&lt;VEC8_diffuseShader&gt;:
+VEC8_sample vec_r0, vec_v4, t0, vec_s0
+VEC8_mul    vec_r3, vec_v0, cb0[0]
+VEC8_madd   vec_r3, vec_v1, cb0[1], vec_r3
+VEC8_madd   vec_r3, vec_v2, cb0[2], vec_r3
+VEC8_clmp   vec_r3, vec_r3, l(0.0), l(1.0)
+VEC8_mul    vec_o0, vec_r0, vec_r3
+VEC8_mul    vec_o1, vec_r1, vec_r3
+VEC8_mul    vec_o2, vec_r2, vec_r3
+VEC8_mov    o3, l(1.0)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>并且 Context 以 Core 为单位组成共享的结构，同一个 Core 的多个 ALU 共享一组 Context。</p>
+<p>如果有多个 Core，就会有更多的 ALU 同时参与 shader 计算，每个 Core 执行的数据是不一样的，可能是顶点、图元、像素等任何数据：</p>
+<p><img src="img_57.png" alt="多个 Core 并行处理不同类型的工作项：顶点、图元、片元可同时在不同 Core 上执行"></p>
+<h3 id="4-6-利用扩展例证"><a href="#4-6-利用扩展例证" class="headerlink" title="4.6 利用扩展例证"></a>4.6 利用扩展例证</h3><p><code>NV_shader_thread_group</code> 提供了 OpenGL 的扩展，可以查询 GPU 线程、Core、SM、Warp 等硬件相关的属性。如果要开启此扩展，需要满足一定的条件，并且此扩展只在 NV 部分 5 代着色器内起作用：</p>
+<ul>
+<li><code>NV_gpu_program5</code></li>
+<li><code>NV_compute_program5</code></li>
+<li><code>NV_tessellation_program5</code></li>
+</ul>
+<p>下面是具体的字段和代表的意义：</p>
+<pre class="line-numbers language-glsl"><code class="language-glsl"><span class="token comment" spellcheck="true">// 开启扩展</span>
+<span class="token preprocessor builtin">#extension</span> GL_NV_shader_thread_group <span class="token punctuation">:</span> <span class="token function">require</span>     <span class="token punctuation">(</span>or enable<span class="token punctuation">)</span>
+
+WARP_SIZE_NV    <span class="token comment" spellcheck="true">// 单个线程束的线程数量</span>
+WARPS_PER_SM_NV    <span class="token comment" spellcheck="true">// 单个SM的线程束数量</span>
+SM_COUNT_NV        <span class="token comment" spellcheck="true">// SM数量</span>
+
+<span class="token keyword">uniform</span> <span class="token keyword">uint</span>  gl_WarpSizeNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 单个线程束的线程数量</span>
+<span class="token keyword">uniform</span> <span class="token keyword">uint</span>  gl_WarpsPerSMNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 单个SM的线程束数量</span>
+<span class="token keyword">uniform</span> <span class="token keyword">uint</span>  gl_SMCountNV<span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// SM数量</span>
+
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_WarpIDNV<span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// 当前线程束id</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_SMIDNV<span class="token punctuation">;</span>            <span class="token comment" spellcheck="true">// 当前线程束所在的SM id，取值[0, gl_SMCountNV-1]</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadInWarpNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 当前线程id，取值[0, gl_WarpSizeNV-1]</span>
+
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadEqMaskNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 是否等于当前线程id的位域掩码。</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadGeMaskNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 是否大于等于当前线程id的位域掩码。</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadGtMaskNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 是否大于当前线程id的位域掩码。</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadLeMaskNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 是否小于等于当前线程id的位域掩码。</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadLtMaskNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 是否小于当前线程id的位域掩码。</span>
+
+<span class="token keyword">in</span> <span class="token keyword">bool</span>  gl_HelperThreadNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 当前线程是否协助型线程。</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>上述所说的协助型线程 <code>gl_HelperThreadNV</code> 是指在处理 2x2 的像素块时，那些未被图元覆盖的像素着色器线程将被标记为 gl_HelperThreadNV = true，它们的结果将被忽略，也不会被存储，但可辅助一些计算，如导数 dFdx 和 dFdy。为了防止理解有误，贴出原文：</p>
+<blockquote>
+<p>The variable gl_HelperThreadNV specifies if the current thread is a helper thread. In implementations supporting this extension, fragment shader invocations may be arranged in SIMD thread groups of 2x2 fragments called “quad”. When a fragment shader instruction is executed on a quad, it’s possible that some fragments within the quad will execute the instruction even if they are not covered by the primitive. Those threads are called helper threads. Their outputs will be discarded and they will not execute global store functions, but the intermediate values they compute can still be used by thread group sharing functions or by fragment derivative functions like dFdx and dFdy.</p>
+</blockquote>
+<p>利用以上字段，可以编写特殊 shader 代码转成颜色信息，以便可视化窥探 GPU 的工作机制和流程。</p>
+<p><img src="img_58.png" alt="用颜色编码展示硬件上的工作分布：按顶点 gl_SMID、按片元 gl_SMID、按片元 gl_WarpID 着色的渲染结果"></p>
+<p>利用 NV 扩展字段，可视化了顶点着色器、像素着色器的 SM、Warp id，为我们查探 GPU 的工作机制和流程提供了途径。</p>
+<p>下面正式进入验证阶段，将以 Geforce RTX 2060 作为验证对象，具体信息如下：</p>
+<ul>
+<li>操作系统：Windows 10 Pro, 64-bit</li>
+<li>DirectX 版本：12.0</li>
+<li>GPU 处理器：GeForce RTX 2060</li>
+<li>驱动程序版本：417.71</li>
+<li>Driver Type：Standard</li>
+<li>Direct3D API 版本：12</li>
+<li>Direct3D 功能级别：12_1</li>
+<li>CUDA 核心：1920</li>
+<li>核心时钟：1710 MHz</li>
+<li>内存数据速率：14.00 Gbps</li>
+<li>内存接口：192-bit</li>
+<li>内存带宽：336.05 GB/秒</li>
+<li>全部可用的图形内存：22494MB</li>
+<li>专用视频内存：6144 MB GDDR6</li>
+<li>系统视频内存：0MB</li>
+<li>共享系统内存：16350MB</li>
+<li>视频 BIOS 版本：90.06.3F.00.73</li>
+<li>IRQ：Not used</li>
+<li>总线：PCI Express x16 Gen3</li>
+</ul>
+<p>首先在应用程序创建包含两个三角形的顶点数据：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// set up vertex data (and buffer(s)) and configure vertex attributes</span>
+<span class="token keyword">const</span> <span class="token keyword">float</span> HalfSize <span class="token operator">=</span> <span class="token number">1.0f</span><span class="token punctuation">;</span>
+<span class="token keyword">float</span> vertices<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token operator">-</span>HalfSize<span class="token punctuation">,</span> <span class="token operator">-</span>HalfSize<span class="token punctuation">,</span> <span class="token number">0.0f</span><span class="token punctuation">,</span> <span class="token comment" spellcheck="true">// left bottom</span>
+     HalfSize<span class="token punctuation">,</span> <span class="token operator">-</span>HalfSize<span class="token punctuation">,</span> <span class="token number">0.0f</span><span class="token punctuation">,</span> <span class="token comment" spellcheck="true">// right bottom</span>
+    <span class="token operator">-</span>HalfSize<span class="token punctuation">,</span>  HalfSize<span class="token punctuation">,</span> <span class="token number">0.0f</span><span class="token punctuation">,</span> <span class="token comment" spellcheck="true">// top left</span>
+
+    <span class="token operator">-</span>HalfSize<span class="token punctuation">,</span>  HalfSize<span class="token punctuation">,</span> <span class="token number">0.0f</span><span class="token punctuation">,</span> <span class="token comment" spellcheck="true">// top left</span>
+     HalfSize<span class="token punctuation">,</span> <span class="token operator">-</span>HalfSize<span class="token punctuation">,</span> <span class="token number">0.0f</span><span class="token punctuation">,</span> <span class="token comment" spellcheck="true">// right bottom</span>
+     HalfSize<span class="token punctuation">,</span>  HalfSize<span class="token punctuation">,</span> <span class="token number">0.0f</span><span class="token punctuation">,</span> <span class="token comment" spellcheck="true">// top right</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>渲染采用的顶点着色器非常简单：</p>
+<pre class="line-numbers language-glsl"><code class="language-glsl"><span class="token preprocessor builtin">#version</span> <span class="token number">430</span> core
+
+<span class="token keyword">layout</span> <span class="token punctuation">(</span>location <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">in</span> <span class="token keyword">vec3</span> aPos<span class="token punctuation">;</span>
+
+<span class="token keyword">void</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    gl_Position <span class="token operator">=</span> <span class="token keyword">vec4</span><span class="token punctuation">(</span>aPos<span class="token punctuation">,</span> <span class="token number">1.0f</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>片元着色器也是寥寥数行：</p>
+<pre class="line-numbers language-glsl"><code class="language-glsl"><span class="token preprocessor builtin">#version</span> <span class="token number">430</span> core
+
+<span class="token keyword">out</span> <span class="token keyword">vec4</span> FragColor<span class="token punctuation">;</span>
+
+<span class="token keyword">void</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    FragColor <span class="token operator">=</span> <span class="token keyword">vec4</span><span class="token punctuation">(</span><span class="token number">1.0f</span><span class="token punctuation">,</span> <span class="token number">0.5f</span><span class="token punctuation">,</span> <span class="token number">0.2f</span><span class="token punctuation">,</span> <span class="token number">1.0f</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>绘制出来的原始画面如下：</p>
+<p><img src="img_59.png" alt="两个三角形渲染出的橙色矩形原始画面"></p>
+<p>紧接着，修改片元着色器，加入扩展所需的代码，并修改颜色计算：</p>
+<pre class="line-numbers language-glsl"><code class="language-glsl"><span class="token preprocessor builtin">#version</span> <span class="token number">430</span> core
+<span class="token preprocessor builtin">#extension</span> GL_NV_shader_thread_group <span class="token punctuation">:</span> require
+
+<span class="token keyword">uniform</span> <span class="token keyword">uint</span>  gl_WarpSizeNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 单个线程束的线程数量</span>
+<span class="token keyword">uniform</span> <span class="token keyword">uint</span>  gl_WarpsPerSMNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 单个SM的线程束数量</span>
+<span class="token keyword">uniform</span> <span class="token keyword">uint</span>  gl_SMCountNV<span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// SM数量</span>
+
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_WarpIDNV<span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// 当前线程束id</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_SMIDNV<span class="token punctuation">;</span>            <span class="token comment" spellcheck="true">// 当前线程所在的SM id，取值[0, gl_SMCountNV-1]</span>
+<span class="token keyword">in</span> <span class="token keyword">uint</span>  gl_ThreadInWarpNV<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 当前线程id，取值[0, gl_WarpSizeNV-1]</span>
+
+<span class="token keyword">out</span> <span class="token keyword">vec4</span> FragColor<span class="token punctuation">;</span>
+
+<span class="token keyword">void</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment" spellcheck="true">// SM id</span>
+    <span class="token keyword">float</span> lightness <span class="token operator">=</span> gl_SMIDNV <span class="token operator">/</span> gl_SMCountNV<span class="token punctuation">;</span>
+    FragColor <span class="token operator">=</span> <span class="token keyword">vec4</span><span class="token punctuation">(</span>lightness<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>由上面的代码渲染的画面如下：</p>
+<p><img src="img_60.png" alt="按 gl_SMIDNV 着色的渲染画面：不同灰度对应参与处理的 SM，三角形边界附近色块更碎"></p>
+<p>从上面可分析出一些信息：画面整体只出现了少数几种灰度，说明真正参与处理的 SM 数量远少于全部 SM；而三角形边界附近的灰度明显更碎、层次更多，说明边界区域的片元被分配到了更多的 SM。</p>
+<p>接着修改片元着色器的颜色计算代码以显示 Warp id：</p>
+<pre class="line-numbers language-glsl"><code class="language-glsl"><span class="token comment" spellcheck="true">// warp id</span>
+<span class="token keyword">float</span> lightness <span class="token operator">=</span> gl_WarpIDNV <span class="token operator">/</span> gl_WarpsPerSMNV<span class="token punctuation">;</span>
+FragColor <span class="token operator">=</span> <span class="token keyword">vec4</span><span class="token punctuation">(</span>lightness<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>得到如下画面：</p>
+<p><img src="img_61.png" alt="按 gl_WarpIDNV 着色的渲染画面：灰度对应 warp id，呈现与图元覆盖相关的分块规律"></p>
+<p>由此可得出一些信息或推论：warp 的划分并非沿屏幕行列均匀展开，而是与图元的覆盖范围紧密相关；参与处理的 warp 数量明显多于 SM 数量，同一 SM 上的多个 warp 分别承担不同区域的片元计算。</p>
+<p>再修改片元着色器的颜色计算代码以显示线程 id：</p>
+<pre class="line-numbers language-glsl"><code class="language-glsl"><span class="token comment" spellcheck="true">// thread id</span>
+<span class="token keyword">float</span> lightness <span class="token operator">=</span> gl_ThreadInWarpNV <span class="token operator">/</span> gl_WarpSizeNV<span class="token punctuation">;</span>
+FragColor <span class="token operator">=</span> <span class="token keyword">vec4</span><span class="token punctuation">(</span>lightness<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>得到如下画面：</p>
+<p><img src="img_62.png" alt="按 gl_ThreadInWarpNV 着色的渲染画面：灰度对应线程在线程束内的 id"></p>
+<p>为了方便分析，用 Photoshop 对中间局部放大 10 倍，得到以下画面：</p>
+<p><img src="img_63.png" alt="经 Photoshop 放大 10 倍的画面局部：线程 id 以 2x2 像素块为单位呈阶梯状分布"></p>
+<p>结合上面两幅图，也可以得出一些结论：放大后可以清晰地看到线程 id 以 2x2 像素块为单位连续分布，印证了像素着色器以 Pixel Quad 为最小处理单元；同时可以观察到部分像素的亮度与相邻像素存在差异，它们正是未被图元覆盖、用于辅助求导的协助线程（helper thread）。</p>
+<p>再次说明，以上画面和结论是基于 Geforce RTX 2060，不同型号的 GPU 可能会不一样，得到的结果和推论也会有所不同。</p>
+<p>更多 NV 扩展可参见 OpenGL 官网的 NV extensions 扩展列表。</p>
+<h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><h3 id="5-1-CPU-vs-GPU"><a href="#5-1-CPU-vs-GPU" class="headerlink" title="5.1 CPU vs GPU"></a>5.1 CPU vs GPU</h3><p>CPU 和 GPU 的差异可以描述在下面表格中：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CPU</th>
+<th>GPU</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>延迟容忍度</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>并行目标</td>
+<td>任务（Task）</td>
+<td>数据（Data）</td>
+</tr>
+<tr>
+<td>核心架构</td>
+<td>多线程核心</td>
+<td>SIMT 核心</td>
+</tr>
+<tr>
+<td>线程数量级别</td>
+<td>10</td>
+<td>10000</td>
+</tr>
+<tr>
+<td>吞吐量</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>缓存需求量</td>
+<td>高</td>
+<td>低</td>
+</tr>
+<tr>
+<td>线程独立性</td>
+<td>低</td>
+<td>高</td>
+</tr>
+</tbody></table>
+<p>它们之间的差异（缓存、核心数量、内存、线程数等）可用下图展示出来：</p>
+<p><img src="img_64.png" alt="CPU 与 GPU 的架构差异：CPU 的控制与缓存占比大、ALU 少，GPU 以海量 ALU 换取高吞吐量"></p>
+<h3 id="5-2-渲染优化建议"><a href="#5-2-渲染优化建议" class="headerlink" title="5.2 渲染优化建议"></a>5.2 渲染优化建议</h3><p>由上章的分析，可以很容易给出渲染优化建议：</p>
+<ul>
+<li>控制 shader 中的 if、for 等分支和循环，避免 warp 内的分歧与空转，必要时将计算移到顶点阶段，或用 mix、step 等无分支的写法替代；</li>
+<li>注意像素块（Pixel Quad）带来的过绘制，减少大面积透明与重叠物体的绘制，让 Early-Z 充分发挥作用；</li>
+<li>避免破坏 Early-Z 的写法，如随意的 Alpha Test、在像素着色器中手动写入深度或关闭深度测试；</li>
+<li>权衡 shader 的寄存器占用，保证有足够的 warp 供调度器切换，以掩盖访存延迟；</li>
+<li>减少对纹理、常量缓存和全局内存的随机访问，降低高延迟带来的卡顿；</li>
+<li>合并低维向量运算或采用标量指令着色器，配合 co-issue 充分利用 SIMD 单元。</li>
+</ul>
+<h3 id="5-3-GPU-的未来"><a href="#5-3-GPU-的未来" class="headerlink" title="5.3 GPU 的未来"></a>5.3 GPU 的未来</h3><p>从 2.2 节「GPU 历史」可以得出一些结论，也可以推测 GPU 发展的趋势：</p>
+<ul>
+<li>GPU 的性能提升速度持续超越摩尔定律，而每瓦性能（Perf/Watt）正成为越来越重要的指标；</li>
+<li>架构历经多次推倒重来式的变革，专用处理单元不断加入（如 Tensor Core、RT Core）；</li>
+<li>统一内存、堆叠 DRAM、NVLink 等存储与互连技术，进一步拉近 GPU 与 CPU、GPU 与 GPU 之间的协作距离；</li>
+<li>渲染调度更加精细，例如按 1x1 到 4x4 的像素块粒度灵活着色的可变速率着色（VRS），在画面重要区域投入更多算力。</li>
+</ul>
+<p><img src="img_65.png" alt="可变速率着色（VRS）示意：按 1x1、2x1、1x2、2x2、4x2、2x4、4x4 等不同像素块粒度着色，画面重要区域精细、次要区域粗略"></p>
+<h3 id="5-4-结语"><a href="#5-4-结语" class="headerlink" title="5.4 结语"></a>5.4 结语</h3><p>本文系统地讲解了 GPU 的历史、发展、工作流程，以及部分过程的细化说明和用到的各种技术，我们从中可以看到 GPU 架构的动机、机制、瓶颈，以及未来的发展。</p>
+<p>希望看完本文，大家能很好地回答 1.3 节「带着问题阅读」提出的问题。如果不能全部回答，也没关系，回头看相关章节，总能找到答案。</p>
+<p>如果想更深入地了解 GPU 的设计细节、实现细节，可阅读 GPU 厂商定期发布的白皮书和各大高校、机构发布的论文。推荐一个系统讲解 GPU 的资料《A Trip Through the Graphics Pipeline 2011》系列，虽然是多年前的内容，但比较系统、全面地讲解了 GPU 的机制和技术。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/08/16/gpu-04-cuda-zhi-bei-bian-cheng-jie-kou/">GPU 系列（四）：CUDA C++ 编程指北（二）·编程接口</a></li>
+<li><a href="/2022/07/25/gpu-xi-lie-dao-du/">GPU 系列导读</a></li>
+<li>下一篇：<a href="/2022/08/30/gpu-06-li-jie-nvidia-gpu-xing-neng/">GPU 系列（六）：理解 NVIDIA GPU 性能</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《GPU 系列（五）：深入 GPU 硬件架构》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/08/23/gpu-05-shen-ru-gpu-ying-jian-jia-gou/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/08/25/duo-jin-cheng-duo-xian-cheng-05-fu-jin-cheng-tui-chu-shi-ru-he-que-bao-zi-jin-cheng-tui-chu/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="多进程多线程系列（五）：父进程退出时如何确保子进程退出">
+                        
+                        <span class="card-title">多进程多线程系列（五）：父进程退出时如何确保子进程退出</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            前言子进程退出的时候，父进程能够收到子进程退出的信号，便于管理，但是有时候又需要在父进程退出的时候，子进程也退出，该怎么办呢？
+父进程退出时，子进程会如何？一般情况下，父进程退出后，是不会通知子进程的，这个时候子进程会成为孤儿进程，最终被 
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-25
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/08/20/duo-jin-cheng-duo-xian-cheng-04-jin-cheng-shu-cha-kan-gong-ju-pstree/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="多进程多线程系列（四）：进程树查看工具 pstree">
+                        
+                        <span class="card-title">多进程多线程系列（四）：进程树查看工具 pstree</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            在 Linux 中排查进程问题时，经常需要理清进程之间的父子继承关系。本文介绍一个顺手的进程树查看工具：pstree。
+简介pstree 是 Linux 下的一个用于展示进程树结构的工具，类似于 tree 展示目录树一样，可视化地查看进程的
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-20
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

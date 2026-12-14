@@ -1,0 +1,1134 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="Go 系列（二十三）：goroutine 与调度器, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="我们都知道 Go 语言是原生支持语言级并发的，这个并发的最小逻辑单元就是 goroutine。goroutine 就是 Go 语言提供的一种用户态线程，当然这种用户态线程是跑在内核级线程之上的。当我们创建了很多的 goroutine，并且它">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Go 系列（二十三）：goroutine 与调度器 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/0.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        Go 系列（二十三）：goroutine 与调度器
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/Go/" class="post-category" target="_blank">
+                            Go
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-05-17
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    12 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>我们都知道 Go 语言是原生支持语言级并发的，这个并发的最小逻辑单元就是 goroutine。goroutine 就是 Go 语言提供的一种用户态线程，当然这种用户态线程是跑在内核级线程之上的。当我们创建了很多的 goroutine，并且它们都是跑在同一个内核线程之上的时候，就需要一个调度器来维护这些 goroutine，确保所有的 goroutine 都使用 cpu，并且是尽可能公平地使用 cpu 资源。</p>
+<p>这个调度器的原理以及实现值得我们去深入研究一下。支撑整个调度器的主要有 4 个重要结构，分别是 M、G、P、Sched，前三个定义在 <code>runtime.h</code> 中，Sched 定义在 <code>proc.c</code> 中。</p>
+<p>Sched 结构就是调度器，它维护有存储 M 和 G 的队列以及调度器的一些状态信息等。M 代表内核级线程，一个 M 就是一个线程，goroutine 就是跑在 M 之上的；M 是一个很大的结构，里面维护小对象内存 cache（mcache）、当前执行的 goroutine、随机数发生器等等非常多的信息。P 全称是 Processor，处理器，它的主要用途就是用来执行 goroutine 的，所以它也维护了一个 goroutine 队列，里面存储了所有需要它来执行的 goroutine，这个 P 的角色可能有一点让人迷惑，一开始容易和 M 冲突，后面重点聊一下它们的关系。G 就是 goroutine 实现的核心结构了，G 维护了 goroutine 需要的栈、程序计数器以及它所在的 M 等信息。</p>
+<p>理解 M、P、G 三者的关系对理解整个调度器非常重要，我从网络上找了一个图来说明其三者关系：</p>
+<p><img src="img_6.jpeg" alt="地鼠用小车运砖的趣味示意图：地鼠代表 M，小车代表 P，车里装的砖代表 G"></p>
+<p>地鼠（gopher）用小车运着一堆待加工的砖。M 就可以看作图中的地鼠，P 就是小车，G 就是小车里装的砖。一图胜千言啊，弄清楚了它们三者的关系，下面我们就开始重点聊地鼠是如何搬运砖块的。</p>
+<h2 id="启动过程"><a href="#启动过程" class="headerlink" title="启动过程"></a>启动过程</h2><p>在关心绝大多数程序的内部原理的时候，我们都试图去弄明白其启动初始化过程，弄明白这个过程对后续的深入分析至关重要。在 <code>asm_amd64.s</code> 文件中的汇编代码 <code>_rt0_amd64</code> 就是整个启动过程，核心过程如下：</p>
+<pre class="line-numbers language-text"><code class="language-text">_rt0_amd64 → runtime·schedinit（调度器初始化）→ runtime·newproc（创建第一个 goroutine，入口为 runtime·main）→ runtime·mstart（调度运行）<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>启动过程做了调度器初始化 <code>runtime·schedinit</code> 后，调用 <code>runtime·newproc</code> 创建出第一个 goroutine，这个 goroutine 将执行的函数是 <code>runtime·main</code>，这第一个 goroutine 也就是所谓的主 goroutine。我们写的最简单的 Go 程序 “hello, world” 就是完全跑在这个 goroutine 里，当然任何一个 Go 程序的入口都是从这个 goroutine 开始的。最后调用的 <code>runtime·mstart</code> 就是真正的执行上一步创建的主 goroutine。</p>
+<p>启动过程中的调度器初始化 <code>runtime·schedinit</code> 函数主要根据用户设置的 GOMAXPROCS 值来创建一批小车（P），不管 GOMAXPROCS 设置为多大，最多也只能创建 256 个小车（P）。这些小车（P）初始创建好后都是闲置状态，也就是还没开始使用，所以它们都放置在调度器结构（Sched）的 pidle 字段维护的链表中存储起来了，以备后续之需。</p>
+<p>查看 <code>runtime·main</code> 函数可以了解到主 goroutine 开始执行后，做的第一件事情是创建了一个新的内核线程（地鼠 M），不过这个线程是一个特殊线程，它在整个运行期专门负责做特定的事情——系统监控（sysmon）。接下来就是进入 Go 程序的 main 函数开始 Go 程序的执行。</p>
+<p>至此，Go 程序就被启动起来开始运行了。一个真正干活的 Go 程序，一定创建有不少的 goroutine，所以在 Go 程序开始运行后，就会向调度器添加 goroutine，调度器就要负责维护好这些 goroutine 的正常执行。</p>
+<h2 id="创建-goroutine（G）"><a href="#创建-goroutine（G）" class="headerlink" title="创建 goroutine（G）"></a>创建 goroutine（G）</h2><p>在 Go 程序中，时常会有类似代码：</p>
+<pre class="line-numbers language-go"><code class="language-go"><span class="token keyword">go</span> <span class="token function">do_something</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>go</code> 关键字就是用来创建一个 goroutine 的，后面的函数就是这个 goroutine 需要执行的代码逻辑。<code>go</code> 关键字对应到调度器的接口就是 <code>runtime·newproc</code>。<code>runtime·newproc</code> 干的事情很简单，就负责制造一块砖（G），然后将这块砖（G）放入当前这个地鼠（M）的小车（P）中。</p>
+<p>每个新的 goroutine 都需要有一个自己的栈，G 结构的 sched 字段维护了栈地址以及程序计数器等信息，这是最基本的调度信息，也就是说这个 goroutine 放弃 cpu 的时候需要保存这些信息，待下次重新获得 cpu 的时候，需要将这些信息装载到对应的 cpu 寄存器中。</p>
+<p>假设这个时候已经创建了大量的 goroutine，就轮到调度器去维护这些 goroutine 了。</p>
+<h2 id="创建内核线程（M）"><a href="#创建内核线程（M）" class="headerlink" title="创建内核线程（M）"></a>创建内核线程（M）</h2><p><img src="img_6.jpeg" alt="地鼠用小车运砖：砖（G）太多忙不过来时，工场会再借些地鼠（M）过来，直到把空闲的小车（P）用完"></p>
+<p>Go 程序中没有语言级的关键字让你去创建一个内核线程，你只能创建 goroutine，内核线程只能由 runtime 根据实际情况去创建。runtime 什么时候创建线程？以地鼠运砖图来讲，砖（G）太多了，地鼠（M）又太少了，实在忙不过来，刚好还有空闲的小车（P）没有使用，那就从别处再借些地鼠（M）过来，直到把小车（P）用完为止。这里有一个地鼠（M）不够用、从别处借地鼠（M）的过程，这个过程就是创建一个内核线程（M）。创建 M 的接口函数是：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">void</span> <span class="token function">newm</span><span class="token punctuation">(</span><span class="token keyword">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>fn<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword">void</span><span class="token punctuation">)</span><span class="token punctuation">,</span> P <span class="token operator">*</span>p<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>newm</code> 函数的核心行为就是调用 clone 系统调用创建一个内核线程，每个内核线程的开始执行位置都是 <code>runtime·mstart</code> 函数。参数 p 就是一辆空闲的小车（P）。</p>
+<p>每个创建好的内核线程都从 <code>runtime·mstart</code> 函数开始执行，它们将用分配给自己的小车去搬砖了。</p>
+<h2 id="调度核心"><a href="#调度核心" class="headerlink" title="调度核心"></a>调度核心</h2><p><code>newm</code> 接口只是给新创建的 M 分配了一个空闲的 P，也就是相当于告诉借来的地鼠（M）——“接下来的日子，你将使用 1 号小车搬砖，记住是 1 号小车；待会自己到停车场拿车。”，地鼠（M）去拿小车（P）这个过程就是 acquirep。<code>runtime·mstart</code> 在进入 schedule 之前会给当前 M 装配上 P，<code>runtime·mstart</code> 函数中的代码：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">static</span> <span class="token keyword">void</span>
+<span class="token function">mstart</span><span class="token punctuation">(</span><span class="token keyword">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment" spellcheck="true">// 为当前 M 装配 P，nextp 就是 newm 分配的空闲小车（P）</span>
+    p <span class="token operator">=</span> m<span class="token operator">-></span>nextp<span class="token punctuation">;</span>
+    m<span class="token operator">-></span>nextp <span class="token operator">=</span> nil<span class="token punctuation">;</span>
+    <span class="token function">acquirep</span><span class="token punctuation">(</span>p<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">schedule</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><code>schedule();</code> 的 if 分支内容就是为当前 M 装配上 P，nextp 就是 <code>newm</code> 分配的空闲小车（P），只是到这个时候才真正拿到手罢了。没有 P，M 是无法执行 goroutine 的，就像地鼠没有小车无法运砖一样的道理。对应 acquirep 的动作是 releasep，把 M 装配的 P 给卸掉；活干完了，地鼠需要休息了，就把小车还到停车场，然后睡觉去。</p>
+<p>地鼠（M）拿到属于自己的小车（P）后，就进入工场开始干活了，也就是上面的 schedule 调用。简化后的 schedule 代码如下：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">static</span> <span class="token keyword">void</span>
+<span class="token function">schedule</span><span class="token punctuation">(</span><span class="token keyword">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    G <span class="token operator">*</span>gp<span class="token punctuation">;</span>
+
+    <span class="token comment" spellcheck="true">// 1. runqget：从当前 P 的本地队列取 G</span>
+    gp <span class="token operator">=</span> <span class="token function">runqget</span><span class="token punctuation">(</span>m<span class="token operator">-></span>p<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>gp <span class="token operator">==</span> nil<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment" spellcheck="true">// 2. findrunnable：本地取不到，则去全局队列找，</span>
+        <span class="token comment" spellcheck="true">//    或者从其他 P 偷取，实在找不到就让 M 睡眠</span>
+        gp <span class="token operator">=</span> <span class="token function">findrunnable</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment" spellcheck="true">// 3. wakep：发现待处理的 G 较多且有闲置的 P 时，唤醒同伴干活</span>
+    <span class="token comment" spellcheck="true">// 4. execute：执行取到的 G</span>
+    <span class="token function">execute</span><span class="token punctuation">(</span>gp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>schedule 函数被我简化了太多，主要是我不喜欢贴大段大段的代码，因此只保留主干代码了。这里涉及到 4 大步逻辑：</p>
+<p><img src="img_7.jpeg" alt="地鼠取砖、运砖与把砖送入火炉烧炼的四格示意图，对应 schedule 的 runqget、findrunnable、wakep、execute 四大步骤"></p>
+<p>runqget，地鼠（M）试图从自己的小车（P）取出一块砖（G），当然结果可能失败，也就是这个地鼠的小车已经空了，没有砖了。findrunnable，如果地鼠自己的小车中没有砖，那也不能闲着不干活是吧，所以地鼠就会试图跑去工场仓库取一块砖来处理；工场仓库也可能没砖啊，出现这种情况的时候，这个地鼠也没有偷懒停下干活，而是悄悄跑出去，随机盯上一个小伙伴（地鼠），然后从它的车里试图偷一半砖到自己车里。如果多次尝试偷砖都失败了，那说明实在没有砖可搬了，这个时候地鼠就会把小车还回停车场，然后睡觉休息了。如果地鼠睡觉了，下面的过程当然都停止了，地鼠睡觉也就是线程 sleep 了。wakep，到这个过程的时候，可怜的地鼠发现自己小车里有好多砖啊，自己根本处理不过来；再回头一看停车场居然有闲置的小车，立马跑到宿舍一看，你妹，居然还有小伙伴在睡觉，直接给屁股一脚，”你妹，居然还在睡觉，老子都快累死了，赶紧起来干活，分担点工作。”，小伙伴醒了，拿上自己的小车，乖乖干活去了。有时候，可怜的地鼠跑到宿舍却发现没有在睡觉的小伙伴，于是会很失望，最后只好向工场老板说——“停车场还有闲置的车啊，我快干不动了，赶紧从别的工场借个地鼠来帮忙吧。”，最后工场老板就搞来一个新的地鼠干活了。execute，地鼠拿着砖放入火种欢快地烧炼起来。</p>
+<blockquote>
+<p><strong>注意</strong>：”地鼠偷砖”叫 work stealing，一种调度算法。</p>
+</blockquote>
+<p>到这里，貌似整个工场都正常地运转起来了，无懈可击的样子。不对，还有一个疑点没解决啊，假设地鼠的车里有很多砖，它把一块砖放入火炉中后，何时把它取出来，放入第二块砖呢？难道要一直把第一块砖烧炼好，才取出来吗？那估计后面的砖真的是等得花儿都要谢了。这里就是要真正解决 goroutine 的调度、上下文切换问题。</p>
+<h2 id="调度点"><a href="#调度点" class="headerlink" title="调度点"></a>调度点</h2><p>当我们翻看 channel 的实现代码可以发现，对 channel 读写操作的时候会触发调用 <code>runtime·park</code> 函数。goroutine 调用 park 后，这个 goroutine 就会被设置为 waiting 状态，放弃 cpu。被 park 的 goroutine 处于 waiting 状态，并且这个 goroutine 不在小车（P）中，如果不对其调用 <code>runtime·ready</code>，它是永远不会再被执行的。除了 channel 操作外，定时器、网络 poll 等都有可能 park goroutine。</p>
+<p>除了 park 可以放弃 cpu 外，调用 <code>runtime·gosched</code> 函数也可以让当前 goroutine 放弃 cpu，但和 park 完全不同；gosched 是将 goroutine 设置为 runnable 状态，然后放入到调度器全局等待队列（也就是上面提到的工场仓库，这下就明白为何工场仓库会有砖块（G）了吧）。</p>
+<p>除此之外，就轮到系统调用了，有些系统调用也会触发重新调度。Go 语言完全是自己封装的系统调用，所以在封装系统调用的时候，可以做不少手脚，也就是进入系统调用的时候执行 entersyscall，退出后又执行 exitsyscall 函数。只有封装了 entersyscall 的系统调用才有可能触发重新调度，它将改变小车（P）的状态为 syscall。还记得一开始提到的 sysmon 线程吗？这个系统监控线程会扫描所有的小车（P），发现一个小车（P）处于了 syscall 的状态，就知道这个小车（P）遇到了 goroutine 在做系统调用，于是系统监控线程就会创建一个新的地鼠（M）去把这个处于 syscall 的小车给抢过来，开始干活，这样这个小车中的所有砖块（G）就可以绕过之前系统调用的等待了。被抢走小车的地鼠等系统调用返回后，发现自己的车没了，不能继续干活了，于是只能把执行系统调用的 goroutine 放回到工场仓库，自己睡觉去了。</p>
+<p>从 goroutine 的调度点可以看出，调度器还是挺粗暴的，调度粒度有点过大，公平性也没有想象的那么好。总之，这个调度器还是比较简单的。</p>
+<h2 id="现场处理"><a href="#现场处理" class="headerlink" title="现场处理"></a>现场处理</h2><p>goroutine 在 cpu 上换入换出，不断上下文切换的时候，必须要保证的事情就是保存现场和恢复现场。保存现场就是在 goroutine 放弃 cpu 的时候，将相关寄存器的值给保存到内存中；恢复现场就是在 goroutine 重新获得 cpu 的时候，需要从内存把之前的寄存器信息全部放回到相应寄存器中去。</p>
+<p>goroutine 在主动放弃 cpu 的时候（park/gosched），都会涉及到调用 <code>runtime·mcall</code> 函数，此函数也是汇编实现，主要将 goroutine 的栈地址和程序计数器保存到 G 结构的 sched 字段中，mcall 就完成了现场保存。恢复现场的函数是 <code>runtime·gogocall</code>，这个函数主要在 execute 中调用，就是在执行 goroutine 前，需要重新装载相应的寄存器。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/05/12/go-22-waitgroup-de-yuan-ma-she-ji/">Go 系列（二十二）：WaitGroup 的源码设计</a></li>
+<li><a href="/2022/01/22/go-xi-lie-dao-du/">Go 系列导读：从语言基础到 runtime 内核的完整路径</a></li>
+<li>下一篇：<a href="/2022/05/22/go-24-nong-dong-goroutine-diao-du-yuan-li/">Go 系列（二十四）：弄懂 goroutine 调度原理</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《Go 系列（二十三）：goroutine 与调度器》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/05/17/go-23-goroutine-yu-diao-du-qi/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/05/22/go-24-nong-dong-goroutine-diao-du-yuan-li/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="Go 系列（二十四）：弄懂 goroutine 调度原理">
+                        
+                        <span class="card-title">Go 系列（二十四）：弄懂 goroutine 调度原理</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            Golang 语言的作者 Rob Pike 说：”Goroutine 是一个与其他 goroutines 并发运行在同一地址空间的 Go 函数或方法。一个运行的程序由一个或更多个 goroutine 组成。它与线程、协程、进程等不同。它是一
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-22
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Go/" target="_blank">
+                        <span class="chip bg-color">Go</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/05/17/xing-neng-you-hua-15-huo-yan-tu/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="性能优化系列（十五）：如何读懂火焰图">
+                        
+                        <span class="card-title">性能优化系列（十五）：如何读懂火焰图</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            软件的性能分析，往往需要查看 CPU 耗时，了解瓶颈在哪里。火焰图（flame graph）是性能分析的利器，本文介绍它的基本用法。
+
+perf 命令让我们从 perf 命令（performance 的缩写）讲起，它是 Linux 系统原生
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-17
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/性能优化/" target="_blank">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

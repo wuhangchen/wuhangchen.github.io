@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,41 +287,37 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/01/shell-kuai-jie-jian/" target="_blank">
+                    <a href="/2021/05/02/docker-55-kubernetes-jia-gou-she-ji/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="Shell 快捷键速查">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Docker 系列（五十五）：Kubernetes 架构设计" loading="lazy">
                             
-                            <span class="card-title">Shell 快捷键速查</span>
+                            <span class="card-title">Docker 系列（五十五）：Kubernetes 架构设计</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在终端里熟练使用快捷键，能大幅减少手在键盘和鼠标之间来回移动的时间。本文按功能对 Bash 中常用的 Ctrl 快捷键进行分组整理，方便速查。特别提醒：Ctrl+D 在不同语境下有两种完全不同的含义，文末会单独说明。
-光标移动
-
-
-快捷键
-
+                            任何优秀的项目都离不开优秀的架构设计。本文将介绍 Kubernetes 在架构方面的设计考虑。
+如果让我们自己从头设计一套容器管理平台，很容易想到需要考虑资源调度、服务发现、故障恢复、水平伸缩等诸多方面。下面这张图完整展示了 Kuberne
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -325,8 +328,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -336,34 +339,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/10/25/shell-jiao-ben-tiao-jian/" target="_blank">
+                    <a href="/2021/04/27/docker-54-kubernetes-ji-ben-gai-nian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Shell 脚本条件判断详解">
+                            <img src="/medias/featureimages/bing-20261014.jpg" class="responsive-img" alt="Docker 系列（五十四）：Kubernetes 基本概念" loading="lazy">
                             
-                            <span class="card-title">Shell 脚本条件判断详解</span>
+                            <span class="card-title">Docker 系列（五十四）：Kubernetes 基本概念</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            条件判断是 Shell 脚本流程控制的基石。本文系统整理 if 语句的基本语法、[ ] 中的各类测试条件，以及 (( )) 和 [[ ]] 这两种高级写法，并附上常见用法示例。
-基本语法if [ command ]; then
-    符合
+                            
+Kubernetes 的概念体系可以概括为操作对象、功能组件与功能特性三个层面，如图所示。下面介绍其中最基础的两个概念：节点（Node）与容器组（Pod）。
+节点（Node）在 Kubernetes 中，节点是实际工作的点，节点可以是虚拟
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -374,8 +377,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -385,33 +388,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/10/18/shell-ji-chu-yu-fa/" target="_blank">
+                    <a href="/2021/04/22/docker-53-kubernetes-jian-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Shell 基础语法：变量、条件、循环与函数">
+                            <img src="/medias/featureimages/bing-20260914.jpg" class="responsive-img" alt="Docker 系列（五十三）：Kubernetes 简介" loading="lazy">
                             
-                            <span class="card-title">Shell 基础语法：变量、条件、循环与函数</span>
+                            <span class="card-title">Docker 系列（五十三）：Kubernetes 简介</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Shell 脚本是 Linux 运维和日常开发中最常用的自动化工具。本文整理 Shell 最基础的语法知识：变量的定义与引用、字符串操作、条件判断、循环、函数，以及一个脚本究竟有哪几种执行方式、它们之间有什么区别。
-变量的定义与引用变量名由
+                            从这一篇开始，我们来正式认识 Kubernetes，先从它的定位与来历说起。
+
+Kubernetes 是 Google 团队发起的开源项目，它的目标是管理跨多个主机的容器，提供基本的部署、维护以及应用伸缩，主要实现语言为 Go 语言。作为一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-18
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -422,8 +426,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -433,32 +437,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/10/11/shell-a-guided-tour/" target="_blank">
+                    <a href="/2021/04/17/docker-52-kubernetes-chu-shi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="A Guided Tour">
+                            <img src="/medias/featureimages/bing-20261015.jpg" class="responsive-img" alt="Docker 系列（五十二）：Kubernetes 初识" loading="lazy">
                             
-                            <span class="card-title">A Guided Tour</span>
+                            <span class="card-title">Docker 系列（五十二）：Kubernetes 初识</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            A Guided TourIt’s time to take our tour. The table below lists some interesting places to explore. This is by no means a
+                            在前面的章节里，我们已经可以在单机上熟练地使用 Docker 构建和运行容器。然而当容器化应用走向生产环境、需要跨越多台主机部署时，容器如何调度、服务之间如何发现与通信、节点出现故障后如何自动恢复，单靠 Docker 本身就难以应对了，这就
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -469,8 +473,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -480,32 +484,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/10/04/shell-looking-around/" target="_blank">
+                    <a href="/2021/04/12/docker-51-docker-ke-hu-duan-ming-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="Looking Around">
+                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="Docker 系列（五十一）：客户端命令 docker" loading="lazy">
                             
-                            <span class="card-title">Looking Around</span>
+                            <span class="card-title">Docker 系列（五十一）：客户端命令 docker</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Looking AroundNow that you know how to move from working directory to working directory, we’re going to take a tour of y
+                            docker 客户端是与 Docker 守护进程交互的最主要方式，基本命令格式为：
+docker [OPTIONS] COMMAND [ARG...]
+可以通过 docker COMMAND --help 来查看这些命令的具体用法。
+Doc
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -516,8 +523,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -527,32 +534,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/09/27/shell-navigation/" target="_blank">
+                    <a href="/2021/04/07/docker-50-dockerd-ming-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261002.jpg" class="responsive-img" alt="Navigation">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Docker 系列（五十）：服务端命令 dockerd" loading="lazy">
                             
-                            <span class="card-title">Navigation</span>
+                            <span class="card-title">Docker 系列（五十）：服务端命令 dockerd</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            NavigationIn this lesson, I will introduce your first three commands: pwd (print working directory), cd (change director
+                            dockerd 是 Docker 的服务端守护进程，负责镜像管理、容器的创建与运行，以及网络、存储等核心工作。一般情况下，dockerd 由系统的 systemd 服务（服务名通常为 docker）托管，无需手动启动；但在调试或定制配置时，
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -563,8 +570,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -574,32 +581,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/09/20/shell-learning-the-shell/" target="_blank">
+                    <a href="/2021/04/02/docker-49-ru-he-diao-shi-docker/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/27.jpg" class="responsive-img" alt="Learning the Shell">
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Docker 系列（四十九）：如何调试 Docker" loading="lazy">
                             
-                            <span class="card-title">Learning the Shell</span>
+                            <span class="card-title">Docker 系列（四十九）：如何调试 Docker</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Why Bother?Why do you need to learn the command line anyway? Well, let me tell you a story. A few years ago we had a pro
+                            排查 Docker 相关问题时，一般可以从开启守护进程的调试日志入手，必要时还可以查看守护进程的运行时堆栈，或者在数据可以丢弃的情况下彻底重置本地数据。本篇介绍这几种常用的调试手段。
+开启调试日志在 dockerd 配置文件 daemon.
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -610,8 +618,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -621,32 +629,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/09/13/shell-what-is-the-shell/" target="_blank">
+                    <a href="/2021/03/28/docker-48-dockerfile-zui-jia-shi-jian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="What is the Shell?">
+                            <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Docker 系列（四十八）：Dockerfile 最佳实践" loading="lazy">
                             
-                            <span class="card-title">What is the Shell?</span>
+                            <span class="card-title">Docker 系列（四十八）：Dockerfile 最佳实践</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            What Is “The Shell”?Simply put, the shell is a program that takes commands from the keyboard and gives them to the opera
+                            本篇整理编写 Dockerfile 的一些最佳实践，帮助构建出更精简、更易维护的镜像。
+一般性守则通过 Dockerfile 构建的镜像所启动的容器应该尽可能短暂（生命周期短）。「短暂」意味着可以停止和销毁容器，并且创建一个新容器并部署好所
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -657,8 +666,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -668,32 +677,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/08/20/linux-yi-qie-jie-wen-jian/" target="_blank">
+                    <a href="/2021/03/23/docker-47-chang-jian-wen-ti-zong-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="Linux 一切皆文件">
+                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Docker 系列（四十七）：常见问题总结" loading="lazy">
                             
-                            <span class="card-title">Linux 一切皆文件</span>
+                            <span class="card-title">Docker 系列（四十七）：常见问题总结</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Unix 有一条著名的哲学——「一切皆文件」（everything is a file）。但严格来说，socket 和 pipe 并不完全符合这一点：它们虽然能被当作文件描述符来读写，却没有被纳入统一的目录树命名空间。本文从这一点出发，探讨
+                            本篇整理了 Docker 使用过程中常见的一些问题与解决办法，涵盖镜像、容器、网络、存储与配置等方面，便于快速查阅。
+如何清理临时文件？答：可以使用 docker image prune 命令。
+如何查看镜像支持的环境变量？答：可以使用 d
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-08-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-23
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -704,8 +715,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -715,32 +726,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/08/08/linux-glibc-nei-cun-fen-pei/" target="_blank">
+                    <a href="/2021/03/18/docker-46-qian-yi-docker-cun-chu-mu-lu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="glibc 内存分配器原理">
+                            <img src="/medias/featureimages/27.jpg" class="responsive-img" alt="Docker 系列（四十六）：迁移 Docker 存储目录" loading="lazy">
                             
-                            <span class="card-title">glibc 内存分配器原理</span>
+                            <span class="card-title">Docker 系列（四十六）：迁移 Docker 存储目录</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            内存管理是 C 程序员日常编码中最常见的技术点，能否用得 glibc 内置的内存管理函数，是衡量 C 程序员水平的重要标准。本文从几个 C 语言中常见的例子出发，深入剖析 malloc/free 这两个最常见内存管理函数的实现机制，并总结如
+                            Docker 的存储位置默认会装在 /var/lib/docker 下面，而一般根目录挂载的盘会比较小（我碰到的）。如果生产上用 Docker，但是 Docker 的存储目录没有改到挂载盘的话，会导致服务器磁盘空间持续增大，到警告上限。因此
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-08-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-18
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -751,8 +762,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -762,33 +773,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/08/02/c-nei-cun-sui-pian-hua/" target="_blank">
+                    <a href="/2021/03/13/docker-45-deviceorresourcebusy/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="C++ 内存碎片化：成因与解法">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Docker 系列（四十五）：Device or resource busy 排错" loading="lazy">
                             
-                            <span class="card-title">C++ 内存碎片化：成因与解法</span>
+                            <span class="card-title">Docker 系列（四十五）：Device or resource busy 排错</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            内存碎片化是 C++ 在高并发服务中的一个关键性能顽疾。碎片分成两类：外部碎片——空闲的内存块零散、不连续，总的空闲内存充足，却无法满足大块内存的分配；内部碎片——分配出去的内存大于实际需求，剩下的空间被闲置。
-高并发场景下，高频次的小内存
+                            在清理 Docker 数据目录、准备重装时执行了 rm -rf /var/lib/docker，结果报错 Device or resource busy。记录一下原因与解决过程。
+现象执行删除命令：
+rm -rf /var/lib/dock
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-08-02
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -799,8 +811,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -810,37 +822,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/07/27/linux-ke-zhi-xing-gong-xiang-ku/" target="_blank">
+                    <a href="/2021/03/08/docker-44-rong-qi-gui-yi-tui-chu-137/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="Linux 创建一个可执行的共享库">
+                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="Docker 系列（四十四）：容器诡异退出的 137 码" loading="lazy">
                             
-                            <span class="card-title">Linux 创建一个可执行的共享库</span>
+                            <span class="card-title">Docker 系列（四十四）：容器诡异退出的 137 码</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文讨论两个需求：
-
-如何让共享库文件也可以直接执行；
-如何在可执行文件中用 dlopen 解析自身的函数。
-
-这两个需求汇总起来，可以理解为：如何让一个程序既可以作为共享库，又能够直接运行。这类需求在 Linux 下很常见，ld-linu
+                            最近发生了一件诡异的事：跑在一台测试服务器上的一个 Tomcat 的 Docker 容器隔几天都会以 ExitCode: 137 退出。最近几天一直很平稳，没有一个容器退出过，直到今天早上 10 点左右，这台机上所有 Tomcat 容器都一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-07-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -851,8 +858,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -861,12 +868,22 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -877,7 +894,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">22 / 28</div>
+            <div class="center-align b-text-gray">22 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -890,6 +907,10 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -898,29 +919,13 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -951,14 +956,12 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -968,7 +971,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -990,15 +993,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1007,8 +1002,110 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1038,12 +1135,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1052,8 +1149,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1070,8 +1165,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

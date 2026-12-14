@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,37 +287,36 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/24/shell-shi-yong-ji-qiao/" target="_blank">
+                    <a href="/2021/07/01/rpc-11-grpc-da-shu-ju-liang-xiao-xi-chuan-di/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="Shell 实用技巧集锦">
+                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="RPC 系列（十一）：gRPC 大数据量消息传递" loading="lazy">
                             
-                            <span class="card-title">Shell 实用技巧集锦</span>
+                            <span class="card-title">RPC 系列（十一）：gRPC 大数据量消息传递</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Shell 是每个开发者的日常工具，掌握一些高频技巧能显著提升命令行下的工作效率。本文整理了别名定义、后台任务管理、重定向与管道、批量处理、进程管理、磁盘排查等实用技巧，每个技巧都配有可直接运行的示例，方便边看边练。
-alias 命令别名对
+                            本文探讨 gRPC 中大数据量消息的传输限制及相应的两种解决方法：修改限制值大小和流式数据传输，并给出 gRPC C++ 版本下采用流式数据传输的示例，同时说明如何在 Visual Studio 下进行 proto 文件编写、编译以及 gR
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-24
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -321,8 +327,8 @@ alias 命令别名对
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -332,32 +338,32 @@ alias 命令别名对
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/17/shell-netstat/" target="_blank">
+                    <a href="/2021/06/26/rpc-10-grpc-liu-shi-xiao-xi-da-xiao/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="netstat 命令详解">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="RPC 系列（十）：gRPC 流式消息的大小限制" loading="lazy">
                             
-                            <span class="card-title">netstat 命令详解</span>
+                            <span class="card-title">RPC 系列（十）：gRPC 流式消息的大小限制</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            netstat 命令用于显示各种网络相关信息，如网络连接、路由表、接口状态（Interface Statistics）、masquerade 连接、多播成员（Multicast Memberships）等等。它是排查网络问题最常用的工具之一
+                            在工作中遇到了 gRPC 的 stream 通信（server 通过 stream 向 client 返回一个消息的 stream）中 client 收不到消息的情况。排查发现，收不到的这条消息比较大，跟同事讨论后认为，可能是 gRPC 限
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-06-26
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -368,8 +374,8 @@ alias 命令别名对
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -379,33 +385,32 @@ alias 命令别名对
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/10/shell-nc-shang/" target="_blank">
+                    <a href="/2021/06/21/rpc-09-grpc-deadlines/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="nc（netcat）使用指南（上）">
+                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="RPC 系列（九）：gRPC 的 deadline 语义" loading="lazy">
                             
-                            <span class="card-title">nc（netcat）使用指南（上）</span>
+                            <span class="card-title">RPC 系列（九）：gRPC 的 deadline 语义</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            nc 即 netcat 命令，这个工具在排查网络故障时非常有用，功能非常强大，因而被业界称为网络界的”瑞士军刀”，请读者务必掌握。默认系统是没有这个命令的，你需要先安装一下。
-nc 命令常见的用法是模拟一个服务器程序被其他客户端连接，或者模
+                            最近在将应用的 RPC 更换为 gRPC，使用过程中发现报错 rpc error: code = DeadlineExceeded desc = context deadline exceeded。这是啥？原来是某位仁兄设置了环境的超时时间
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-10
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-06-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -416,8 +421,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -427,32 +432,33 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/03/shell-jq/" target="_blank">
+                    <a href="/2021/06/16/rpc-08-go-grpc-tls-ren-zheng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="jq：命令行 JSON 处理神器">
+                            <img src="/medias/featureimages/bing-20261015.jpg" class="responsive-img" alt="RPC 系列（八）：Go gRPC 的 TLS 认证" loading="lazy">
                             
-                            <span class="card-title">jq：命令行 JSON 处理神器</span>
+                            <span class="card-title">RPC 系列（八）：Go gRPC 的 TLS 认证</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            JSON 是前端编程经常用到的格式，对于 PHP 或者 Python，解析 JSON 都不是什么大事，尤其是 PHP 的 json_encode 和 json_decode 非常好用。而 Linux 下也有这样的神器，就是 jq 命令，对于
+                            前面篇章的 gRPC 都是明文传输的，容易被篡改数据。本篇将介绍如何为 gRPC 添加安全机制，包括 TLS 证书认证和 Token 认证。
+TLS 证书认证什么是 TLSTLS（Transport Layer Security，安全传输层
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-06-16
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -463,8 +469,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -474,32 +480,33 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/27/shell-curl/" target="_blank">
+                    <a href="/2021/06/11/rpc-07-go-grpc-chao-shi-she-zhi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="curl 命令详解与常用示例">
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="RPC 系列（七）：Go gRPC 超时设置" loading="lazy">
                             
-                            <span class="card-title">curl 命令详解与常用示例</span>
+                            <span class="card-title">RPC 系列（七）：Go gRPC 超时设置</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 Linux 中，curl 是一个利用 URL 规则在命令行下工作的文件传输工具，可以说是一款非常强大的 HTTP 命令行工具。它支持文件的上传和下载，是综合传输工具，但按传统，习惯称 curl 为下载工具。本文先介绍 curl 的常见参
+                            gRPC 默认的请求超时时间是很长的。当你没有设置请求超时时间时，所有在运行的请求都占用大量资源且可能运行很长的时间，导致服务资源损耗过高，使得后来的请求响应过慢，甚至会引起整个进程崩溃。
+为了避免这种情况，我们的服务应该设置超时时间。当客
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-06-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -510,8 +517,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -521,33 +528,33 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/20/shell-kuai-su-ding-wei-da-wen-jian/" target="_blank">
+                    <a href="/2021/06/06/rpc-06-go-grpc-shuang-xiang-liu-shi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="快速定位磁盘中的大文件">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="RPC 系列（六）：Go gRPC 双向流式 RPC" loading="lazy">
                             
-                            <span class="card-title">快速定位磁盘中的大文件</span>
+                            <span class="card-title">RPC 系列（六）：Go gRPC 双向流式 RPC</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            作为系统维护人员，你肯定遇到过硬盘被占满的情况。日志文件往往是占用大量磁盘空间的”罪魁祸首”，但要找出这些”隐形”的大块头并非易事。本文介绍几个高效的命令和工具，帮助你快速定位并管理这些占用空间的大文件。
-用 du 查看磁盘使用情况du（d
+                            上一篇介绍了客户端流式 RPC，客户端不断地向服务端发送数据流，在发送结束或流关闭后，由服务端返回一个响应。本篇将介绍双向流式 RPC。
+双向流式 RPC：客户端和服务端双方使用读写流去发送一个消息序列，两个流独立操作，双方可以同时发送和同
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-06-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -558,8 +565,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -569,33 +576,33 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/13/shell-ding-shi-shan-chu-30-tian-qian-de-wen-jian/" target="_blank">
+                    <a href="/2021/06/01/rpc-05-go-grpc-ke-hu-duan-liu-shi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="定时删除 30 天前的文件：cron 与 find">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="RPC 系列（五）：Go gRPC 客户端流式 RPC" loading="lazy">
                             
-                            <span class="card-title">定时删除 30 天前的文件：cron 与 find</span>
+                            <span class="card-title">RPC 系列（五）：Go gRPC 客户端流式 RPC</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            服务器上的日志文件如果一直不清理，迟早会把磁盘占满。最省心的办法是用 Linux 的 cron job 定期执行一条 find 命令，自动删掉 30 天前的旧文件。本文以每天清理 /logs 目录为例，记录完整的配置过程。
-编写清理脚本cr
+                            上一篇介绍了服务端流式 RPC：客户端发送请求到服务器，拿到一个流去读取返回的消息序列，客户端读取返回的流的数据。本篇将介绍客户端流式 RPC。
+客户端流式 RPC 与服务端流式 RPC 相反：客户端不断地向服务端发送数据流，而在发送结束后
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-06-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -606,8 +613,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -617,33 +624,33 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/12/06/shell-sed-grep-pi-liang-ti-huan-zi-fu-chuan/" target="_blank">
+                    <a href="/2021/05/27/rpc-04-go-grpc-fu-wu-duan-liu-shi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="用 sed + grep 批量替换目录下文件中的字符串">
+                            <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="RPC 系列（四）：Go gRPC 服务端流式 RPC" loading="lazy">
                             
-                            <span class="card-title">用 sed + grep 批量替换目录下文件中的字符串</span>
+                            <span class="card-title">RPC 系列（四）：Go gRPC 服务端流式 RPC</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            改代码时经常遇到这种需求：把整个工程里某个旧字符串全部替换成新的，比如交叉编译工具链从 arm-none-linux-gnueabi- 换成 arm-linux-。手工逐个文件改既慢又容易漏，用 sed 配合 grep 一条命令就能搞定。
-
+                            上一篇介绍了简单模式 RPC，当数据量大或者需要不断传输数据的时候，我们应该使用流式 RPC，它允许我们边处理边传输数据。本篇先介绍服务端流式 RPC。
+服务端流式 RPC：客户端发送请求到服务器，拿到一个流去读取返回的消息序列，客户端读取
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-12-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -654,8 +661,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -665,33 +672,32 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/29/shell-ln-ruan-lian-jie/" target="_blank">
+                    <a href="/2021/05/22/rpc-03-go-grpc-jian-dan-rpc/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="ln -s 软链接使用指南与常见误区">
+                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="RPC 系列（三）：Go gRPC 简单 RPC" loading="lazy">
                             
-                            <span class="card-title">ln -s 软链接使用指南与常见误区</span>
+                            <span class="card-title">RPC 系列（三）：Go gRPC 简单 RPC</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 Linux 下，ln -s 用来创建软链接（也叫符号链接），作用类似 Windows 里的快捷方式：它指向真实的源文件或源目录，访问链接就等于访问源。本文整理了软链接的常见用法、容易踩的坑，以及它与硬链接的区别。
-基本用法创建软链接的命
+                            gRPC 主要有 4 种请求/响应模式，分别是简单模式（Simple RPC）、服务端流式（Server-side streaming RPC）、客户端流式（Client-side streaming RPC）和双向流式（Bidirecti
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-29
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -702,8 +708,8 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -713,34 +719,35 @@ nc 命令常见的用法是模拟一个服务器程序被其他客户端连接�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/22/shell-fen-ge-zi-fu-chuan/" target="_blank">
+                    <a href="/2021/05/17/rpc-02-go-grpc-huan-jing-an-zhuang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="Shell 分割字符串的常用方法">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="RPC 系列（二）：Go gRPC 环境安装" loading="lazy">
                             
-                            <span class="card-title">Shell 分割字符串的常用方法</span>
+                            <span class="card-title">RPC 系列（二）：Go gRPC 环境安装</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            处理日志、配置文件或命令输出时，按分隔符把一个字符串切成几段是最常见的操作之一。Shell 下能做这件事的工具不少：cut、awk、IFS、参数展开、tr 各有适用场景，本文逐一给出示例。
-以下示例统一使用这个字符串：
-str="192.1
+                            在开始编写 gRPC 应用之前，需要先安装 protoc 编译器以及 Go 语言相关的依赖包。本篇介绍环境搭建的完整过程。
+安装 protoc根据自身电脑的操作系统，选择 protoc 最新的 releases 版本下载。
+
+解压后在 bi
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -751,8 +758,8 @@ str="192.1
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -762,33 +769,32 @@ str="192.1
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/15/shell-huo-qu-jiao-ben-suo-zai-mu-lu-de-jue-dui-lu-jing/" target="_blank">
+                    <a href="/2021/05/12/rpc-01-grpc-quan-jing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="获取 Shell 脚本所在目录的绝对路径">
+                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="RPC 系列（一）：RPC 与 gRPC 全景" loading="lazy">
                             
-                            <span class="card-title">获取 Shell 脚本所在目录的绝对路径</span>
+                            <span class="card-title">RPC 系列（一）：RPC 与 gRPC 全景</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            写脚本时经常需要引用脚本同目录下的其他文件（配置、日志目录、依赖脚本等）。这时很多人的第一反应是用 pwd 或者 $0，但这两种做法都有陷阱。总结一下，最可靠的做法其实就是一条命令：
-root_path=$(cd $(dirname ${B
+                            在分布式系统开发中，进程之间经常需要通过网络进行远程通信，RPC 就是让这一过程像调用本地函数一样简单的技术。本文先梳理 RPC 的基本原理，再对 gRPC 框架做整体介绍，最后演示如何编译 gRPC 源码，并用 C++ 跑通一个简单的登录
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -799,8 +805,8 @@ root_path=$(cd $(dirname ${B
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -810,33 +816,36 @@ root_path=$(cd $(dirname ${B
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2020/11/08/shell-history/" target="_blank">
+                    <a href="/2021/05/07/rpc-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260917.jpg" class="responsive-img" alt="history：让历史命令显示执行时间">
+                            <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="RPC 系列导读：从 gRPC 实战到 brpc 内核的完整路径" loading="lazy">
                             
-                            <span class="card-title">history：让历史命令显示执行时间</span>
+                            <span class="card-title">RPC 系列导读：从 gRPC 实战到 brpc 内核的完整路径</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Linux 下用 history 查看历史命令时，默认只显示序号和命令本身，看不到这条命令是什么时候执行的，排查问题时很不方便。其实只要设置 HISTTIMEFORMAT 环境变量，就能让 history 显示每条命令的执行时间。
-临时生效
+                            这个系列把 RPC 的知识整理成了一条由浅入深的完整路径：从「RPC 与 gRPC 全景」的第一问开始，用一套 Go gRPC 教程跑通四种通信形态与超时、认证，再进入 gRPC 的高级专题，随后以 brpc 为主线深入一个工业级 RPC 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Shell/" class="post-category" target="_blank">
-                                    Shell
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
+                                </a>
+                                
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -847,8 +856,12 @@ root_path=$(cd $(dirname ${B
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Shell/" target="_blank">
-                            <span class="chip bg-color">Shell</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
+                        </a>
+                        
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -857,12 +870,22 @@ root_path=$(cd $(dirname ${B
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -873,7 +896,7 @@ root_path=$(cd $(dirname ${B
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">21 / 28</div>
+            <div class="center-align b-text-gray">21 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -886,6 +909,10 @@ root_path=$(cd $(dirname ${B
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -894,29 +921,13 @@ root_path=$(cd $(dirname ${B
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -947,14 +958,12 @@ root_path=$(cd $(dirname ${B
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -964,7 +973,7 @@ root_path=$(cd $(dirname ${B
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -986,15 +995,7 @@ root_path=$(cd $(dirname ${B
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1003,8 +1004,110 @@ root_path=$(cd $(dirname ${B
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1034,12 +1137,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1048,8 +1151,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1066,8 +1167,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

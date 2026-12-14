@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,36 +287,37 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/02/27/rpc-26-liu-shi-rpc/" target="_blank">
+                    <a href="/2023/01/02/git-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="RPC 系列（二十六）：brpc 的流式 RPC">
+                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="Git 系列导读" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十六）：brpc 的流式 RPC</span>
+                            <span class="card-title">Git 系列导读</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            概述在一些应用场景中，client 或 server 需要向对面发送大量数据，这些数据非常大或者持续地在产生以至于无法放在一个 RPC 的附件中。比如一个分布式系统的不同节点间传递 replica 或 snapshot。client/ser
+                            Git 的日常使用往往止步于 add/commit/push，真正让人手忙脚乱的是那些「出了状况」的时刻：分支关联不上、HEAD 游离、merge 错了分支、rebase 一知半解。这个系列围绕这些实际问题展开，每篇解决一个具体困惑。
+系列
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -320,8 +328,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -331,33 +339,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/02/20/rpc-25-fu-wu-qi-tui-song/" target="_blank">
+                    <a href="/2022/12/27/vim-14-vim-as-ide/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="RPC 系列（二十五）：brpc 的服务器推送">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Vim 系列（十四）：Vim as IDE" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十五）：brpc 的服务器推送</span>
+                            <span class="card-title">Vim 系列（十四）：Vim as IDE</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            server push 指的是 server 端发生某事件后立刻向 client 端发送消息，而不是像通常的 RPC 访问中那样被动地回复 client。brpc 中推荐以如下两种方式实现推送。
-远程事件和本地事件类似，分为两步：注册和通知
+                            开始前，我假设你：0）具备基本的 vim 操作能力，清楚如何打开/编辑/保存文档、命令与插入模式间切换；1）希望将 vim 打造成 C/C++ 语言的 IDE，而非其他语言。
+关于 vim 的优点，你在网上能查到 128+ 项，对我而言，只
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
                                 </a>
                                 
                                 
@@ -368,8 +376,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Vim/" target="_blank">
+                            <span class="chip bg-color">Vim</span>
                         </a>
                         
                     </div>
@@ -379,32 +387,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/02/13/rpc-24-nei-zhi-fu-wu/" target="_blank">
+                    <a href="/2022/12/20/vim-13-pin-zhuang-de-yi-zhu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="RPC 系列（二十四）：brpc 内置服务">
+                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="Vim 系列（十三）：拼装的艺术——Vim 之 IDE 进化实录" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十四）：brpc 内置服务</span>
+                            <span class="card-title">Vim 系列（十三）：拼装的艺术——Vim 之 IDE 进化实录</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            什么是内置服务内置服务以多种形式展现服务器内部状态，提高你开发和调试服务的效率。brpc 通过 HTTP 协议提供内置服务，可通过浏览器或 curl 访问，服务器会根据 User-Agent 返回纯文本或 html，你也可以添加 ?cons
+                            
+“一个程序只实现一个功能，且做到极致，多个程序协作实现复杂任务。”——Doug McIlroy
+
+这是 Unix 的设计哲学。这种哲学在 Linux 上随处可见，vim 与她的插件们便是最好的注脚之一：编辑器本体保持精简，把源源不断的新能
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-20
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
                                 </a>
                                 
                                 
@@ -415,8 +426,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Vim/" target="_blank">
+                            <span class="chip bg-color">Vim</span>
                         </a>
                         
                     </div>
@@ -426,34 +437,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/02/06/rpc-23-brpc-server/" target="_blank">
+                    <a href="/2022/12/13/vim-12-youcompleteme/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="RPC 系列（二十三）：brpc Server 全解">
+                            <img src="/medias/featureimages/bing-20261013.jpg" class="responsive-img" alt="Vim 系列（十二）：YouCompleteMe 安装与配置" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十三）：brpc Server 全解</span>
+                            <span class="card-title">Vim 系列（十二）：YouCompleteMe 安装与配置</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            下面以 Echo 为例说明 brpc Server 的定义与使用方法。
-填写 proto 文件请求、回复、服务的接口均定义在 proto 文件中。
-# 告诉protoc要生成C++ Service基类，如果是java或python，则应分别
+                            YouCompleteMe（以下简称 YCM）号称是最难安装的 Vim 插件。如果没有梯子，想通过 PluginInstall 一键安装基本就不要想了。下面直接记录手动下载、编译、配置的完整过程。
+获取 YouCompleteMe 的代码c
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-02-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
                                 </a>
                                 
                                 
@@ -464,8 +474,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Vim/" target="_blank">
+                            <span class="chip bg-color">Vim</span>
                         </a>
                         
                     </div>
@@ -475,33 +485,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/01/30/rpc-22-ding-shi-qi/" target="_blank">
+                    <a href="/2022/12/08/duo-jin-cheng-duo-xian-cheng-26-memory-ordering-xiang-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="RPC 系列（二十二）：brpc 的定时器">
+                            <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="多进程多线程系列（二十六）：memory ordering 详解" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十二）：brpc 的定时器</span>
+                            <span class="card-title">多进程多线程系列（二十六）：memory ordering 详解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在几点几分做某件事是 RPC 框架的基本需求，这件事比看上去难。
-让我们先来看看系统提供了些什么：posix 系统能以 signal 方式告知 timer 触发，不过 signal 逼迫我们使用全局变量，写 async-signal-saf
+                            Memory ordering describes the order of accesses to computer memory by a CPU. The term can refer either to the memory ord
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-30
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
                                 </a>
                                 
                                 
@@ -512,8 +521,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
                         </a>
                         
                     </div>
@@ -523,35 +532,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/01/23/rpc-21-io-yu-huan-chong/" target="_blank">
+                    <a href="/2022/12/06/vim-11-yuan-ma-bian-yi-an-zhuang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="RPC 系列（二十一）：brpc 的 IO 与缓冲">
+                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="Vim 系列（十一）：源码编译安装 Vim" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十一）：brpc 的 IO 与缓冲</span>
+                            <span class="card-title">Vim 系列（十一）：源码编译安装 Vim</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            一般有三种操作 IO 的方式：
-
-blocking IO：发起 IO 操作后阻塞当前线程直到 IO 结束，标准的同步 IO，如默认行为的 posix read 和 write。
-non-blocking IO：发起 IO 操作后不阻塞，用户
+                            本文以 Ubuntu 为例介绍从源码编译安装 Vim 的完整流程；其他发行版应安装相应的依赖，可略作参考。
+卸载自带的 Vimsudo apt-get remove vim
+sudo apt-get remove vim-runtime
+s
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-23
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
                                 </a>
                                 
                                 
@@ -562,8 +571,8 @@ non-blocking IO：发起 IO 操作后不阻塞，用户
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Vim/" target="_blank">
+                            <span class="chip bg-color">Vim</span>
                         </a>
                         
                     </div>
@@ -573,34 +582,33 @@ non-blocking IO：发起 IO 操作后不阻塞，用户
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/01/16/rpc-20-nei-cun-guan-li/" target="_blank">
+                    <a href="/2022/12/03/duo-jin-cheng-duo-xian-cheng-25-nei-cun-yi-zhi-xing-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="RPC 系列（二十）：brpc 的内存管理">
+                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="多进程多线程系列（二十五）：内存一致性模型" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十）：brpc 的内存管理</span>
+                            <span class="card-title">多进程多线程系列（二十五）：内存一致性模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            内存管理总是程序中的重要一环，在多线程时代，一个好的内存分配大都在如下两点间权衡：
-
-线程间竞争少。内存分配的粒度大都比较小，对性能敏感，如果不同的线程在大多数分配时会竞争同一份资源或同一把锁，性能将会非常糟糕，原因无外乎和 cache 一
+                            The cause of, and solution to, all your multicore performance problems.
+There are, of course, only two hard things in co
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-16
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-03
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
                                 </a>
                                 
                                 
@@ -611,8 +619,8 @@ non-blocking IO：发起 IO 操作后不阻塞，用户
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
                         </a>
                         
                     </div>
@@ -622,32 +630,32 @@ non-blocking IO：发起 IO 操作后不阻塞，用户
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/01/09/rpc-19-yuan-zi-cao-zuo-zhi-ling/" target="_blank">
+                    <a href="/2022/11/29/vim-10-zi-dong-tian-jia-ban-quan-xin-xi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="RPC 系列（十九）：原子操作指令的选择">
+                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="Vim 系列（十）：自动添加版权信息" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（十九）：原子操作指令的选择</span>
+                            <span class="card-title">Vim 系列（十）：自动添加版权信息</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            我们都知道多核编程常用锁避免多个线程在修改同一个数据时产生 race condition。当锁成为性能瓶颈时，我们又总想试着绕开它，而不可避免地接触了原子指令。但在实践中，用原子指令写出正确的代码是一件非常困难的事，琢磨不透的 race c
+                            很多时候我们希望在自己的文件头增加一段简单的版权信息、作者邮箱等说明信息。之前使用了 vim-scripts/DoxygenToolkit.vim 这个 Vim 插件，但不知为何，使用时老是有问题，而且很多时候并不需要那么复杂的功能。所以作
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-09
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-29
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
                                 </a>
                                 
                                 
@@ -658,8 +666,8 @@ non-blocking IO：发起 IO 操作后不阻塞，用户
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Vim/" target="_blank">
+                            <span class="chip bg-color">Vim</span>
                         </a>
                         
                     </div>
@@ -669,33 +677,33 @@ non-blocking IO：发起 IO 操作后不阻塞，用户
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/01/02/rpc-18-brpc-xian-cheng-ben-di-cun-chu/" target="_blank">
+                    <a href="/2022/11/28/duo-jin-cheng-duo-xian-cheng-24-duo-tu-xiang-jie-cpu-cache/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="RPC 系列（十八）：brpc 的线程本地存储">
+                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="多进程多线程系列（二十四）：多图详解 CPU Cache" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（十八）：brpc 的线程本地存储</span>
+                            <span class="card-title">多进程多线程系列（二十四）：多图详解 CPU Cache</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文说明在 bthread 环境下直接使用 pthread-local 可能导致的问题，以及相应的规避方法。
-thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可能改变，这使 pthread_get
+                            今天探究的主题是 cache。我们围绕几个问题展开：为什么需要 cache？如何判断一个数据在 cache 中是否命中？cache 的种类有哪些，区别又是什么？
+为什么需要 cache memory在思考 cache 是什么之前，我们首先来
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-01-02
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
                                 </a>
                                 
                                 
@@ -706,8 +714,8 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
                         </a>
                         
                     </div>
@@ -717,32 +725,32 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/12/26/rpc-17-bthread-id/" target="_blank">
+                    <a href="/2022/11/23/duo-jin-cheng-duo-xian-cheng-23-yuan-zi-cao-zuo/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="RPC 系列（十七）：bthread_id 详解">
+                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="多进程多线程系列（二十三）：原子操作" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（十七）：bthread_id 详解</span>
+                            <span class="card-title">多进程多线程系列（二十三）：原子操作</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            bthread_id 是一个特殊的同步结构，它可以互斥 RPC 过程中的不同环节，也可以在 O(1) 时间内找到 RPC 上下文（即 Controller）。注意，这里我们谈论的是 bthread_id_t，不是 bthread_t（bth
+                            有一件事情，你不得不承认：C 语言相对汇编来说是高级语言。为什么？因为高级语言会形成封装。比如，我需要把一个变量 A 自增（A++），对于 CPU 来说，这条语句会被展开成一系列动作：先从内存里把这个变量读进运算寄存器，然后运算增加，最后再
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-12-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-23
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
                                 </a>
                                 
                                 
@@ -753,8 +761,8 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
                         </a>
                         
                     </div>
@@ -764,36 +772,33 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/12/19/rpc-16-he-shi-yong-bthread/" target="_blank">
+                    <a href="/2022/11/22/vim-09-pi-liang-zhu-shi-cha-jian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="RPC 系列（十六）：何时该用 bthread">
+                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="Vim 系列（九）：批量注释与反注释插件" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（十六）：何时该用 bthread</span>
+                            <span class="card-title">Vim 系列（九）：批量注释与反注释插件</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            brpc 提供了异步接口，所以一个常见的问题是：我应该用异步接口还是 bthread？
-
-提示：简短回答——延时不高时，你应该先用简单易懂的同步接口；不行的话用异步接口；只有在需要多核并行计算时才用 bthread。
-
-为什么不首选回调式的
+                            NERD Commenter 是对程序员非常实用的一款插件：支持多种编程语言的注释，单行注释、批量注释等都有对应的命令映射。
+安装先下载该插件，将 NERD_commenter.vim 文件放到 ~/.vim/plugin 目录下，将 NE
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-12-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
                                 </a>
                                 
                                 
@@ -804,8 +809,8 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Vim/" target="_blank">
+                            <span class="chip bg-color">Vim</span>
                         </a>
                         
                     </div>
@@ -815,32 +820,32 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/12/12/rpc-15-bthread/" target="_blank">
+                    <a href="/2022/11/18/duo-jin-cheng-duo-xian-cheng-22-cpp-yi-bu-bian-cheng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="RPC 系列（十五）：bthread 是什么">
+                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="多进程多线程系列（二十二）：C++ 多线程并发·异步编程" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（十五）：bthread 是什么</span>
+                            <span class="card-title">多进程多线程系列（二十二）：C++ 多线程并发·异步编程</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            bthread 是 brpc 使用的 M:N 线程库，目的是在提高程序的并发度的同时，降低编码难度，并在核数日益增多的 CPU 上提供更好的 scalability 和 cache locality。「M:N」是指 M 个 bthread 
+                            线程同步主要是为了解决对共享数据的竞争访问问题，所以线程同步主要是对共享数据的访问同步化（按照既定的先后次序，一个访问需要阻塞等待前一个访问完成后才能开始）。这篇文章谈到的异步编程主要是针对任务或线程的执行顺序，也即一个任务不需要阻塞等待上
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-12-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-18
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
                                 </a>
                                 
                                 
@@ -851,8 +856,8 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
                         </a>
                         
                     </div>
@@ -861,12 +866,22 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -877,7 +892,7 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">8 / 28</div>
+            <div class="center-align b-text-gray">8 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -890,6 +905,10 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -898,29 +917,13 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -951,14 +954,12 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -968,7 +969,7 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -990,15 +991,7 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1007,8 +1000,110 @@ thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可�
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1038,12 +1133,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1052,8 +1147,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1070,8 +1163,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

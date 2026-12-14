@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -257,12 +264,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -284,10 +291,19 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 
                 
                 
+                <a href="/categories/Autosar/" title="Autosar: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #F9EBEA;">Autosar
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
                 <a href="/categories/Boost/" title="Boost: 11">
                     <span class="chip center-align waves-effect waves-light
                              chip-active "
-                            style="background-color: #F9EBEA;">Boost
+                            style="background-color: #F5EEF8;">Boost
                         <span class="tag-length">11</span>
                     </span>
                 </a>
@@ -296,7 +312,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/C/" title="C++: 33">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F5EEF8;">C++
+                            style="background-color: #D5F5E3;">C++
                         <span class="tag-length">33</span>
                     </span>
                 </a>
@@ -305,7 +321,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/CMake/" title="CMake: 23">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #D5F5E3;">CMake
+                            style="background-color: #E8F8F5;">CMake
                         <span class="tag-length">23</span>
                     </span>
                 </a>
@@ -314,7 +330,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/Docker/" title="Docker: 56">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #E8F8F5;">Docker
+                            style="background-color: #FEF9E7;">Docker
                         <span class="tag-length">56</span>
                     </span>
                 </a>
@@ -323,8 +339,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/GDB/" title="GDB: 14">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #FEF9E7;">GDB
+                            style="background-color: #F8F9F9;">GDB
                         <span class="tag-length">14</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/GPU/" title="GPU: 10">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #82E0AA;">GPU
+                        <span class="tag-length">10</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/Git/" title="Git: 7">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #D7BDE2;">Git
+                        <span class="tag-length">7</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/Go/" title="Go: 38">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #A3E4D7;">Go
+                        <span class="tag-length">38</span>
                     </span>
                 </a>
                 
@@ -332,7 +375,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/Jetson/" title="Jetson: 5">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F8F9F9;">Jetson
+                            style="background-color: #85C1E9;">Jetson
                         <span class="tag-length">5</span>
                     </span>
                 </a>
@@ -341,7 +384,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/LLM/" title="LLM: 8">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #82E0AA;">LLM
+                            style="background-color: #F8C471;">LLM
                         <span class="tag-length">8</span>
                     </span>
                 </a>
@@ -350,8 +393,26 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/Linux/" title="Linux: 38">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #D7BDE2;">Linux
+                            style="background-color: #F9E79F;">Linux
                         <span class="tag-length">38</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/MTK-APU/" title="MTK APU: 13">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #F5EEF8;">MTK APU
+                        <span class="tag-length">13</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/Protobuf/" title="Protobuf: 6">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #F5EEF8;">Protobuf
+                        <span class="tag-length">6</span>
                     </span>
                 </a>
                 
@@ -359,7 +420,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/gRPC/" title="gRPC: 13">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #A3E4D7;">gRPC
+                            style="background-color: #F9EBEA;">gRPC
                         <span class="tag-length">13</span>
                     </span>
                 </a>
@@ -368,7 +429,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/bRPC/" title="bRPC: 32">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #85C1E9;">bRPC
+                            style="background-color: #FFF;">bRPC
                         <span class="tag-length">32</span>
                     </span>
                 </a>
@@ -377,7 +438,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/Shell/" title="Shell: 20">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F8C471;">Shell
+                            style="background-color: #82E0AA;">Shell
                         <span class="tag-length">20</span>
                     </span>
                 </a>
@@ -386,8 +447,17 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/categories/TCP-IP/" title="TCP/IP: 24">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F9E79F;">TCP/IP
+                            style="background-color: #F8F9F9;">TCP/IP
                         <span class="tag-length">24</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/Vim/" title="Vim: 15">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #D5F5E3;">Vim
+                        <span class="tag-length">15</span>
                     </span>
                 </a>
                 
@@ -396,15 +466,6 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
                             style="background-color: #E8F8F5;">llama.cpp
-                        <span class="tag-length">4</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/categories/高通QNN/" title="高通QNN: 4">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            style="background-color: #85C1E9;">高通QNN
                         <span class="tag-length">4</span>
                     </span>
                 </a>
@@ -419,29 +480,56 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 </a>
                 
                 
-                <a href="/categories/Autosar/" title="Autosar: 2">
+                <a href="/categories/多进程多线程/" title="多进程多线程: 27">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F8C471;">Autosar
-                        <span class="tag-length">2</span>
+                            style="background-color: #FFF;">多进程多线程
+                        <span class="tag-length">27</span>
                     </span>
                 </a>
                 
                 
-                <a href="/categories/Protobuf/" title="Protobuf: 6">
+                <a href="/categories/性能优化/" title="性能优化: 25">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F5EEF8;">Protobuf
-                        <span class="tag-length">6</span>
+                            style="background-color: #82E0AA;">性能优化
+                        <span class="tag-length">25</span>
                     </span>
                 </a>
                 
                 
-                <a href="/categories/Go/" title="Go: 38">
+                <a href="/categories/操作系统/" title="操作系统: 3">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            style="background-color: #F9E79F;">Go
-                        <span class="tag-length">38</span>
+                            style="background-color: #F8F9F9;">操作系统
+                        <span class="tag-length">3</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/数据库/" title="数据库: 33">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #F9E79F;">数据库
+                        <span class="tag-length">33</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/端侧小模型/" title="端侧小模型: 8">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #F9EBEA;">端侧小模型
+                        <span class="tag-length">8</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/categories/高通QNN/" title="高通QNN: 4">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            style="background-color: #85C1E9;">高通QNN
+                        <span class="tag-length">4</span>
                     </span>
                 </a>
                 
@@ -458,11 +546,11 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/08/boost-boost-split-shi-yong/">
+                    <a href="/2020/04/02/boost-boost-split-shi-yong/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Boost string_algo：split() 字符串切分">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Boost string_algo：split() 字符串切分" loading="lazy">
                             
                             <span class="card-title">Boost string_algo：split() 字符串切分</span>
                         </div>
@@ -476,7 +564,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-02
                             </span>
                             <span class="publish-author">
                                 
@@ -505,11 +593,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/01/boost-property-tree/">
+                    <a href="/2020/03/28/boost-property-tree/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="Boost property_tree：配置与数据解析">
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="Boost property_tree：配置与数据解析" loading="lazy">
                             
                             <span class="card-title">Boost property_tree：配置与数据解析</span>
                         </div>
@@ -525,7 +613,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-28
                             </span>
                             <span class="publish-author">
                                 
@@ -554,11 +642,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/22/boost-asio-duo-xian-cheng-mo-xing/">
+                    <a href="/2020/03/23/boost-asio-duo-xian-cheng-mo-xing/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Boost.Asio 多线程模型">
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Boost.Asio 多线程模型" loading="lazy">
                             
                             <span class="card-title">Boost.Asio 多线程模型</span>
                         </div>
@@ -571,7 +659,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-23
                             </span>
                             <span class="publish-author">
                                 
@@ -600,11 +688,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/15/boost-asio-tong-bu-vs-yi-bu/">
+                    <a href="/2020/03/18/boost-asio-tong-bu-vs-yi-bu/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="Boost.Asio：同步 vs 异步">
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Boost.Asio：同步 vs 异步" loading="lazy">
                             
                             <span class="card-title">Boost.Asio：同步 vs 异步</span>
                         </div>
@@ -612,13 +700,13 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                同步VS异步Boost.Asio的作者做了一个很惊艳的工作：它可以让你在同步和异步中自由选择，从而更好地适应你的应用。
-在之前的章节中，我们已经学习了各种类型应用的框架，比如同步客户端，同步服务端，异步客户端，异步服务端。它们中的每一个都可
+                                同步 VS 异步Boost.Asio 的作者做了一个很惊艳的工作：它可以让你在同步和异步中自由选择，从而更好地适应你的应用。
+在之前的章节中，我们已经学习了各种类型应用的框架，比如同步客户端，同步服务端，异步客户端，异步服务端。它们中的每一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-18
                             </span>
                             <span class="publish-author">
                                 
@@ -647,11 +735,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/08/boost-asio-ke-hu-duan-he-fu-wu-duan/">
+                    <a href="/2020/03/13/boost-asio-ke-hu-duan-he-fu-wu-duan/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="Boost.Asio：客户端和服务端">
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Boost.Asio：客户端和服务端" loading="lazy">
                             
                             <span class="card-title">Boost.Asio：客户端和服务端</span>
                         </div>
@@ -664,7 +752,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-13
                             </span>
                             <span class="publish-author">
                                 
@@ -693,11 +781,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/01/boost-io-service-shen-ru-li-jie/">
+                    <a href="/2020/03/08/boost-io-service-shen-ru-li-jie/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="深入理解 Boost.Asio 的 io_service">
+                            <img src="/medias/featureimages/bing-20260928.jpg" class="responsive-img" alt="深入理解 Boost.Asio 的 io_service" loading="lazy">
                             
                             <span class="card-title">深入理解 Boost.Asio 的 io_service</span>
                         </div>
@@ -705,12 +793,12 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                IO模型io_service 对象是 asio 框架中的调度器，所有异步 IO 事件都是通过它来分发处理的（io 对象的构造函数中都需要传入一个 io_service 对象）。如果对 Boost.Asio 的整体框架还不熟悉，可以先看本站的
+                                IO 模型io_service 对象是 asio 框架中的调度器，所有异步 IO 事件都是通过它来分发处理的（io 对象的构造函数中都需要传入一个 io_service 对象）。如果对 Boost.Asio 的整体框架还不熟悉，可以先看本站
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-08
                             </span>
                             <span class="publish-author">
                                 
@@ -739,11 +827,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/25/boost-asio-ji-ben-yuan-li/">
+                    <a href="/2020/03/03/boost-asio-ji-ben-yuan-li/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Boost.Asio 基本原理">
+                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="Boost.Asio 基本原理" loading="lazy">
                             
                             <span class="card-title">Boost.Asio 基本原理</span>
                         </div>
@@ -758,7 +846,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-03
                             </span>
                             <span class="publish-author">
                                 
@@ -787,11 +875,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/18/boost-asio-ru-men/">
+                    <a href="/2020/02/27/boost-asio-ru-men/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Boost.Asio 入门">
+                            <img src="/medias/featureimages/bing-20261002.jpg" class="responsive-img" alt="Boost.Asio 入门" loading="lazy">
                             
                             <span class="card-title">Boost.Asio 入门</span>
                         </div>
@@ -800,12 +888,12 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         <div class="summary block-with-text">
                             
                                 本章先回答两个问题：什么是 Boost.Asio？怎么编译它？在了解的过程中我们会给出一些例子，你也会在发现 Boost.Asio 不仅仅是一个网络库的同时，接触到它最核心的类——io_service。
-什么是Boost.Asio简单来说，
+什么是 Boost.Asio简单来说
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-18
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-02-27
                             </span>
                             <span class="publish-author">
                                 
@@ -834,11 +922,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/11/boost-asio-wang-luo-bian-cheng/">
+                    <a href="/2020/02/22/boost-asio-wang-luo-bian-cheng/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Boost.Asio C++ 网络编程：实战精要">
+                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Boost.Asio C++ 网络编程：实战精要" loading="lazy">
                             
                             <span class="card-title">Boost.Asio C++ 网络编程：实战精要</span>
                         </div>
@@ -851,7 +939,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-02-22
                             </span>
                             <span class="publish-author">
                                 
@@ -880,11 +968,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/04/boost-asio-gai-lan/">
+                    <a href="/2020/02/17/boost-asio-gai-lan/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Boost.Asio 概览：跨平台网络库与 Proactor 模式">
+                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="Boost.Asio 概览：跨平台网络库与 Proactor 模式" loading="lazy">
                             
                             <span class="card-title">Boost.Asio 概览：跨平台网络库与 Proactor 模式</span>
                         </div>
@@ -897,7 +985,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-02-17
                             </span>
                             <span class="publish-author">
                                 
@@ -926,11 +1014,11 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article tag-post col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/12/28/boost-xi-lie-dao-du/">
+                    <a href="/2020/02/12/boost-xi-lie-dao-du/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Boost 系列导读：Boost.Asio 从入门到多线程">
+                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="Boost 系列导读：Boost.Asio 从入门到多线程" loading="lazy">
                             
                             <span class="card-title">Boost 系列导读：Boost.Asio 从入门到多线程</span>
                         </div>
@@ -943,7 +1031,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-02-12
                             </span>
                             <span class="publish-author">
                                 
@@ -982,29 +1070,13 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -1035,14 +1107,12 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -1052,7 +1122,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -1074,15 +1144,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1091,8 +1153,110 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1122,12 +1286,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1136,8 +1300,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1154,8 +1316,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

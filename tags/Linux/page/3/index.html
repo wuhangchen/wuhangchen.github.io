@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -257,12 +264,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -283,10 +290,19 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             <div class="tag-chips">
                 
                 
+                <a href="/tags/Autosar/" title="Autosar: 2">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Autosar" style="background-color: #F9EBEA;">Autosar
+                        <span class="tag-length">2</span>
+                    </span>
+                </a>
+                
+                
                 <a href="/tags/Boost/" title="Boost: 11">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Boost" style="background-color: #F9EBEA;">Boost
+                            data-tagname="Boost" style="background-color: #F5EEF8;">Boost
                         <span class="tag-length">11</span>
                     </span>
                 </a>
@@ -295,7 +311,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/C/" title="C++: 33">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="C++" style="background-color: #F5EEF8;">C++
+                            data-tagname="C++" style="background-color: #D5F5E3;">C++
                         <span class="tag-length">33</span>
                     </span>
                 </a>
@@ -304,7 +320,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/CMake/" title="CMake: 23">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="CMake" style="background-color: #D5F5E3;">CMake
+                            data-tagname="CMake" style="background-color: #E8F8F5;">CMake
                         <span class="tag-length">23</span>
                     </span>
                 </a>
@@ -313,7 +329,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/Docker/" title="Docker: 56">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Docker" style="background-color: #E8F8F5;">Docker
+                            data-tagname="Docker" style="background-color: #FEF9E7;">Docker
                         <span class="tag-length">56</span>
                     </span>
                 </a>
@@ -322,8 +338,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/GDB/" title="GDB: 14">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="GDB" style="background-color: #FEF9E7;">GDB
+                            data-tagname="GDB" style="background-color: #F8F9F9;">GDB
                         <span class="tag-length">14</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/GPU/" title="GPU: 10">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="GPU" style="background-color: #82E0AA;">GPU
+                        <span class="tag-length">10</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/Git/" title="Git: 7">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Git" style="background-color: #D7BDE2;">Git
+                        <span class="tag-length">7</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/Go/" title="Go: 38">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Go" style="background-color: #A3E4D7;">Go
+                        <span class="tag-length">38</span>
                     </span>
                 </a>
                 
@@ -331,7 +374,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/Jetson/" title="Jetson: 5">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Jetson" style="background-color: #F8F9F9;">Jetson
+                            data-tagname="Jetson" style="background-color: #85C1E9;">Jetson
                         <span class="tag-length">5</span>
                     </span>
                 </a>
@@ -340,7 +383,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/LLM/" title="LLM: 8">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="LLM" style="background-color: #82E0AA;">LLM
+                            data-tagname="LLM" style="background-color: #F8C471;">LLM
                         <span class="tag-length">8</span>
                     </span>
                 </a>
@@ -349,8 +392,26 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/Linux/" title="Linux: 38">
                     <span class="chip center-align waves-effect waves-light
                              chip-active "
-                            data-tagname="Linux" style="background-color: #D7BDE2;">Linux
+                            data-tagname="Linux" style="background-color: #F9E79F;">Linux
                         <span class="tag-length">38</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/MTK-APU/" title="MTK APU: 13">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="MTK APU" style="background-color: #F5EEF8;">MTK APU
+                        <span class="tag-length">13</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/Protobuf/" title="Protobuf: 6">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Protobuf" style="background-color: #F5EEF8;">Protobuf
+                        <span class="tag-length">6</span>
                     </span>
                 </a>
                 
@@ -358,7 +419,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/gRPC/" title="gRPC: 13">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="gRPC" style="background-color: #A3E4D7;">gRPC
+                            data-tagname="gRPC" style="background-color: #F9EBEA;">gRPC
                         <span class="tag-length">13</span>
                     </span>
                 </a>
@@ -367,7 +428,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/bRPC/" title="bRPC: 32">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="bRPC" style="background-color: #85C1E9;">bRPC
+                            data-tagname="bRPC" style="background-color: #FFF;">bRPC
                         <span class="tag-length">32</span>
                     </span>
                 </a>
@@ -376,7 +437,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/Shell/" title="Shell: 20">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Shell" style="background-color: #F8C471;">Shell
+                            data-tagname="Shell" style="background-color: #82E0AA;">Shell
                         <span class="tag-length">20</span>
                     </span>
                 </a>
@@ -385,8 +446,17 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 <a href="/tags/TCP-IP/" title="TCP/IP: 24">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="TCP/IP" style="background-color: #F9E79F;">TCP/IP
+                            data-tagname="TCP/IP" style="background-color: #F8F9F9;">TCP/IP
                         <span class="tag-length">24</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/Vim/" title="Vim: 15">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="Vim" style="background-color: #D5F5E3;">Vim
+                        <span class="tag-length">15</span>
                     </span>
                 </a>
                 
@@ -395,15 +465,6 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
                             data-tagname="llama.cpp" style="background-color: #E8F8F5;">llama.cpp
-                        <span class="tag-length">4</span>
-                    </span>
-                </a>
-                
-                
-                <a href="/tags/高通QNN/" title="高通QNN: 4">
-                    <span class="chip center-align waves-effect waves-light
-                             chip-default "
-                            data-tagname="高通QNN" style="background-color: #85C1E9;">高通QNN
                         <span class="tag-length">4</span>
                     </span>
                 </a>
@@ -418,29 +479,56 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 </a>
                 
                 
-                <a href="/tags/Autosar/" title="Autosar: 2">
+                <a href="/tags/多进程多线程/" title="多进程多线程: 27">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Autosar" style="background-color: #F8C471;">Autosar
-                        <span class="tag-length">2</span>
+                            data-tagname="多进程多线程" style="background-color: #FFF;">多进程多线程
+                        <span class="tag-length">27</span>
                     </span>
                 </a>
                 
                 
-                <a href="/tags/Protobuf/" title="Protobuf: 6">
+                <a href="/tags/性能优化/" title="性能优化: 25">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Protobuf" style="background-color: #F5EEF8;">Protobuf
-                        <span class="tag-length">6</span>
+                            data-tagname="性能优化" style="background-color: #82E0AA;">性能优化
+                        <span class="tag-length">25</span>
                     </span>
                 </a>
                 
                 
-                <a href="/tags/Go/" title="Go: 38">
+                <a href="/tags/操作系统/" title="操作系统: 3">
                     <span class="chip center-align waves-effect waves-light
                              chip-default "
-                            data-tagname="Go" style="background-color: #F9E79F;">Go
-                        <span class="tag-length">38</span>
+                            data-tagname="操作系统" style="background-color: #F8F9F9;">操作系统
+                        <span class="tag-length">3</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/数据库/" title="数据库: 33">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="数据库" style="background-color: #F9E79F;">数据库
+                        <span class="tag-length">33</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/端侧小模型/" title="端侧小模型: 8">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="端侧小模型" style="background-color: #F9EBEA;">端侧小模型
+                        <span class="tag-length">8</span>
+                    </span>
+                </a>
+                
+                
+                <a href="/tags/高通QNN/" title="高通QNN: 4">
+                    <span class="chip center-align waves-effect waves-light
+                             chip-default "
+                            data-tagname="高通QNN" style="background-color: #85C1E9;">高通QNN
+                        <span class="tag-length">4</span>
                     </span>
                 </a>
                 
@@ -457,269 +545,13 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
                 <div class="card">
-                    <a href="/2018/11/01/linux-make/">
+                    <a href="/2018/07/12/linux-make/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="Linux 源码安装三步：configure、make、make install">
+                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Linux 源码安装三步：configure、make、make install" loading="lazy">
                             
                             <span class="card-title">Linux 源码安装三步：configure、make、make install</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-11-01
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/10/18/linux-xie-zai-ruan-jian/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="Ubuntu 完全卸载软件包">
-                            
-                            <span class="card-title">Ubuntu 完全卸载软件包</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-10-18
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/10/04/linux-pi-liang-shan-chu-wen-jian/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="Linux 删除大量文件的效率对比">
-                            
-                            <span class="card-title">Linux 删除大量文件的效率对比</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-10-04
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/09/20/linux-dd-ming-ling/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="Linux dd 命令">
-                            
-                            <span class="card-title">Linux dd 命令</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-09-20
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/09/06/linux-grep-cha-zhao/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Linux grep 文本查找">
-                            
-                            <span class="card-title">Linux grep 文本查找</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-09-06
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/08/23/linux-cha-zhao-da-wen-jian/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260921.jpg" class="responsive-img" alt="Linux 查找大文件">
-                            
-                            <span class="card-title">Linux 查找大文件</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-08-23
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/08/09/linux-ming-ling-xing-tui-jian/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="Linux 命令行神器推荐">
-                            
-                            <span class="card-title">Linux 命令行神器推荐</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-08-09
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/07/26/linux-hao-yong-de-shell-ming-ling/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Linux 实用 Shell 命令技巧">
-                            
-                            <span class="card-title">Linux 实用 Shell 命令技巧</span>
-                        </div>
-                    </a>
-                    <div class="card-content article-content">
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-07-26
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                Linux
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
-                <div class="card">
-                    <a href="/2018/07/12/linux-shell-can-shu/">
-                        <div class="card-image tag-image">
-                            
-                            
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Linux Shell 特殊变量">
-                            
-                            <span class="card-title">Linux Shell 特殊变量</span>
                         </div>
                     </a>
                     <div class="card-content article-content">
@@ -745,11 +577,267 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
                 <div class="card">
-                    <a href="/2018/06/28/linux-history/">
+                    <a href="/2018/07/07/linux-xie-zai-ruan-jian/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Linux history 显示命令执行时间">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Ubuntu 完全卸载软件包" loading="lazy">
+                            
+                            <span class="card-title">Ubuntu 完全卸载软件包</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-07-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/07/02/linux-pi-liang-shan-chu-wen-jian/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Linux 删除大量文件的效率对比" loading="lazy">
+                            
+                            <span class="card-title">Linux 删除大量文件的效率对比</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-07-02
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/06/27/linux-dd-ming-ling/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Linux dd 命令" loading="lazy">
+                            
+                            <span class="card-title">Linux dd 命令</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-27
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/06/22/linux-grep-cha-zhao/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="Linux grep 文本查找" loading="lazy">
+                            
+                            <span class="card-title">Linux grep 文本查找</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-22
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/06/17/linux-cha-zhao-da-wen-jian/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="Linux 查找大文件" loading="lazy">
+                            
+                            <span class="card-title">Linux 查找大文件</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-17
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/06/12/linux-ming-ling-xing-tui-jian/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Linux 命令行神器推荐" loading="lazy">
+                            
+                            <span class="card-title">Linux 命令行神器推荐</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-12
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/06/07/linux-hao-yong-de-shell-ming-ling/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="Linux 实用 Shell 命令技巧" loading="lazy">
+                            
+                            <span class="card-title">Linux 实用 Shell 命令技巧</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/06/02/linux-shell-can-shu/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Linux Shell 特殊变量" loading="lazy">
+                            
+                            <span class="card-title">Linux Shell 特殊变量</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-02
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Linux/" class="post-category" target="_blank">
+                                Linux
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
+                <div class="card">
+                    <a href="/2018/05/28/linux-history/">
+                        <div class="card-image tag-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="Linux history 显示命令执行时间" loading="lazy">
                             
                             <span class="card-title">Linux history 显示命令执行时间</span>
                         </div>
@@ -757,7 +845,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     <div class="card-content article-content">
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-28
                             </span>
                             <span class="publish-author">
                                 
@@ -777,11 +865,11 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
                 <div class="card">
-                    <a href="/2018/06/14/linux-shell-kuai-jie-jian/">
+                    <a href="/2018/05/23/linux-shell-kuai-jie-jian/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="Linux Shell 常用快捷键">
+                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Linux Shell 常用快捷键" loading="lazy">
                             
                             <span class="card-title">Linux Shell 常用快捷键</span>
                         </div>
@@ -789,7 +877,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     <div class="card-content article-content">
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-23
                             </span>
                             <span class="publish-author">
                                 
@@ -809,11 +897,11 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article tag-post col s12 m6 l4" data-tags="Linux" data-aos="fade-up">
                 <div class="card">
-                    <a href="/2018/05/31/linux-zhong-duan/">
+                    <a href="/2018/05/18/linux-zhong-duan/">
                         <div class="card-image tag-image">
                             
                             
-                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Linux 守护进程（daemon）与僵尸进程（zombie）">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Linux 守护进程（daemon）与僵尸进程（zombie）" loading="lazy">
                             
                             <span class="card-title">Linux 守护进程（daemon）与僵尸进程（zombie）</span>
                         </div>
@@ -821,7 +909,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     <div class="card-content article-content">
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-18
                             </span>
                             <span class="publish-author">
                                 
@@ -875,29 +963,13 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -928,14 +1000,12 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -945,7 +1015,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -967,15 +1037,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -984,8 +1046,110 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1015,12 +1179,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1029,8 +1193,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1047,8 +1209,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

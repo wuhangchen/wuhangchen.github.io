@@ -1,0 +1,1245 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="操作系统系列（二）：利用 CPU 缓存原理优化代码性能, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="在计算机的世界里，有一场如同龟兔赛跑般的速度较量，主角便是 CPU 和内存。龟兔赛跑的故事大家都耳熟能详，兔子速度飞快，乌龟则慢吞吞的。在计算机中，CPU 就如同那敏捷的兔子，拥有超高的运算速度，能够在极短的时间内完成大量复杂的计算任务；而">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>操作系统系列（二）：利用 CPU 缓存原理优化代码性能 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20260917.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        操作系统系列（二）：利用 CPU 缓存原理优化代码性能
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E5%B3%B0%E5%8C%BA%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 温纳茨山口，峰区国家公园，英格兰 (© Daniel_Kay/Getty Images)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/操作系统/" target="_blank">
+                            <span class="chip bg-color">操作系统</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/操作系统/" class="post-category" target="_blank">
+                            操作系统
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2023-02-21
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    9.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    33 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>在计算机的世界里，有一场如同龟兔赛跑般的速度较量，主角便是 CPU 和内存。龟兔赛跑的故事大家都耳熟能详，兔子速度飞快，乌龟则慢吞吞的。在计算机中，CPU 就如同那敏捷的兔子，拥有超高的运算速度，能够在极短的时间内完成大量复杂的计算任务；而内存则像是那步伐缓慢的乌龟，虽然它能够存储程序运行所需的数据和指令，但数据的读取和写入速度，与 CPU 相比，简直是天壤之别。</p>
+<p>现代 CPU 的运行频率可以轻松达到数 GHz，这意味着它每秒能够执行数十亿次的操作。而内存的访问速度，虽然也在不断提升，但与 CPU 的速度相比，仍然存在着巨大的差距。这种速度上的不匹配，就好比是让一个短跑冠军和一个普通人进行接力赛跑，每次短跑冠军快速跑到终点后，都需要花费大量时间等待普通人慢悠悠地把接力棒送过来，这无疑会极大地影响整个系统的运行效率。</p>
+<p>为了解决这个问题，计算机科学家们引入了一种名为 <code>CPU Cache</code> 的高速缓冲存储器，它就像是在 CPU 和内存之间搭建了一座“高速桥梁”，让 CPU 能够更快地获取数据，从而提高计算机的整体性能。接下来，就让我们一起深入了解 CPU Cache 的奥秘。</p>
+<h2 id="一、CPU-Cache-概述"><a href="#一、CPU-Cache-概述" class="headerlink" title="一、CPU Cache 概述"></a>一、CPU Cache 概述</h2><p>你可能会好奇，为什么有了内存，还需要 CPU Cache？根据摩尔定律，CPU 的访问速度每 18 个月就会翻倍，相当于每年增长 60% 左右；内存的速度当然也会不断增长，但是增长的速度远小于 CPU，平均每年只增长 7% 左右。于是，CPU 与内存的访问性能的差距不断拉大。</p>
+<p>到现在，一次内存访问所需时间是 200<del>300 多个时钟周期，这意味着 CPU 和内存的访问速度已经相差 200</del>300 多倍了。为了弥补 CPU 和内存之间的性能差异，以便能够真正地把 CPU 的性能提升利用起来，而不是让它在那里空转，我们在现代 CPU 中引入了高速缓存。</p>
+<p>从 CPU Cache 被加入到现有的 CPU 里开始，内存中的指令、数据，会被加载到 L1-L3 Cache 中，而不是由 CPU 直接从内存中获取。CPU 从内存读取数据到 CPU Cache 的过程中，是一小块一小块地读取数据的，而不是按照单个数组元素来读取。这样一小块一小块的数据，在 CPU Cache 里面，叫做 <code>Cache Line</code>（缓存块）。</p>
+<p>在我们日常使用的 Intel 服务器或者 PC 里，Cache Line 的大小通常是 64 字节。</p>
+<h3 id="1-1-Cache-的定义与角色"><a href="#1-1-Cache-的定义与角色" class="headerlink" title="1.1 Cache 的定义与角色"></a>1.1 Cache 的定义与角色</h3><p>CPU Cache，即高速缓冲存储器，是位于 CPU 和内存之间的临时存储器。它就像是一个数据“中转站”，主要作用是加速 CPU 读取数据的速度。由于 CPU 的运算速度极快，而内存的读写速度相对较慢，这就好比一个短跑冠军和一个慢跑者，两者的速度差距明显。</p>
+<p>如果 CPU 直接从内存中读取数据，就需要花费大量时间等待，这无疑会降低整个计算机系统的运行效率。而 CPU Cache 的出现，就很好地解决了这个问题。它的速度比内存快很多，能够提前将 CPU 可能需要的数据从内存中读取出来并存储起来，当 CPU 需要数据时，首先会在 Cache 中查找，如果找到了，就可以直接从 Cache 中快速获取，大大节省了读取数据的时间，提高了 CPU 的工作效率。</p>
+<h3 id="1-2-Cache-的层级结构"><a href="#1-2-Cache-的层级结构" class="headerlink" title="1.2 Cache 的层级结构"></a>1.2 Cache 的层级结构</h3><p>随着科技发展，热点数据的体积越来越大，单纯地增加一级缓存大小的性价比已经很低了；二级缓存就是一级缓存的缓冲器：一级缓存制造成本很高因此它的容量有限，二级缓存的作用就是存储那些 CPU 处理时需要用到、一级缓存又无法存储的数据。</p>
+<p>CPU Cache 通常分为三级，分别是 L1 Cache（一级缓存）、L2 Cache（二级缓存）和 L3 Cache（三级缓存）。这三级缓存就像是一个金字塔结构，从 L1 到 L3，速度逐渐变慢，容量逐渐增大。</p>
+<p>L1 Cache 是离 CPU 核心最近的缓存，它的速度最快，几乎可以与 CPU 的频率同步运行。L1 Cache 又可以细分为数据缓存（L1 D-Cache）和指令缓存（L1 I-Cache），分别用于存储数据和指令。</p>
+<p>数据缓存就像是一个小型的数据仓库，专门存放 CPU 在运算过程中需要处理的数据；指令缓存则像是一个指令库，存储着 CPU 执行运算时所需要的指令。由于 L1 Cache 与 CPU 核心紧密相连，访问速度极快，但其容量相对较小，一般只有几十 KB 到几百 KB。例如，英特尔酷睿 i7-13700K 处理器，其每个核心的 L1 数据缓存为 32KB，L1 指令缓存也为 32KB。</p>
+<p>L2 Cache 位于 L1 Cache 之后，速度比 L1 Cache 稍慢，但容量比 L1 Cache 大。它的作用是作为 L1 Cache 的补充，当 L1 Cache 中没有找到 CPU 需要的数据或指令时，CPU 就会到 L2 Cache 中查找。L2 Cache 的容量一般在几百 KB 到几 MB 之间。以刚才提到的酷睿 i7-13700K 为例，其每个核心的 L2 缓存为 1MB。</p>
+<p>L3 Cache 是三级缓存中速度最慢但容量最大的缓存，它通常是多个 CPU 核心共享的。当 L1 和 L2 Cache 都没有命中时，CPU 会访问 L3 Cache。L3 Cache 的存在可以进一步提高数据的命中率，减少 CPU 访问内存的次数。它的容量一般在几 MB 到几十 MB 之间。酷睿 i7-13700K 的 L3 缓存为 30MB。</p>
+<p>在实际工作中，CPU 按照 L1 Cache、L2 Cache、L3 Cache 的顺序依次查找数据。如果在某一级缓存中找到了所需的数据，就称为<code>缓存命中</code>；如果在三级缓存中都没有找到，才会去内存中查找，这就是<code>缓存未命中</code>。缓存命中的概率越高，CPU 获取数据的速度就越快，计算机的性能也就越好。</p>
+<h2 id="二、CPU-Cache-核心原理"><a href="#二、CPU-Cache-核心原理" class="headerlink" title="二、CPU Cache 核心原理"></a>二、CPU Cache 核心原理</h2><h3 id="2-1-局部性原理"><a href="#2-1-局部性原理" class="headerlink" title="2.1 局部性原理"></a>2.1 局部性原理</h3><p>CPU Cache 能够提高数据访问性能，背后依赖的是<code>局部性原理</code>。局部性原理又分为<code>时间局部性</code>和<code>空间局部性</code>。</p>
+<p>时间局部性，是指如果一个数据项在某个时刻被访问，那么在不久的将来它很可能再次被访问。就好比我们看电视剧时，喜欢反复观看精彩的片段。在程序中，循环结构就是时间局部性的典型体现。例如下面这段简单的 C 语言代码：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    sum <span class="token operator">+</span><span class="token operator">=</span> arr<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>在这个循环中，变量 <code>sum</code> 会被多次访问，每次循环都要读取和更新它的值。根据时间局部性原理，CPU Cache 会将 <code>sum</code> 的值缓存起来，这样在后续的循环中，CPU 就可以直接从 Cache 中快速获取 <code>sum</code> 的值，而不需要每次都从内存中读取，大大提高了访问效率。</p>
+<p>空间局部性，是指如果一个数据项被访问，那么与其相邻的数据项很可能在不久的将来也被访问。这就像我们在书架上找书，找到一本后，往往会顺便看看它旁边的书。在计算机中，内存中的数据通常是按顺序存储的。比如数组，数组元素在内存中是连续存放的。当 CPU 访问数组中的一个元素时，根据空间局部性原理，它很可能在接下来的操作中访问该元素附近的其他元素。</p>
+<p>还是以上面的代码为例，当 CPU 访问 <code>arr[i]</code> 时，Cache 会把 <code>arr[i]</code> 以及它附近的一些元素（比如 <code>arr[i-1]</code>、<code>arr[i+1]</code> 等，具体取决于 Cache Line 的大小，后面会详细介绍 Cache Line）一起缓存起来。这样，当 CPU 访问下一个元素 <code>arr[i+1]</code> 时，就有可能直接从 Cache 中获取，而无需再次访问内存。</p>
+<p>CPU Cache 正是利用了这两种局部性原理，提前将可能被访问的数据从内存中读取到 Cache 中。当 CPU 需要数据时，首先在 Cache 中查找，如果命中（即找到所需数据），就可以快速获取数据，大大缩短了数据访问时间。如果未命中，才会去内存中读取数据，并将读取到的数据及其相邻的数据块存入 Cache，以便后续访问。通过这种方式，CPU Cache 有效地提高了数据访问性能，减少了 CPU 等待数据的时间，从而提升了整个计算机系统的运行效率。</p>
+<h3 id="2-2-缓存命中与未命中"><a href="#2-2-缓存命中与未命中" class="headerlink" title="2.2 缓存命中与未命中"></a>2.2 缓存命中与未命中</h3><p>在 CPU 访问数据的过程中，缓存命中和未命中是两个非常关键的概念，它们对 CPU 的数据读取流程有着重要的影响。</p>
+<p>当 CPU 需要读取某个数据时，它会首先在 Cache 中查找该数据。如果该数据正好存在于 Cache 中，这就称为缓存命中。缓存命中是一种非常理想的情况，因为 Cache 的速度比内存快很多，CPU 可以直接从 Cache 中快速获取数据，几乎不需要等待。这就好比你在自己的书架上找一本书，一下子就找到了，马上就可以开始阅读。</p>
+<p>在缓存命中的情况下，CPU 的数据读取流程非常简单高效，直接从 Cache 中读取数据并进行后续的运算操作，大大提高了 CPU 的工作效率。例如，在一个频繁访问数组元素的程序中，如果数组元素被缓存到 Cache 中，当 CPU 再次访问这些元素时，就会发生缓存命中，CPU 能够迅速获取数据，使得程序能够快速运行。</p>
+<p>然而，如果 CPU 在 Cache 中没有找到所需的数据，这就是缓存未命中。缓存未命中的情况相对复杂，对 CPU 的性能影响也较大。当缓存未命中时，CPU 不得不从速度较慢的内存中读取数据。这就像你在自己的书架上没找到想要的书，只能去图书馆的书库中寻找，这无疑会花费更多的时间。</p>
+<p>在从内存读取数据的过程中，CPU 需要等待内存返回数据，这个等待时间可能会包含多个时钟周期。而且，在从内存读取数据的同时，为了提高后续数据访问的命中率，CPU 会将读取到的数据以及该数据周围的一部分数据（以 Cache Line 为单位，后面会详细介绍）存入 Cache 中。</p>
+<p>如果此时 Cache 已满，还需要采用一定的替换算法（如最近最少使用 <code>LRU</code> 算法等），将 Cache 中不太常用的数据替换出去，为新的数据腾出空间。例如，在一个处理大数据集的程序中，如果数据量超过了 Cache 的容量，就很容易出现缓存未命中的情况。每次缓存未命中都需要 CPU 从内存读取数据，这会导致程序的运行速度明显下降，因为内存访问的延迟相对较高。</p>
+<p>缓存命中率是衡量 Cache 性能的重要指标，它表示缓存命中次数在总访问次数中所占的比例。缓存命中率越高，说明 CPU 从 Cache 中获取数据的次数越多，也就意味着 CPU 等待数据的时间越短，计算机系统的性能也就越好。因此，在计算机系统设计和程序优化中，提高缓存命中率是一个重要的目标。通过合理地利用局部性原理、优化数据访问模式以及选择合适的 Cache 大小和替换算法等方法，可以有效地提高缓存命中率，减少缓存未命中的次数，从而提升计算机系统的整体性能。</p>
+<p><code>Cache Line</code> 是 CPU Cache 中的一个重要概念，它是 CPU 与内存之间进行数据传输的最小单位。简单来说，当 CPU 需要从内存读取数据到 Cache 时，并不是以单个字节为单位进行读取，而是一次性读取一个固定大小的数据块，这个数据块就是一个 Cache Line。</p>
+<p>Cache Line 的大小通常是固定的，常见的大小有 32 字节、64 字节等。不同的 CPU 架构可能会有不同的 Cache Line 大小。例如，在许多现代 x86 架构的 CPU 中，Cache Line 的大小一般为 64 字节。Cache Line 的存在主要是为了利用空间局部性原理，提高数据读取的效率。当 CPU 访问某个内存地址时，虽然它只需要该地址处的一个数据，但由于空间局部性，与该地址相邻的数据很可能也会被访问。因此，将该地址所在的一整段数据（即一个 Cache Line）都读取到 Cache 中，可以减少后续数据访问时的缓存未命中次数。</p>
+<p>举个例子，假设有一个包含 100 个整数的数组，每个整数占 4 字节，数组在内存中是连续存储的。如果 Cache Line 大小为 64 字节，那么一个 Cache Line 可以容纳 16 个整数（64 字节 / 4 字节 = 16）。当 CPU 访问数组中的第 1 个元素时，内存会将包含第 1 个元素以及其后面 15 个元素的这 64 字节数据作为一个 Cache Line 读取到 Cache 中。这样，当 CPU 接下来访问数组中的第 2 个到第 16 个元素时，就可以直接从 Cache 中获取，而不需要再次访问内存，大大提高了数据访问的效率。</p>
+<p>Cache Line 的大小对程序性能有着重要的影响。如果 Cache Line 过小，虽然每次读取的数据量少，读取速度可能会快一些，但由于不能充分利用空间局部性，可能会导致缓存未命中次数增加；如果 Cache Line 过大，虽然能更好地利用空间局部性，减少缓存未命中次数，但每次读取的数据量过多，可能会导致 Cache 的利用率降低，而且读取时间也可能会变长。因此，在设计 CPU Cache 时，需要综合考虑各种因素，选择合适的 Cache Line 大小，以达到最佳的性能。</p>
+<p>在编写程序时，了解 Cache Line 的概念也有助于优化程序性能。例如，在处理数组时，可以通过合理地组织数据结构和访问顺序，使得数据访问能够更好地利用 Cache Line，提高缓存命中率。比如，按行访问二维数组通常比按列访问更能利用 Cache Line，因为二维数组在内存中是按行存储的，按行访问时相邻元素更有可能在同一个 Cache Line 中。</p>
+<h2 id="三、CPU-Cache-的数据写入策略"><a href="#三、CPU-Cache-的数据写入策略" class="headerlink" title="三、CPU Cache 的数据写入策略"></a>三、CPU Cache 的数据写入策略</h2><p>当 CPU 对 Cache 进行写操作时，为了确保 Cache 和内存之间的数据一致性以及提高系统性能，会采用不同的数据写入策略，其中最常见的是直写（<code>Write Through</code>）和写回（<code>Write Back</code>）策略。</p>
+<h3 id="3-1-直写（Write-Through）"><a href="#3-1-直写（Write-Through）" class="headerlink" title="3.1 直写（Write Through）"></a>3.1 直写（Write Through）</h3><p>直写，也被称为写直通或写穿透。其操作逻辑非常直观：当 CPU 要写入数据时，数据会同时被写入 Cache 和内存。也就是说，只要有写操作发生，Cache 和内存中的数据都会立即被更新。这就好比你在两个笔记本上同时记录同一件事情，一个笔记本是 Cache，另一个笔记本是内存。</p>
+<p>直写策略的优点是简单易懂，并且能够始终保证 Cache 和内存中的数据一致性。因为每次写操作都同步更新了内存，所以在任何时刻，内存中的数据都是最新的。这种一致性在一些对数据一致性要求极高的场景中非常重要，比如数据库系统中的关键数据存储。在数据库事务处理中，需要确保数据的持久性和一致性，直写策略可以保证每次数据修改都能及时保存到内存中，避免了数据丢失或不一致的问题。</p>
+<p>然而，直写策略也存在明显的缺点。由于每次写操作都要访问内存，而内存的访问速度相对较慢，这就导致了写操作的性能较低。每次写操作都需要等待内存写入完成，这会增加 CPU 的等待时间，降低系统的整体效率。而且，频繁地访问内存还会增加总线的负载，因为每次写操作都需要通过总线与内存进行数据传输，可能会导致总线成为系统性能的瓶颈。例如，在一个频繁进行数据写入的实时监控系统中，大量的写操作会使 CPU 花费大量时间等待内存写入，从而影响系统对其他任务的响应速度。</p>
+<h3 id="3-2-写回（Write-Back）"><a href="#3-2-写回（Write-Back）" class="headerlink" title="3.2 写回（Write Back）"></a>3.2 写回（Write Back）</h3><p>写回策略的工作机制与直写策略有很大不同。在写回策略中，当 CPU 进行写操作时，数据首先被写入 Cache，并不会立即写入内存。只有当被修改的 Cache Line（缓存行，是 Cache 与内存之间数据交换的最小单位）要被替换出 Cache 时（比如 Cache 已满，需要腾出空间来存放新的数据），才会将其写回到内存中。</p>
+<p>为了实现这种延迟写入的机制，每个 Cache Line 都有一个脏标记位（<code>Dirty Bit</code>）。当数据被写入 Cache 时，脏标记位会被设置，表示该 Cache Line 中的数据已经被修改，与内存中的数据不一致。当 Cache Line 需要被替换时，系统会检查其脏标记位。如果脏标记位被设置，说明该 Cache Line 中的数据是最新的，需要先将其写回到内存中，然后再进行替换操作；如果脏标记位未被设置，说明该 Cache Line 中的数据与内存中的数据一致，直接进行替换即可。</p>
+<p>写回策略的主要优点是性能较高。由于大部分写操作只需要在 Cache 中进行，不需要频繁地访问内存，减少了内存访问的次数，从而提高了系统的整体性能。这种策略尤其适用于那些存在大量写操作的应用场景，比如图形渲染、视频编码等。在图形渲染过程中，GPU 会对大量的图形数据进行处理和修改，采用写回策略可以减少数据写入内存的次数，加快渲染速度。</p>
+<p>与直写策略相比，写回策略在性能上有明显的优势。直写策略每次写操作都要访问内存，而写回策略只有在 Cache Line 被替换时才会访问内存，大大减少了内存访问的频率。但是，写回策略的实现复杂度较高，因为它需要额外维护脏标记位，并且在 Cache Line 替换时需要进行更多的判断和操作。</p>
+<p>同时，由于数据不是立即写入内存，在系统突然断电或崩溃的情况下，可能会导致 Cache 中已修改但未写回内存的数据丢失，从而出现数据不一致的问题。为了应对这种风险，一些系统会采用写缓冲区（Write Buffer）或日志记录（Logging）等机制来保证数据的一致性。写缓冲区可以在数据写回内存之前临时存储数据，即使系统崩溃，也可以从写缓冲区中恢复数据；日志记录则可以记录数据的修改操作，以便在系统恢复时进行数据的一致性恢复。</p>
+<h2 id="四、多核时代的挑战：缓存一致性问题"><a href="#四、多核时代的挑战：缓存一致性问题" class="headerlink" title="四、多核时代的挑战：缓存一致性问题"></a>四、多核时代的挑战：缓存一致性问题</h2><h3 id="4-1-缓存一致性问题的产生"><a href="#4-1-缓存一致性问题的产生" class="headerlink" title="4.1 缓存一致性问题的产生"></a>4.1 缓存一致性问题的产生</h3><p>在多核 CPU 的时代，每个 CPU 核心都拥有自己独立的缓存，这虽然进一步提高了数据访问的速度，但也带来了一个新的棘手问题——缓存一致性问题。</p>
+<p>想象一下，有一个多核心的 CPU，其中核心 A 和核心 B 都需要访问内存中的同一个数据 X。一开始，数据 X 被加载到核心 A 和核心 B 各自的缓存中。当核心 A 对缓存中的数据 X 进行修改时，此时核心 A 缓存中的数据 X 已经更新，但核心 B 缓存中的数据 X 仍然是旧的。如果在这个时候，核心 B 读取自己缓存中的数据 X，就会得到一个错误的、过时的值，这就导致了数据不一致的情况。</p>
+<p>以一个简单的银行转账程序为例，假设有两个线程分别在不同的 CPU 核心上执行转账操作。这两个线程都需要读取账户余额，然后进行相应的加减操作。如果存在缓存一致性问题，就可能出现这样的情况：第一个线程读取了账户余额为 1000 元，然后在自己的缓存中进行了减 100 元的操作，但还没有将更新后的数据写回内存。</p>
+<p>此时，第二个线程从自己的缓存中读取账户余额，由于其缓存中的数据没有更新，仍然是 1000 元，然后也进行了减 100 元的操作。最后，两个线程都将各自缓存中的数据写回内存，结果账户余额就变成了 800 元，而实际上应该是 900 元。这种数据不一致的情况会对程序的正确性产生严重影响，尤其是在涉及到金融、数据库等对数据准确性要求极高的领域。</p>
+<h3 id="4-2-解决缓存一致性的方案"><a href="#4-2-解决缓存一致性的方案" class="headerlink" title="4.2 解决缓存一致性的方案"></a>4.2 解决缓存一致性的方案</h3><p>要解决缓存一致性问题，首先要解决的是多个 CPU 核心之间的数据传播问题。最常见的一种解决方案叫作总线嗅探。</p>
+<h4 id="（1）总线嗅探（Bus-Snooping）"><a href="#（1）总线嗅探（Bus-Snooping）" class="headerlink" title="（1）总线嗅探（Bus Snooping）"></a>（1）总线嗅探（Bus Snooping）</h4><p>总线嗅探是一种解决缓存一致性问题的基本机制。在这种机制下，每个 CPU 核心都通过总线与内存相连，并且每个核心都可以“嗅探”总线上的通信。当一个 CPU 核心对自己缓存中的数据进行写操作时，它会向总线发送一个写请求，这个请求包含了被修改数据的地址等信息。</p>
+<p>总线上的其他 CPU 核心会监听这个请求，当它们发现请求中的地址与自己缓存中某数据的地址相同时，就会根据请求的类型（例如是写操作还是使缓存失效的操作），对自己缓存中的数据进行相应的处理。如果是写操作，其他核心可能会选择将自己缓存中的该数据标记为无效，这样下次访问时就会从内存中重新读取最新的数据；如果是使缓存失效的操作，直接将对应缓存数据标记为无效即可。</p>
+<p>总线嗅探的优点是实现相对简单，不需要复杂的目录结构来记录缓存状态。它能够快速地检测到其他核心对共享数据的修改，从而及时更新自己的缓存，保证数据的一致性。然而，它也存在一些明显的缺点。随着 CPU 核心数量的增加，总线上的通信量会大幅增加，因为每次写操作都要通过总线广播通知其他核心，这会导致总线带宽成为瓶颈，降低系统的整体性能。而且，总线嗅探机制在处理复杂的多处理器系统时，可能会出现一些一致性问题，例如在多个核心同时进行读写操作时，可能会出现数据更新顺序不一致的情况。</p>
+<h4 id="（2）MESI-协议"><a href="#（2）MESI-协议" class="headerlink" title="（2）MESI 协议"></a>（2）MESI 协议</h4><p><code>MESI</code> 协议是一种广泛应用的缓存一致性协议，它是对总线嗅探机制的进一步优化和完善。MESI 代表了缓存行的四种状态：Modified（已修改）、Exclusive（独占）、Shared（共享）和 Invalid（无效）。</p>
+<ul>
+<li><strong>Modified（已修改，M）</strong>：当一个 CPU 核心对缓存中的数据进行修改后，该数据所在的缓存行状态变为 M。此时，缓存中的数据与内存中的数据不一致，并且只有这个核心拥有该数据的最新副本。在该缓存行被写回内存之前，其他核心如果要访问这个数据，必须先等待该核心将数据写回内存。</li>
+<li><strong>Exclusive（独占，E）</strong>：当一个 CPU 核心从内存中读取数据到缓存时，如果其他核心的缓存中没有该数据的副本，那么该缓存行处于 E 状态。此时，缓存中的数据与内存中的数据一致，并且这个核心独占该数据。如果有其他核心也读取这个数据，该缓存行状态会变为 S。</li>
+<li><strong>Shared（共享，S）</strong>：当多个 CPU 核心的缓存中都存在同一个数据的副本时，这些缓存行都处于 S 状态。此时，缓存中的数据与内存中的数据一致，各个核心都可以同时读取该数据，但如果有一个核心要对数据进行写操作，就需要先将其他核心缓存中该数据的副本失效，然后才能进行修改，修改后缓存行状态变为 M。</li>
+<li><strong>Invalid（无效，I）</strong>：当一个缓存行中的数据被其他核心修改，或者该缓存行被替换出缓存时，它的状态就变为 I。处于 I 状态的缓存行中的数据是无效的，不能被使用。</li>
+</ul>
+<p><strong>MESI 协议的运行机制</strong></p>
+<p>假设有三个 CPU A、B、C，对应三个缓存分别是 cache a、cache b、cache c。在主内存中定义了 <code>x</code> 的引用值为 0。</p>
+<ol>
+<li>单核读取：CPU A 发出一条指令，从主内存中读取 x。x 从主内存通过总线（bus）读取到缓存中（远端读取，Remote Read），此时该 <code>cache line</code> 被修改为 E 状态（独享）。</li>
+<li>双核读取：<ul>
+<li>CPU A 发出一条指令，从主内存中读取 x；</li>
+<li>CPU A 将 x 从主内存通过总线读取到 cache a 中，并将该 cache line 设置为 E 状态；</li>
+<li>CPU B 也发出一条指令，从主内存中读取 x；</li>
+<li>CPU B 试图从主内存中读取 x 时，CPU A 检测到了地址冲突，并对相关数据做出响应。此时 x 存储于 cache a 和 cache b 中，在两个缓存中都被设置为 S 状态（共享）。</li>
+</ul>
+</li>
+<li>修改数据：<ul>
+<li>CPU A 计算完成后发出指令需要修改 x；</li>
+<li>CPU A 将 x 设置为 M 状态（已修改），并通知缓存了 x 的 CPU B，CPU B 将本地 cache b 中的 x 设置为 I 状态（无效）；</li>
+<li>CPU A 对 x 进行赋值。</li>
+</ul>
+</li>
+<li>同步数据：<ul>
+<li>CPU B 发出了要读取 x 的指令；</li>
+<li>CPU B 通知 CPU A，CPU A 将修改后的数据同步到主内存，此时 cache a 被修改为 E 状态（独享）；</li>
+<li>CPU A 将数据同步给 CPU B，将 cache a 和同步后的 cache b 中的 x 都设置为 S 状态（共享）。</li>
+</ul>
+</li>
+</ol>
+<p>MESI 协议通过状态转换机制来保证缓存一致性。例如，当一个处于 S 状态的缓存行接收到一个写请求时，拥有该缓存行的核心会向总线发送一个 Invalidate 消息，通知其他核心将它们缓存中该数据的副本失效。其他核心收到这个消息后，将自己缓存中对应的缓存行状态变为 I，并返回一个 Invalidate Acknowledge 消息。当发起写请求的核心收到所有其他核心的确认消息后，它就可以将自己缓存中的数据修改，并将缓存行状态变为 M。</p>
+<p>MESI 协议的优势在于它能够有效地减少总线带宽的占用。通过状态转换机制，只有在必要时才会进行总线通信，例如当一个核心要修改共享数据时才会通知其他核心使缓存失效，而不是像总线嗅探那样每次写操作都进行广播。这大大提高了系统在多核环境下的性能和可扩展性。同时，MESI 协议还能很好地保证数据的一致性，确保各个核心在任何时刻都能访问到正确的数据。然而，MESI 协议的实现相对复杂，需要额外的硬件支持来维护缓存行的状态和进行状态转换。而且，在一些极端情况下，例如大量核心同时进行读写操作时，MESI 协议的性能也会受到一定的影响。</p>
+<h2 id="五、如何利用-CPU-Cache-优化代码"><a href="#五、如何利用-CPU-Cache-优化代码" class="headerlink" title="五、如何利用 CPU Cache 优化代码"></a>五、如何利用 CPU Cache 优化代码</h2><h3 id="5-1-数据对齐"><a href="#5-1-数据对齐" class="headerlink" title="5.1 数据对齐"></a>5.1 数据对齐</h3><p>在计算机中，<code>数据对齐</code>是指将数据存储在其自身大小的整数倍内存地址上。比如，一个 4 字节的整数（如 <code>int</code> 类型），应该存储在地址能被 4 整除的地方；一个 8 字节的双精度浮点数（如 <code>double</code> 类型），应该存储在地址能被 8 整除的位置。</p>
+<p>数据对齐对 CPU Cache 访问效率有着重要的影响。现代 CPU 在访问内存时，是以 Cache Line 为单位进行数据读取和写入的，常见的 Cache Line 大小为 64 字节。当数据对齐时，它们更有可能完整地位于同一个 Cache Line 内。例如，有一个包含多个 <code>int</code> 类型元素的数组，每个 <code>int</code> 占 4 字节。如果数组元素是对齐存储的，那么连续的 16 个 <code>int</code> 元素就可以刚好存放在一个 64 字节的 Cache Line 中。当 CPU 访问这个数组的某个元素时，就可以一次性将包含该元素以及相邻 15 个元素的 Cache Line 读入 Cache，后续访问相邻元素时就很可能直接从 Cache 中命中，大大提高了访问效率。</p>
+<p>相反，如果数据没有对齐，就可能出现一个数据跨越两个 Cache Line 的情况。比如，一个 <code>int</code> 类型的数据本该存储在地址为 4 的倍数的位置，但却存储在了一个非 4 倍数的地址上，这就可能导致它的一部分在一个 Cache Line 中，另一部分在另一个 Cache Line 中。当 CPU 访问这个数据时，就需要读取两个 Cache Line，增加了内存访问次数和时间，降低了 Cache 命中率和访问效率。</p>
+<p>下面通过一个简单的 C 语言代码示例来展示数据对齐前后的性能差异。我们定义两个结构体，分别测试对齐和未对齐情况下对结构体数组的访问速度。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;time.h></span></span>
+
+<span class="token macro property">#<span class="token directive keyword">define</span> N 100000000</span>
+
+<span class="token comment" spellcheck="true">// 未对齐的结构体</span>
+<span class="token keyword">struct</span> UnalignedStruct <span class="token punctuation">{</span>
+    <span class="token keyword">char</span> a<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> b<span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token function">__attribute__</span><span class="token punctuation">(</span><span class="token punctuation">(</span>packed<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 对齐的结构体，使用 __attribute__((aligned(4))) 确保结构体按 4 字节对齐</span>
+<span class="token keyword">struct</span> AlignedStruct <span class="token punctuation">{</span>
+    <span class="token keyword">char</span> a<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> b<span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token function">__attribute__</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">aligned</span><span class="token punctuation">(</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">struct</span> UnalignedStruct ua<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">struct</span> AlignedStruct aa<span class="token punctuation">[</span>N<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 测试函数，计算对结构体数组的访问时间</span>
+<span class="token comment" spellcheck="true">// 模拟对结构体成员的访问</span>
+<span class="token keyword">void</span> <span class="token function">testAccessTime</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">struct</span> timespec t1<span class="token punctuation">,</span> t2<span class="token punctuation">;</span>
+    <span class="token keyword">volatile</span> <span class="token keyword">long</span> sum <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token function">clock_gettime</span><span class="token punctuation">(</span>CLOCK_MONOTONIC<span class="token punctuation">,</span> <span class="token operator">&amp;</span>t1<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        sum <span class="token operator">+</span><span class="token operator">=</span> ua<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>b<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">clock_gettime</span><span class="token punctuation">(</span>CLOCK_MONOTONIC<span class="token punctuation">,</span> <span class="token operator">&amp;</span>t2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"未对齐访问耗时: %ld ns\n"</span><span class="token punctuation">,</span>
+           <span class="token punctuation">(</span>t2<span class="token punctuation">.</span>tv_sec <span class="token operator">-</span> t1<span class="token punctuation">.</span>tv_sec<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token number">1000000000L</span> <span class="token operator">+</span> <span class="token punctuation">(</span>t2<span class="token punctuation">.</span>tv_nsec <span class="token operator">-</span> t1<span class="token punctuation">.</span>tv_nsec<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">clock_gettime</span><span class="token punctuation">(</span>CLOCK_MONOTONIC<span class="token punctuation">,</span> <span class="token operator">&amp;</span>t1<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        sum <span class="token operator">+</span><span class="token operator">=</span> aa<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>b<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">clock_gettime</span><span class="token punctuation">(</span>CLOCK_MONOTONIC<span class="token punctuation">,</span> <span class="token operator">&amp;</span>t2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"对齐访问耗时: %ld ns\n"</span><span class="token punctuation">,</span>
+           <span class="token punctuation">(</span>t2<span class="token punctuation">.</span>tv_sec <span class="token operator">-</span> t1<span class="token punctuation">.</span>tv_sec<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token number">1000000000L</span> <span class="token operator">+</span> <span class="token punctuation">(</span>t2<span class="token punctuation">.</span>tv_nsec <span class="token operator">-</span> t1<span class="token punctuation">.</span>tv_nsec<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">testAccessTime</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在这个示例中，<code>UnalignedStruct</code> 是未对齐的结构体，<code>AlignedStruct</code> 是通过 <code>__attribute__((aligned(4)))</code> 进行了 4 字节对齐的结构体。<code>testAccessTime()</code> 函数用于测试对结构体数组的访问时间。通过运行这个程序，可以发现对齐后的结构体数组访问时间明显比未对齐的要短，这直观地展示了数据对齐对 CPU Cache 访问效率和程序性能的提升作用。在实际编程中，尤其是在对性能要求较高的场景下，合理地进行数据对齐是优化程序性能的重要手段之一。</p>
+<h3 id="5-2-循环优化"><a href="#5-2-循环优化" class="headerlink" title="5.2 循环优化"></a>5.2 循环优化</h3><p>循环结构在程序中非常常见，它对 CPU Cache 命中率有着显著的影响。当循环中的数据访问模式不合理时，很容易导致 Cache 未命中次数增加，从而降低程序的执行效率。以下是一些优化循环以提高 CPU Cache 命中率的方法和建议。</p>
+<p><strong>减少循环嵌套深度</strong>：嵌套循环会增加数据访问的复杂性，容易导致 Cache 命中率下降。</p>
+<p>例如，有一个双重嵌套循环：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> M<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> i <span class="token operator">+</span> j<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 访问数组 data[i][j]</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在这个例子中，如果 N 和 M 都比较大，当内层循环的数据访问模式不合理时（例如访问步长较大、频繁跨越 Cache Line），就会导致 Cache 未命中次数增多。可以尝试将一些计算逻辑提取到外层循环，减少内层循环的复杂性，从而减少 Cache 未命中。比如，如果内层循环中有一些与 j 无关的计算，可以将其移到外层循环：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment" spellcheck="true">// 假设存在一些与 j 无关的计算，这里简化为一个常量计算</span>
+    <span class="token keyword">int</span> base <span class="token operator">=</span> i <span class="token operator">*</span> i<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 与 j 无关的计算结果在每次 i 循环中可以复用</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> M<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> base <span class="token operator">+</span> j<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 利用与 j 无关的计算结果进行内层循环操作</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><strong>合理安排循环顺序</strong>：根据数据在内存中的存储方式和访问的局部性原理，合理安排循环顺序可以提高 Cache 命中率。以二维数组为例，二维数组在内存中是按行存储的。</p>
+<p>如果按行优先的顺序访问二维数组，更能利用空间局部性原理。比如：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// 按行优先访问</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> M<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        sum <span class="token operator">+</span><span class="token operator">=</span> matrix<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这种访问方式下，当访问 <code>matrix[i][j]</code> 时，由于空间局部性，<code>matrix[i][j+1]</code> 很可能也在同一个 Cache Line 中，从而提高了 Cache 命中率。而如果按列优先访问：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// 按列优先访问</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> j <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> j <span class="token operator">&lt;</span> M<span class="token punctuation">;</span> j<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> N<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        sum <span class="token operator">+</span><span class="token operator">=</span> matrix<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在这种情况下，每次访问 <code>matrix[i][j]</code> 时，下一个访问的 <code>matrix[i+1][j]</code> 很可能在不同的 Cache Line 中，导致 Cache 未命中次数增加，降低了访问效率。所以，在大多数情况下，按行优先访问二维数组能更好地利用 CPU Cache，提高程序性能。</p>
+<p>在编写程序时，充分考虑循环结构对 CPU Cache 命中率的影响，并运用上述优化方法，可以显著提高程序的运行效率。尤其是在处理大规模数据和对性能要求苛刻的应用场景中，循环优化是提升程序性能的关键环节之一。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2023/02/14/cao-zuo-xi-tong-01-ji-suan-ji-cao-zuo-xi-tong-zong-lan/">操作系统系列（一）：计算机操作系统总览</a></li>
+<li><a href="/2023/02/13/cao-zuo-xi-tong-xi-lie-dao-du/">操作系统系列导读</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《操作系统系列（二）：利用 CPU 缓存原理优化代码性能》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2023/02/21/cao-zuo-xi-tong-02-li-yong-cpu-huan-cun-you-hua-dai-ma/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2024/04/27/shu-ju-ku-xi-lie-dao-du/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="数据库系列导读">
+                        
+                        <span class="card-title">数据库系列导读</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            数据库是后端开发绕不开的底盘。这个系列共 32 篇，以廖雪峰 SQL 教程为主线，按「概念 → MySQL 上手 → 查询 → 增删改 → 事务与锁 → 生态」的顺序递进：先用 6 篇打好关系模型的底子，再顺着 SQL 语法一路进阶，最后落
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-27
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/数据库/" target="_blank">
+                        <span class="chip bg-color">数据库</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2023/02/14/cao-zuo-xi-tong-01-ji-suan-ji-cao-zuo-xi-tong-zong-lan/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="操作系统系列（一）：计算机操作系统总览">
+                        
+                        <span class="card-title">操作系统系列（一）：计算机操作系统总览</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            本文对计算机操作系统的核心知识做一次系统梳理：从操作系统的基本特征与基本功能出发，依次覆盖进程管理、死锁、内存管理、设备管理与链接等主题，帮助读者建立起对操作系统的整体认识。
+一、概述基本特征1. 并发并发是指宏观上在一段时间内能同时运行多
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-14
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/操作系统/" class="post-category" target="_blank">
+                                    操作系统
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/操作系统/" target="_blank">
+                        <span class="chip bg-color">操作系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

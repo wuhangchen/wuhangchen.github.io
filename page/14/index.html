@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,38 +287,36 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/10/18/docker-10-huo-qu-jing-xiang/" target="_blank">
+                    <a href="/2022/05/31/xing-neng-you-hua-17-gprof-ru-men/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="Docker 系列（十）：获取镜像">
+                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="性能优化系列（十七）：gprof —— C++ 性能分析工具入门" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十）：获取镜像</span>
+                            <span class="card-title">性能优化系列（十七）：gprof —— C++ 性能分析工具入门</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            之前提到过，Docker Hub 上有大量的高质量镜像可以用，这里我们就说一下怎么获取这些镜像。
-从 Docker 镜像仓库获取镜像的命令是 docker pull。其命令格式为：
-docker pull [选项] [Docker Regi
+                            程序分析工具不同于调试器，它只产生程序运行时某些函数的调用次数、执行时间等宏观信息，而不是每条语句执行时的详细信息。gprof 是 Linux 下一个强有力的程序分析工具。对于 C、Pascal 或者 Fortran77 语言的程序，它能够
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-18
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-31
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -322,8 +327,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -333,35 +338,41 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/10/11/docker-09-ubuntu-an-zhuang-docker/" target="_blank">
+                    <a href="/2022/05/27/go-25-go-xie-cheng-de-diao-du-gmp-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="Docker 系列（九）：在 Ubuntu 上安装 Docker">
+                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="Go 系列（二十五）：Go 协程的调度·GMP 模型" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（九）：在 Ubuntu 上安装 Docker</span>
+                            <span class="card-title">Go 系列（二十五）：Go 协程的调度·GMP 模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文整理在 Ubuntu 系统上安装 Docker CE 的完整步骤，包括准备工作、APT 安装、脚本自动安装、启动测试以及镜像加速配置。
+                            阅读本文将收获：
 
-注意：切勿在没有配置 Docker APT 源的情况下直接使用 apt 命令安装 Docker。
+理解 GMP 模型和多线程模型相比的优势
+理解协程调度的时机
+理解逻辑处理器 P 选取协程的策略
+理解如何处理协程长期霸占线程（比如死循环）
+深刻理解系统调用、CPU 上下文切换等操作系统知识
 
+
+提示：GMP 的「用户
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -372,8 +383,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -383,33 +394,33 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/10/04/docker-08-fang-wen-cang-ku/" target="_blank">
+                    <a href="/2022/05/24/xing-neng-you-hua-16-cpu100-chu-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260911.jpg" class="responsive-img" alt="Docker 系列（八）：访问仓库">
+                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="性能优化系列（十六）：CPU 100% 如何处理" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（八）：访问仓库</span>
+                            <span class="card-title">性能优化系列（十六）：CPU 100% 如何处理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            仓库（Repository）是集中存放镜像的地方。
-一个容易混淆的概念是注册服务器（Registry）。实际上注册服务器是管理仓库的具体服务器，每个服务器上可以有多个仓库，而每个仓库下面有多个镜像。从这方面来说，仓库可以被认为是一个具体的项
+                            线上服务 CPU 占用率飙到 100% 是一类常见且棘手的问题：进程还在，但请求越来越慢，甚至完全失去响应。此时最重要的是快速回答两个问题——CPU 到底被谁吃掉了？代码停在哪一行？
+本文按照”三大类型、九大场景”对 CPU 占用过高的成因
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-24
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -420,8 +431,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -431,33 +442,32 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/09/27/docker-07-dockerhub-shi-yong/" target="_blank">
+                    <a href="/2022/05/22/go-24-nong-dong-goroutine-diao-du-yuan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="Docker 系列（七）：Docker Hub 的使用">
+                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="Go 系列（二十四）：弄懂 goroutine 调度原理" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（七）：Docker Hub 的使用</span>
+                            <span class="card-title">Go 系列（二十四）：弄懂 goroutine 调度原理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            目前 Docker 官方维护着一个公共仓库 Docker Hub，其中已经包括了数量超过 2,650,000 的镜像。大部分需求都可以通过在 Docker Hub 中直接下载镜像来实现。
-注册与登录你可以在 Docker Hub 上免费注册
+                            Golang 语言的作者 Rob Pike 说：”Goroutine 是一个与其他 goroutines 并发运行在同一地址空间的 Go 函数或方法。一个运行的程序由一个或更多个 goroutine 组成。它与线程、协程、进程等不同。它是一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -468,8 +478,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -479,33 +489,32 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/09/20/docker-06-cang-ku-ji-ben-gai-nian/" target="_blank">
+                    <a href="/2022/05/17/go-23-goroutine-yu-diao-du-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="Docker 系列（六）：仓库基本概念">
+                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Go 系列（二十三）：goroutine 与调度器" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（六）：仓库基本概念</span>
+                            <span class="card-title">Go 系列（二十三）：goroutine 与调度器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            镜像构建完成后，可以很容易地在当前宿主机上运行，但是，如果需要在其它服务器上使用这个镜像，我们就需要一个集中的存储、分发镜像的服务，Docker Registry 就是这样的服务。
-一个 Docker Registry 中可以包含多个仓库（
+                            我们都知道 Go 语言是原生支持语言级并发的，这个并发的最小逻辑单元就是 goroutine。goroutine 就是 Go 语言提供的一种用户态线程，当然这种用户态线程是跑在内核级线程之上的。当我们创建了很多的 goroutine，并且它
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -516,8 +525,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -527,33 +536,34 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/09/13/docker-05-rong-qi-ji-ben-gai-nian/" target="_blank">
+                    <a href="/2022/05/17/xing-neng-you-hua-15-huo-yan-tu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Docker 系列（五）：容器基本概念">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="性能优化系列（十五）：如何读懂火焰图" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（五）：容器基本概念</span>
+                            <span class="card-title">性能优化系列（十五）：如何读懂火焰图</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            镜像（Image）和容器（Container）的关系，就像是面向对象程序设计中的「类」和「实例」一样，镜像是静态的定义，容器是镜像运行时的实体。容器可以被创建、启动、停止、删除、暂停等。
-容器的实质是进程，但与直接在宿主执行的进程不同，容器
+                            软件的性能分析，往往需要查看 CPU 耗时，了解瓶颈在哪里。火焰图（flame graph）是性能分析的利器，本文介绍它的基本用法。
+
+perf 命令让我们从 perf 命令（performance 的缩写）讲起，它是 Linux 系统原生
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -564,8 +574,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -575,32 +585,34 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/09/06/docker-04-jing-xiang-ji-ben-gai-nian/" target="_blank">
+                    <a href="/2022/05/12/go-22-waitgroup-de-yuan-ma-she-ji/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="Docker 系列（四）：镜像基本概念">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Go 系列（二十二）：WaitGroup 的源码设计" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（四）：镜像基本概念</span>
+                            <span class="card-title">Go 系列（二十二）：WaitGroup 的源码设计</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            我们都知道，操作系统分为内核和用户空间。对于 Linux 而言，内核启动后，会挂载 root 文件系统为其提供用户空间支持。而 Docker 镜像（Image），就相当于是一个 root 文件系统。比如官方镜像 ubuntu:16.04 就
+                            sync.WaitGroup 是 sync 包下的内容，用于控制协程间的同步。WaitGroup 的使用场景同名字的含义一样：当我们需要等待一组协程都执行完成以后，才能做后续的处理时，就可以考虑使用它。
+func main() {
+    
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -611,8 +623,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -622,32 +634,33 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/30/docker-03-kuai-su-shang-shou-quan-jing-ru-men/" target="_blank">
+                    <a href="/2022/05/10/xing-neng-you-hua-14-perf-jin-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="Docker 系列（三）：Docker 快速上手全景">
+                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="性能优化系列（十四）：Linux Perf 进阶" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（三）：Docker 快速上手全景</span>
+                            <span class="card-title">性能优化系列（十四）：Linux Perf 进阶</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            相信大家都用过虚拟机，不过除了虚拟机，还有一种更轻量的虚拟化方案——容器。docker 就是目前最流行的 Linux 容器解决方案。本文从 docker 的基本概念讲起，介绍它能解决哪些问题，并以 Ubuntu 18.04 为例介绍 doc
+                            上一篇介绍了 perf 的入门用法，本文继续深入：介绍火焰图的常见分类，并通过一个完整的 demo 演示如何用 perf 采样、生成火焰图，以及如何用差分火焰图对比两次采样之间的性能变化。
+Perf 简介perf 是 Linux 下的一款性
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-30
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-10
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -658,8 +671,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -669,33 +682,33 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/23/docker-02-wei-shi-me-yao-yong-docker/" target="_blank">
+                    <a href="/2022/05/07/go-21-bing-fa-kong-zhi-jian-shu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Docker 系列（二）：为什么要用 Docker">
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="Go 系列（二十一）：并发控制简述" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（二）：为什么要用 Docker</span>
+                            <span class="card-title">Go 系列（二十一）：并发控制简述</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            作为一种新兴的虚拟化方式，Docker 跟传统的虚拟化方式相比具有众多的优势。
-更高效的利用系统资源由于容器不需要进行硬件虚拟以及运行完整操作系统等额外开销，Docker 对系统资源的利用率更高。无论是应用执行速度、内存损耗或者文件存储速度
+                            Golang 中通过 go 关键字就可开启一个 goroutine，因此，在 Go 中可以轻松写出并发代码。但是，如何对这些并发执行的 goroutines 有效地控制？
+提到并发控制，很多人可能最先想到的是锁。Golang 中同样提供了锁
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-23
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -706,8 +719,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -717,32 +730,33 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/16/docker-01-docker-shi-shi-me/" target="_blank">
+                    <a href="/2022/05/03/xing-neng-you-hua-13-perf-ru-men/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="Docker 系列（一）：Docker 是什么">
+                            <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="性能优化系列（十三）：掌握 perf 性能分析工具" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（一）：Docker 是什么</span>
+                            <span class="card-title">性能优化系列（十三）：掌握 perf 性能分析工具</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Docker 最初是 dotCloud 公司创始人 Solomon Hykes 在法国期间发起的一个公司内部项目，它是基于 dotCloud 公司多年云服务技术的一次革新，并于 2013 年 3 月以 Apache 2.0 授权协议开源，主
+                            perf 是一个强大的 Linux 性能分析工具，用于收集和分析系统性能数据，帮助开发人员定位性能瓶颈并进行优化。
+从 2.6.31 内核开始，Linux 内核自带了性能分析工具 perf，能够进行函数级与指令级的热点查找。通过它，应用程序
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-16
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-03
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -753,8 +767,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -764,32 +778,39 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/15/docker-xi-lie-dao-du/" target="_blank">
+                    <a href="/2022/05/02/go-20-liang-ge-xie-cheng-jiao-ti-shu-chu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Docker 系列导读：从单机容器到 Kubernetes 的完整路径">
+                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="Go 系列（二十）：两个协程交替输出" loading="lazy">
                             
-                            <span class="card-title">Docker 系列导读：从单机容器到 Kubernetes 的完整路径</span>
+                            <span class="card-title">Go 系列（二十）：两个协程交替输出</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列把 Docker 的知识整理成了一条由浅入深的完整路径：从「Docker 是什么」的第一问开始，经过镜像、容器、仓库三大核心概念与日常操作命令，进入数据管理与网络配置两座大山，再下探到命名空间与控制组的底层实现，最后以 Compos
+                            题目现在有两个 goroutine：
+
+一个输出 1、3、5、7、9……
+另一个输出 2、4、6、8、10……
+
+写一段代码，让他们输出 1、2、3、4、5、6、7、8、9、10……
+解法使用 Go 的 channel 来解决比较合适。
+需
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -800,8 +821,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -811,33 +832,33 @@ docker pull [选项] [Docker Regi
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/09/cmake-22-rang-cmake-zhi-chi-gdb-diao-shi/" target="_blank">
+                    <a href="/2022/04/27/go-19-channel-shi-yong-ji-qiao/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="CMake 系列（二十二）：让 CMake 支持 GDB 调试">
+                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Go 系列（十九）：channel 使用技巧" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（二十二）：让 CMake 支持 GDB 调试</span>
+                            <span class="card-title">Go 系列（十九）：channel 使用技巧</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMake 和 GDB 的结合确实能使 C 或 C++ 的开发工作变得轻松，它们可以共同实现跨平台的项目构建和源代码级别的调试。本文详细介绍如何使用 CMake 配置项目以便使用 GDB 进行调试，并给出一个 C 语言的 demo。
-如何支
+                            Go 协程一般使用 channel（通道）通信从而协调/同步他们的工作。合理利用 Go 协程和 channel 能帮助我们大大提高程序的性能。本文将介绍一些使用 channel 的场景及技巧。
+场景一：使用 channel 返回运算结果计算
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-09
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -848,8 +869,8 @@ docker pull [选项] [Docker Regi
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -858,12 +879,22 @@ docker pull [选项] [Docker Regi
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -874,7 +905,7 @@ docker pull [选项] [Docker Regi
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">14 / 28</div>
+            <div class="center-align b-text-gray">14 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -887,6 +918,10 @@ docker pull [选项] [Docker Regi
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -895,29 +930,13 @@ docker pull [选项] [Docker Regi
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -948,14 +967,12 @@ docker pull [选项] [Docker Regi
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -965,7 +982,7 @@ docker pull [选项] [Docker Regi
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -987,15 +1004,7 @@ docker pull [选项] [Docker Regi
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1004,8 +1013,110 @@ docker pull [选项] [Docker Regi
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1035,12 +1146,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1049,8 +1160,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1067,8 +1176,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

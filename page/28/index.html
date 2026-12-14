@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,61 +287,36 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/07/12/linux-shell-can-shu/" target="_blank">
+                    <a href="/2020/05/07/cmake-06-qie-huan-gou-jian-lei-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Linux Shell 特殊变量">
+                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="CMake 系列（六）：切换构建类型" loading="lazy">
                             
-                            <span class="card-title">Linux Shell 特殊变量</span>
+                            <span class="card-title">CMake 系列（六）：切换构建类型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            
-
-
-变量
-含义
-
-
-
-$$
-Shell 本身的 PID
-
-
-$!
-Shell 最后运行的后台进程的 PID
-
-
-$?
-最后运行的命令的结束代码（返回值）
-
-
-$-
-使用 Set 命令设定的 Flag 一览
-
-
-$*
-所有参数列表。加引号 
+                            CMake 可以配置构建类型，例如 Debug、Release 等。配置时，可以为 Debug 或 Release 构建设置相关的选项或属性，例如编译器和链接器标志。控制生成构建系统使用的配置变量是 CMAKE_BUILD_TYPE。该变量
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-07-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-05-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -345,8 +327,8 @@ $*
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
                         </a>
                         
                     </div>
@@ -356,34 +338,34 @@ $*
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/06/28/linux-history/" target="_blank">
+                    <a href="/2020/05/02/cmake-05-zhi-ding-bian-yi-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Linux history 显示命令执行时间">
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="CMake 系列（五）：指定编译器" loading="lazy">
                             
-                            <span class="card-title">Linux history 显示命令执行时间</span>
+                            <span class="card-title">CMake 系列（五）：指定编译器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            要让 history 命令显示命令的执行时间，把 HISTTIMEFORMAT 环境变量写入 ~/.bashrc 即可永久生效：
-echo "export HISTTIMEFORMAT=\"%F %T\"" >> ~/.bashrc
-如果只
+                            前面的示例中，我们还没有过多考虑如何选择编译器。CMake 可以根据平台和生成器选择编译器，还能将编译器标志设置为默认值。然而，我们通常希望能够控制编译器的选择。后面的示例中，我们还将考虑构建类型的选择，并展示如何控制编译器标志。
+
+提示：
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-05-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -394,8 +376,8 @@ echo "export HISTTIMEFORMAT=\"%F %T\"" >> ~/.bashrc
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
                         </a>
                         
                     </div>
@@ -405,61 +387,32 @@ echo "export HISTTIMEFORMAT=\"%F %T\"" >> ~/.bashrc
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/06/14/linux-shell-kuai-jie-jian/" target="_blank">
+                    <a href="/2020/04/27/cmake-04-yong-tiao-jian-kong-zhi-bian-yi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="Linux Shell 常用快捷键">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="CMake 系列（四）：用条件控制编译" loading="lazy">
                             
-                            <span class="card-title">Linux Shell 常用快捷键</span>
+                            <span class="card-title">CMake 系列（四）：用条件控制编译</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            
-
-
-快捷键
-作用
-
-
-
-Ctrl + A
-光标移到行首
-
-
-Ctrl + E
-光标移到行尾
-
-
-Ctrl + B
-光标左移一个字符
-
-
-Ctrl + F
-光标右移一个字符
-
-
-Ctrl + C
-杀死当前进程
-
-
-Ctrl + D
-退出当前
+                            前面几篇的示例比较简单，CMake 的执行流是线性的：从一组源文件到单个可执行文件，或者再生成静态库/动态库。为了确保完全控制构建项目、配置、编译和链接所涉及的所有步骤的执行流，CMake 提供了自己的语言。本篇将探索条件结构 if-els
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-06-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -470,8 +423,8 @@ Ctrl + D
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
                         </a>
                         
                     </div>
@@ -481,34 +434,32 @@ Ctrl + D
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/05/31/linux-zhong-duan/" target="_blank">
+                    <a href="/2020/04/22/cmake-03-gou-jian-he-lian-jie-jing-tai-ku-yu-dong-tai-ku/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Linux 守护进程（daemon）与僵尸进程（zombie）">
+                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="CMake 系列（三）：构建和链接静态库与动态库" loading="lazy">
                             
-                            <span class="card-title">Linux 守护进程（daemon）与僵尸进程（zombie）</span>
+                            <span class="card-title">CMake 系列（三）：构建和链接静态库与动态库</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Linux 里有几个名字”诡异”的家伙，它们的英文名各有来历，本文逐个解释。
-daemon（守护进程）daemon 的中文名是守护进程。有句话是这么说的：如果 Unix 中没有了守护进程，那么 Unix 就不再是原来的样子。
-守护进程是一个
+                            上一篇中，我们只用单个源文件构建可执行文件。实际项目中往往会有多个源文件，通常分布在不同子目录中。这种实践有助于理顺项目的源代码结构，支持模块化、代码重用和关注点分离，还可以简化并加速项目的重新编译。本篇将展示如何将源代码编译成库，以及如何
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -519,8 +470,8 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
                         </a>
                         
                     </div>
@@ -530,57 +481,32 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/05/17/linux-xi-tong-mu-lu/" target="_blank">
+                    <a href="/2020/04/17/cmake-02-qie-huan-gou-jian-sheng-cheng-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Linux 系统目录结构">
+                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="CMake 系列（二）：切换构建生成器" loading="lazy">
                             
-                            <span class="card-title">Linux 系统目录结构</span>
+                            <span class="card-title">CMake 系列（二）：切换构建生成器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Linux 的文件系统采用层级式的目录结构。下面列出常用目录及其作用：
-
-
-
-目录
-作用
-
-
-
-/bin
-经常使用的指令
-
-
-/boot
-启动 Linux 的核心文件
-
-
-/dev
-外部设备
-
-
-/etc
-系统管理配置文件和子目录
-
-
-/h
+                            CMake 是一个构建系统生成器，可以使用单个 CMakeLists.txt 为不同平台上的不同工具集配置项目。您可以在 CMakeLists.txt 中描述构建系统必须执行的操作，以配置并编译代码；基于这些指令，CMake 将为所选的构建
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -591,8 +517,8 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
                         </a>
                         
                     </div>
@@ -602,32 +528,34 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/05/10/linux-xi-lie-dao-du/" target="_blank">
+                    <a href="/2020/04/12/cmake-01-bian-yi-di-yi-ge-ke-zhi-xing-wen-jian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Linux 系列导读：从常用命令到进程与内存的内功路径">
+                            <img src="/medias/featureimages/bing-20261012.jpg" class="responsive-img" alt="CMake 系列（一）：编译第一个可执行文件" loading="lazy">
                             
-                            <span class="card-title">Linux 系列导读：从常用命令到进程与内存的内功路径</span>
+                            <span class="card-title">CMake 系列（一）：编译第一个可执行文件</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这是博客最早的系列：从 2018 年的系统目录开始，一路深入到进程模型、fork 原理、glibc 分配器和”一切皆文件”。37 篇文章按「日常入门 → 网络与工具 → 进程与内存 → fork 专题 → 链接与共享库 → 深入理解」递进，
+                            本篇将演示如何用 CMake 配置并构建一个最简单的项目：整个项目只有一个源文件，最终生成一个可执行文件。我们以 C++ 为例进行讨论。
+
+提示：本示例在 CMake 3.5 或更高版本中有效，并已在 GNU/Linux、macOS 和 W
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-10
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Linux/" class="post-category" target="_blank">
-                                    Linux
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -638,8 +566,8 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Linux/" target="_blank">
-                            <span class="chip bg-color">Linux</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
                         </a>
                         
                     </div>
@@ -649,33 +577,32 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2018/05/03/thinking-sui-xiang/" target="_blank">
+                    <a href="/2020/04/07/cmake-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="随想">
+                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="CMake 系列导读：从第一个可执行文件到工程化构建的完整路径" loading="lazy">
                             
-                            <span class="card-title">随想</span>
+                            <span class="card-title">CMake 系列导读：从第一个可执行文件到工程化构建的完整路径</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            灵魂困于方寸之地，枷锁桎梏自由之身。
-
+                            这个系列把 CMake 的核心用法整理成了一条由浅入深的完整路径：从把单个源文件编译成可执行文件的第一步开始，经过构建类型与编译器选项的精细控制，进入操作系统与外部库的环境检测，再到函数、宏、模块化的工程化组织，最后以动态库链接和 GDB 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2018-05-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/thinking/" class="post-category" target="_blank">
-                                    thinking
+                                <a href="/categories/CMake/" class="post-category" target="_blank">
+                                    CMake
                                 </a>
                                 
                                 
@@ -686,8 +613,248 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/thinking/" target="_blank">
-                            <span class="chip bg-color">thinking</span>
+                        <a href="/tags/CMake/" target="_blank">
+                            <span class="chip bg-color">CMake</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2020/04/02/boost-boost-split-shi-yong/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Boost string_algo：split() 字符串切分" loading="lazy">
+                            
+                            <span class="card-title">Boost string_algo：split() 字符串切分</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            使用 boost::split() 之前，需要先引用头文件 &lt;boost/algorithm/string.hpp&gt;。
+boost::split() 函数用于切割 string 字符串，将切割之后的字符串放到一个 std::ve
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-04-02
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2020/03/28/boost-property-tree/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="Boost property_tree：配置与数据解析" loading="lazy">
+                            
+                            <span class="card-title">Boost property_tree：配置与数据解析</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            既然 Boost 提供了 property_tree 这样好的工具来给 C++ 解析 XML 和 JSON，必须要留有一定的篇幅来讲它。
+原先项目中使用到了 JSON，需要用 C++ 解析一段返回值，JSON 格式如下：
+{
+  &quot
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-28
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2020/03/23/boost-asio-duo-xian-cheng-mo-xing/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Boost.Asio 多线程模型" loading="lazy">
+                            
+                            <span class="card-title">Boost.Asio 多线程模型</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            Boost.Asio 有两种支持多线程的方式，第一种方式比较简单：在多线程的场景下，每个线程都持有一个 io_service，并且每个线程都调用各自的 io_service 的 run() 方法（io_service 的运行机制可以看本站的
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-23
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2020/03/18/boost-asio-tong-bu-vs-yi-bu/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Boost.Asio：同步 vs 异步" loading="lazy">
+                            
+                            <span class="card-title">Boost.Asio：同步 vs 异步</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            同步 VS 异步Boost.Asio 的作者做了一个很惊艳的工作：它可以让你在同步和异步中自由选择，从而更好地适应你的应用。
+在之前的章节中，我们已经学习了各种类型应用的框架，比如同步客户端，同步服务端，异步客户端，异步服务端。它们中的每一
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-18
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2020/03/13/boost-asio-ke-hu-duan-he-fu-wu-duan/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Boost.Asio：客户端和服务端" loading="lazy">
+                            
+                            <span class="card-title">Boost.Asio：客户端和服务端</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            客户端和服务端在这一章节，我们会深入学习怎样使用 Boost.Asio 建立非凡的客户端和服务端应用。你可以运行并测试它们，而且在理解之后，你可以把它们作为框架来构造自己的应用。本章会大量用到上一章的工具函数，如果对 read_comple
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-03-13
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Boost/" class="post-category" target="_blank">
+                                    Boost
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Boost/" target="_blank">
+                            <span class="chip bg-color">Boost</span>
                         </a>
                         
                     </div>
@@ -696,12 +863,22 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -712,11 +889,12 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">28 / 28</div>
+            <div class="center-align b-text-gray">28 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
-            <a class="right btn-floating btn-large disabled">
+            <a href="/page/29/"
+               class="right btn-floating btn-large waves-effect waves-light bg-color">
                 <i class="fa fa-angle-right"></i>
             </a>
             
@@ -724,6 +902,10 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -732,29 +914,13 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -785,14 +951,12 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -802,7 +966,7 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -824,15 +988,7 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -841,8 +997,110 @@ daemon（守护进程）daemon 的中文名是守护进程。有句话是这么�
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -872,12 +1130,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -886,8 +1144,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -904,8 +1160,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

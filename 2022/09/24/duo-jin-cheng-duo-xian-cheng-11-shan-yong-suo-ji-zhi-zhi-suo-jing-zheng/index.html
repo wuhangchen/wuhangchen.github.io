@@ -1,0 +1,1418 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="多进程多线程系列（十二）：善用锁机制·锁竞争优化, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="作者：韩文鹏
+任何线上服务系统对性能追求都是无止境的，更高的性能意味着可以用更少的资源、更低的成本处理更多的业务。然而性能提升涉及到多个方面，抛开业务和架构等外在因素，程序设计中的锁竞争是非常常见的系统性能杀手。本文就来分析总结一下锁竞争的">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>多进程多线程系列（十二）：善用锁机制·锁竞争优化 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/14.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        多进程多线程系列（十二）：善用锁机制·锁竞争优化
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                            多进程多线程
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-09-24
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    10.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    37 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>作者：韩文鹏</p>
+<p>任何线上服务系统对性能追求都是无止境的，更高的性能意味着可以用更少的资源、更低的成本处理更多的业务。然而性能提升涉及到多个方面，抛开业务和架构等外在因素，程序设计中的锁竞争是非常常见的系统性能杀手。本文就来分析总结一下锁竞争的产生及 Linux 系统中的锁机制，让我们理解它，善用它。</p>
+<h2 id="1-竞态与临界区"><a href="#1-竞态与临界区" class="headerlink" title="1. 竞态与临界区"></a>1. 竞态与临界区</h2><h3 id="1-1-简介"><a href="#1-1-简介" class="headerlink" title="1.1 简介"></a>1.1 简介</h3><p>在早期计算机系统中，只有一个任务进程在执行，并不存在资源的共享与竞争。随着技术和需求的飞速发展，单个 CPU 通过时间分片在一段时间内同时处理多个任务进程，当多个进程对共享资源进行并发访问，就引起了进程间的竞态。这其中包括了我们所熟知的 SMP（对称多处理器结构）系统，多核间的相互竞争，单 CPU 中断和进程间的相互抢占等诸多问题。</p>
+<p>更具体的说，对某段代码而言，可能会在程序中多次被执行（多线程便是典型的场景），每次执行的过程我们称作代码的执行路径，当两个或多个代码路径要竞争共同的资源的时候，该代码段就是临界区。</p>
+<p>理想总是美好的，希望它能够这样执行：进程 1 先对临界区完成操作，然后进程 2 再去操作临界区。但现实往往是残酷的，进程 1 在执行过程中，进程 2 很可能在此插入一脚，导致两个进程同时对临界区进行读写访问，读是没有问题，但写的话问题就大了。这样的话，得到的结果往往不是我们想要的。</p>
+<p>为了保护共享资源不被同时访问，Linux 内核中提供了各式各样的同步锁机制，包括：原子操作、自旋锁、信号量、互斥量等等。除了原子操作，无论哪种锁机制都并非是免费的午餐，加锁操作伴随着用户态到内核态切换、进程上下文切换等高消耗过程。</p>
+<h3 id="1-2-用户态与内核态切换"><a href="#1-2-用户态与内核态切换" class="headerlink" title="1.2 用户态与内核态切换"></a>1.2 用户态与内核态切换</h3><p>为了集中管理，减少有限资源的访问和使用冲突，CPU 设置了多个特权级别。就 Intel x86 架构的 CPU 来说一共有 0~3 四个特权级，0 级最高，3 级最低，硬件上在执行每条指令时都会对指令所具有的特权级做相应的检查，相关的概念有 CPL、DPL 和 RPL，这里不再过多阐述。为了安全考虑，Linux 系统分为内核态和用户态，分别运行在内核空间和用户空间，对应地使用了 0 级特权级和 3 级特权级。</p>
+<p>内核态的程序可以执行特权指令，操作系统本身也在其中运行。</p>
+<p>用户态则不允许直接访问操作系统的核心数据、设备等关键资源，必须先通过系统调用或者中断进入内核态才可以访问，当系统调用或中断返回时，重新回到用户空间运行。</p>
+<p>由用户态切换到内核态的步骤主要包括：</p>
+<ol>
+<li>从当前进程的描述符中提取其内核栈的 <code>ss0</code> 及 <code>esp0</code> 信息；</li>
+<li>使用 <code>ss0</code> 和 <code>esp0</code> 指向的内核栈，将当前进程的 <code>cs</code>，<code>eip</code>，<code>eflags</code>，<code>ss</code>，<code>esp</code> 信息保存起来，这个过程也完成了由用户栈到内核栈的切换过程，同时保存了被暂停执行的程序的下一条指令；</li>
+<li>将先前由中断向量检索得到的中断处理程序的 <code>cs</code>，<code>eip</code> 信息装入相应的寄存器，开始执行中断处理程序，这时就转到了内核态的程序执行了。</li>
+</ol>
+<p>简单来说，用户态与内核态切换一般都需要保存用户程序的上下文（context）：在进入内核的时候需要保存用户态的寄存器，在内核态返回用户态的时候会恢复这些寄存器的内容。相对而言，这是一个很大的开销。</p>
+<h3 id="1-3-进程上下文切换"><a href="#1-3-进程上下文切换" class="headerlink" title="1.3 进程上下文切换"></a>1.3 进程上下文切换</h3><p>关于上下文切换的定义，这里只提炼以下几个关键要点：</p>
+<ol>
+<li>进程上下文切换可以描述为 kernel 执行下面的操作：<ul>
+<li>挂起一个进程，并储存该进程当时寄存器和程序计数器的状态；</li>
+<li>从内存中恢复下一个要执行的进程，恢复该进程原来的状态到寄存器，返回到其上次暂停的执行代码然后继续执行。</li>
+</ul>
+</li>
+<li>上下文切换只能发生在内核态，所以还会触发用户态与内核态切换。</li>
+</ol>
+<h2 id="2-Linux-锁机制"><a href="#2-Linux-锁机制" class="headerlink" title="2. Linux 锁机制"></a>2. Linux 锁机制</h2><p>接下来我们便来分析一下 Linux 系统下的各种锁机制。</p>
+<h3 id="2-1-原子操作"><a href="#2-1-原子操作" class="headerlink" title="2.1 原子操作"></a>2.1 原子操作</h3><p>所谓的原子操作即是保证指令以原子的方式执行，包括了原子整数操作和原子位操作等，它们在执行过程中不会被打断。我们先从一道很热门的笔试题讲起，很多人讲不清楚其背后的原理，下面我们就来对它进行一下剖析：</p>
+<blockquote>
+<p><strong>笔试题</strong>：以下多线程对 int 型变量 x 的操作，哪几个需要进行同步：（　）<br>A. <code>x=y;</code>　B. <code>x++;</code>　C. <code>++x;</code>　D. <code>x=1;</code></p>
+</blockquote>
+<p>原子操作底层表现为一条汇编指令（<code>ldrex</code>、<code>strex</code>），所以它们在执行过程中不会被别的代码路径所中断。</p>
+<p>Linux 内核提供了两类函数来实现内核中的原子操作，分别是整型原子操作和位原子操作。它们的共同点是所有的操作都是原子的，内核可以安全地调用它们而不被中断，而且它们都依赖底层 CPU 的原子操作实现，因此所有的这些函数都是与 CPU 架构相关的。要彻底理解这个问题，我们首先需要从硬件讲起。以常见的 X86 CPU 来说，根据 Intel 的参考手册，它基于以下三种机制保证了多核中加锁的原子操作：</p>
+<ol>
+<li>Guaranteed atomic operations；</li>
+<li>Bus locking, using the LOCK# signal and the LOCK instruction prefix；</li>
+<li>Cache coherency protocols that ensure that atomic operations can be carried out on cached data structures (cache lock); this mechanism is present in the Pentium 4, Intel Xeon, and P6 family processors.</li>
+</ol>
+<p>这三个机制相互独立，相辅相成。简单地理解起来就是：</p>
+<ol>
+<li>一些基本的内存读写操作是本身已经被硬件提供了原子性保证的（例如读写单个字节的操作）；</li>
+<li>一些需要保证原子性但是没有被第（1）条机制提供支持的操作（例如 read-modify-write），可以通过使用 “LOCK#” 来锁定系统总线，从而保证操作的原子性；</li>
+<li>因为很多内存数据是已经存放在 L1/L2 cache 中了，对这些数据的原子操作只需要与本地的 cache 打交道，而不需要与总线打交道，所以 CPU 就提供了 cache coherency 机制来保证其它的那些也 cache 了这些数据的 processor 能读到最新的值。</li>
+</ol>
+<p>那么 CPU 对哪些（1）中的基本操作提供了原子性支持呢？根据 Intel 手册 8.1.1 节的介绍：</p>
+<p>从 Intel486 processor 开始，以下的基本内存操作是原子的：</p>
+<ol>
+<li>Reading or writing a byte（一个字节的读写）；</li>
+<li>Reading or writing a word aligned on a 16-bit boundary（对齐到 16 位边界的字的读写）；</li>
+<li>Reading or writing a doubleword aligned on a 32-bit boundary（对齐到 32 位边界的双字的读写）。</li>
+</ol>
+<p>从 Pentium processor 开始，除了之前支持的原子操作外又新增了以下原子操作：</p>
+<ol>
+<li>Reading or writing a quadword aligned on a 64-bit boundary（对齐到 64 位边界的四字的读写）；</li>
+<li>16-bit accesses to uncached memory locations that fit within a 32-bit data bus（未缓存且在 32 位数据总线范围之内的内存地址的访问）。</li>
+</ol>
+<p>从 P6 family processors 开始，除了之前支持的原子操作又新增了以下原子操作：</p>
+<ol>
+<li>Unaligned 16-, 32-, and 64-bit accesses to cached memory that fit within a cache line（对单个 cache line 中缓存地址的未对齐的 16/32/64 位访问）。</li>
+</ol>
+<p>那么哪些操作是非原子的呢？</p>
+<blockquote>
+<p>Accesses to cacheable memory that are split across bus widths, cache lines, and page boundaries are not guaranteed to be atomic by the Intel Core 2 Duo, Intel Atom, Intel Core Duo, Pentium M, Pentium 4, Intel Xeon, P6 family, Pentium, and Intel486 processors.</p>
+</blockquote>
+<p>说点简单点，那些被总线带宽、cache line 以及 page 大小给分隔开了的内存地址的访问不是原子的。你如果想保证这些操作是原子的，你就得求助于机制（2），对总线发出相应的控制信号才行。</p>
+<p>除了 CPU 通过硬件支持的原子操作外，Linux 内核还提供给用户一些原子操作函数。对于整数原子操作函数，内核提供了 <code>atomic_read</code>、<code>atomic_set</code>、<code>atomic_add</code>、<code>atomic_sub</code>、<code>atomic_inc</code>、<code>atomic_dec</code>、<code>atomic_add_return</code>、<code>atomic_sub_and_test</code>、<code>atomic_inc_and_test</code>、<code>atomic_dec_and_test</code>、<code>atomic_add_negative</code>、<code>atomic_add_unless</code> 等一组接口，下述有关加法的操作在内核中均有相应的减法操作。</p>
+<p>此外，GCC 也提供了两组原子操作函数，它们的区别在于第一组返回更新前的值，第二组返回更新后的值（即第一组形如 <code>__sync_fetch_and_add</code>，第二组形如 <code>__sync_add_and_fetch</code>），其中 type 可以是 1、2、4 或 8 字节长度的 int 类型。后面的可扩展参数 (…) 用来指出哪些变量需要 memory barrier，因为目前 GCC 实现的是 full barrier（类似于 Linux kernel 中的 <code>mb()</code>，表示这个操作之前的所有内存操作不会被重排序到这个操作之后），所以可以略掉这个参数。</p>
+<p>此外 GCC 还提供如下两个函数提供原子的比较和交换：如果 <code>*ptr == oldval</code>，就将 <code>newval</code> 写入 <code>*ptr</code>，第一个函数在相等并写入的情况下返回 true，第二个函数返回操作之前的值。</p>
+<pre class="line-numbers language-c"><code class="language-c">bool <span class="token function">__sync_bool_compare_and_swap</span> <span class="token punctuation">(</span>type <span class="token operator">*</span>ptr<span class="token punctuation">,</span> type oldval<span class="token punctuation">,</span> type newval<span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+type <span class="token function">__sync_val_compare_and_swap</span> <span class="token punctuation">(</span>type <span class="token operator">*</span>ptr<span class="token punctuation">,</span> type oldval<span class="token punctuation">,</span> type newval<span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">void</span> <span class="token function">__sync_synchronize</span> <span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>第三个函数则发出一个 full barrier。关于 memory barrier，CPU 会对我们的指令进行排序，一般说来会提高程序的效率，但有时候可能造成我们不希望得到的结果。举一个例子，比如我们有一个硬件设备，它有 4 个寄存器，当你发出一个操作指令的时候，一个寄存器存的是你的操作指令（比如 READ），两个寄存器存的是参数（比如是地址和 size），最后一个寄存器是控制寄存器，在所有的参数都设置好之后向其发出指令，设备开始读取参数，执行命令。程序可能如下：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_size<span class="token punctuation">,</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_addr<span class="token punctuation">,</span> addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_cmd<span class="token punctuation">,</span> READ<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_control<span class="token punctuation">,</span> GO<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<p>如果最后一条 write1 被换到了前几条语句之前，那么肯定不是我们所期望的。这时候我们可以在最后一条语句之前加入一个 memory barrier，强制 CPU 执行完前面的写入以后再执行最后一条：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_size<span class="token punctuation">,</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_addr<span class="token punctuation">,</span> addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_cmd<span class="token punctuation">,</span> READ<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">__sync_synchronize</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">write1</span><span class="token punctuation">(</span>dev<span class="token punctuation">.</span>register_control<span class="token punctuation">,</span> GO<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>memory barrier 有几种类型：</p>
+<ol>
+<li>acquire barrier：不允许将 barrier 之后的内存读取指令移到 barrier 之前（Linux kernel 中的 <code>wmb()</code>）；</li>
+<li>release barrier：不允许将 barrier 之前的内存读取指令移到 barrier 之后（Linux kernel 中的 <code>rmb()</code>）；</li>
+<li>full barrier：以上两种 barrier 的合集（Linux kernel 中的 <code>mb()</code>）。</li>
+</ol>
+<p>在 C++11 标准中，也引入了原子操作的概念，提供了例如 <code>atomic_bool</code>、<code>atomic_int</code> 等等多种原子操作数据类型。如果我们在多个线程中对这些类型的共享资源进行操作，编译器将保证这些操作都是原子性的，也就是说，确保任意时刻只有一个线程对这个资源进行访问；编译器将保证多个线程访问这个共享资源的正确性，从而避免了锁的使用，提高了效率。</p>
+<p>除了硬件提供的原子操作外，无论是操作系统还是编译器提供的原子操作，实现核心都是 lock 指令。lock 指令是一种前缀，它可与其他指令联合，用来维持总线的锁存信号，直到与其联合的指令执行完为止。对于 SMP 系统，当 CPU 与其他处理机协同工作时，lock 前缀的真正作用是保持对系统总线的控制，直到整条指令执行完毕，这样可避免破坏有用信息。它对中断没有任何影响，因为中断只能在指令之间产生。而对于单 CPU 系统来说，则退化为空操作，因为对于单 CPU 来说，在某程序执行期间，不可能有其它 CPU 来中断它的执行，因此，实际上，非 SMP 系统中的原子操作是没有必要存在的。</p>
+<p>了解完 lock 指令的作用后，对于原子操作采用 lock 指令的原因就已经很明显。但需注意：lock 指令只是针对自身 CPU 进行处理。lock 指令在执行中占用 CPU 资源，从硬件上考虑，多核之间要负责相互通信，要让某个核的修改被其他核发现，因此 lock 指令的过多使用必然降低系统的性能。</p>
+<p>至此，关于原子操作的内容基本上讨论到这里。总结一下，对于原子操作，它的优点就是简单，但它的缺点也很明了，即是只能作计数操作，保护的东西太少，从它所提供的接口函数即可看出。</p>
+<h3 id="2-2-自旋锁"><a href="#2-2-自旋锁" class="headerlink" title="2.2 自旋锁"></a>2.2 自旋锁</h3><p>接下来笔者将讨论关于自旋锁的内容。它的定义可表述如下：某个进程在试图加锁的时候，若当前锁已经处于「锁定」状态，试图加锁进程就进行不断的「旋转」，用一个死循环测试锁的状态，直到成功地获得锁。</p>
+<p>自旋锁的实现是为了保护一段短小的临界区操作代码，保证这个临界区的操作是原子的，从而避免并发的竞争。在 Linux 内核中，自旋锁通常用于包含内核数据结构的操作，你可以看到在许多内核数据结构中都嵌入有 spinlock，这些大部分就是用于保证它自身被操作的原子性。在操作这样的结构体时都经历这样的过程：上锁-操作-解锁。如果内核控制路径发现自旋锁「开着」（可以获取），就获取锁并继续自己的执行；相反，如果内核控制路径发现锁由运行在另一个 CPU 上的内核控制路径「锁着」，就在原地「旋转」，反复执行一条紧凑的循环检测指令，直到锁被释放。</p>
+<p>自旋锁是循环检测「忙等」，即等待时内核无事可做（除了浪费时间），进程在 CPU 上保持运行，所以它保护的临界区必须小，且操作过程必须短。不过，自旋锁通常非常方便，因为很多内核资源只锁极短的时间片段，所以等待自旋锁的释放不会消耗太多 CPU 的时间。</p>
+<h4 id="2-2-1-自旋锁需要做的工作"><a href="#2-2-1-自旋锁需要做的工作" class="headerlink" title="2.2.1 自旋锁需要做的工作"></a>2.2.1 自旋锁需要做的工作</h4><p>从保证临界区访问原子性的目的来考虑，自旋锁应该阻止在代码运行过程中出现的任何并发干扰。这些「干扰」包括：</p>
+<ol>
+<li><p><strong>中断</strong>，包括硬件中断和软件中断（仅在中断代码可能访问临界区时需要）。</p>
+<p>这种干扰存在于任何系统中，一个中断的到来导致了中断例程的执行，如果在中断例程中访问了临界区，原子性就被打破了。所以如果在某种中断例程中存在访问某个临界区的代码，那么就必须用 spinlock 保护。对于不同的中断类型（硬件中断和软件中断）对应于不同版本的自旋锁实现，其中包含了中断禁用和开启的代码。但是如果你保证没有中断代码会访问临界区，那么使用不带中断禁用的自旋锁 API 即可。</p>
+</li>
+<li><p><strong>内核抢占</strong>（仅存在于可抢占内核中）。</p>
+<p>在 2.6 以后的内核中，支持内核抢占，并且是可配置的。这使 UP 系统和 SMP 类似，会出现内核态下的并发。这种情况下进入临界区就需要避免因抢占造成的并发，所以解决的方法就是在加锁时禁用抢占（<code>preempt_disable();</code>），在开锁时开启抢占（<code>preempt_enable();</code>，注意此时会执行一次抢占调度）。</p>
+</li>
+<li><p><strong>其他处理器对同一临界区的访问</strong>（仅 SMP 系统）。</p>
+<p>在 SMP 系统中，多个物理处理器同时工作，导致可能有多个进程物理上的并发。这样就需要在内存加一个标志，每个需要进入临界区的代码都必须检查这个标志，看是否有进程已经在这个临界区中。这种情况下检查标志的代码也必须保证原子和快速，这就要求必须精细地实现，正常情况下每个构架都有自己的汇编实现方案，保证检查的原子性。</p>
+</li>
+</ol>
+<p>根据上面的介绍，我们很容易知道自旋锁的操作包括：</p>
+<ul>
+<li>中断控制（仅在中断代码可能访问临界区时需要）；</li>
+<li>抢占控制（仅存在于可抢占内核中需要）；</li>
+<li>自旋锁标志控制（仅 SMP 系统需要）。</li>
+</ul>
+<p>中断控制是按代码访问临界区的不同而在编程时选用不同的变体，有些 API 中有，有些没有。而抢占控制和自旋锁标志控制依据内核配置（是否支持内核抢占）和硬件平台（是否为 SMP）的不同而在编译时确定，如果不需要，相应的控制代码就编译为空函数。对于非抢占式内核，由自旋锁所保护的每个临界区都有禁止内核抢占的 API，但是为空操作。由于 UP 系统不存在物理上的并行，所以可以阉割掉自旋的部分，剩下抢占和中断操作部分即可。</p>
+<p>有些人会以为自旋锁的自旋检测可以用 for 实现，这种想法 “Too young, too simple, sometimes naive”！你可以在理论上用 C 去解释，但是如果用 for，起码会有如下两个问题：</p>
+<ol>
+<li>你如何保证在 SMP 下其他处理器不会同时访问同一个的标志呢？（也就是标志的独占访问）</li>
+<li>必须保证每个处理器都不会去读取高速缓存，而是真正内存中的标志（可以实现，编程上可以用 volatile）。</li>
+</ol>
+<p>要根本解决这个问题，需要在芯片底层实现物理上的内存地址独占访问，并且在实现上使用特殊的汇编指令访问。以 ARM 为例，从存在 SMP 的 ARM 构架指令集开始（V6、V7），采用 <code>LDREX</code> 和 <code>STREX</code> 指令实现真正的自旋等待。</p>
+<h4 id="2-2-2-自旋锁变体的使用规则"><a href="#2-2-2-自旋锁变体的使用规则" class="headerlink" title="2.2.2 自旋锁变体的使用规则"></a>2.2.2 自旋锁变体的使用规则</h4><p>不论是抢占式 UP、非抢占式 UP 还是 SMP 系统，只要在某类中断代码可能访问临界区，就需要控制中断，保证操作的原子性。所以这个和模块代码中临界区的访问还有关系：是否可能在中断中操作临界区，只有程序员才知道。所以自旋锁 API 中有针对不同中断类型的自旋锁变体。</p>
+<p>不会在任何中断例程中操作临界区：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_lock</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_unlock</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>如果在软件中断中操作临界区：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_lock_bh</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_unlock_bh</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p><code>bh</code> 代表 bottom half，也就是中断中的底半部，因内核中断的底半部一般通过软件中断（tasklet 等）来处理而得名。</p>
+<p>如果在硬件中断中操作临界区：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_lock_irq</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_unlock_irq</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>如果在控制硬件中断的时候需要同时保存中断状态：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token function">spin_lock_irqsave</span><span class="token punctuation">(</span>lock<span class="token punctuation">,</span> flags<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">static</span> <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">spin_unlock_irqrestore</span><span class="token punctuation">(</span>spinlock_t <span class="token operator">*</span>lock<span class="token punctuation">,</span> <span class="token keyword">unsigned</span> <span class="token keyword">long</span> flags<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>这些情况描述似乎有点简单。下面这份使用规则总结得经典、透彻，非常详细，我稍作修改，转录如下：</p>
+<p>获得自旋锁和释放自旋锁有好几个版本，因此让读者知道在什么样的情况下使用什么版本的获得和释放锁的宏是非常必要的。</p>
+<p>如果被保护的共享资源只在进程上下文访问和软中断（包括 tasklet、timer）上下文访问，那么当在进程上下文访问共享资源时，可能被软中断打断，从而可能进入软中断上下文来对被保护的共享资源访问，因此对于这种情况，对共享资源的访问必须使用 <code>spin_lock_bh</code> 和 <code>spin_unlock_bh</code> 来保护。当然使用 <code>spin_lock_irq</code> 和 <code>spin_unlock_irq</code> 以及 <code>spin_lock_irqsave</code> 和 <code>spin_unlock_irqrestore</code> 也可以，它们禁用了本地硬中断，而禁用硬中断隐式地也禁用了软中断。但是使用 <code>spin_lock_bh</code> 和 <code>spin_unlock_bh</code> 是最恰当的，它比其他两个快。</p>
+<p>如果被保护的共享资源只在两个或多个 tasklet 或 timer 上下文访问，那么对共享资源的访问仅需要用 <code>spin_lock</code> 和 <code>spin_unlock</code> 来保护，不必使用 <code>_bh</code> 版本，因为当 tasklet 或 timer 运行时，不可能有其他 tasklet 或 timer 在当前 CPU 上运行。</p>
+<p>如果被保护的共享资源只在一个 tasklet 或 timer 上下文访问，那么不需要任何自旋锁保护，因为同一个 tasklet 或 timer 只能在一个 CPU 上运行，即使是在 SMP 环境下也是如此。实际上 tasklet 在调用 <code>tasklet_schedule</code> 标记其需要被调度时已经把该 tasklet 绑定到当前 CPU，因此同一个 tasklet 决不可能同时在其他 CPU 上运行。timer 也是在其被使用 <code>add_timer</code> 添加到 timer 队列中时已经被绑定到当前 CPU，所以同一个 timer 绝不可能运行在其他 CPU 上。当然同一个 tasklet 有两个实例同时运行在同一个 CPU 就更不可能了。</p>
+<p>如果被保护的共享资源只在一个软中断（tasklet 和 timer 除外）上下文访问，那么这个共享资源需要用 <code>spin_lock</code> 和 <code>spin_unlock</code> 来保护，因为同样的软中断可以同时在不同的 CPU 上运行。</p>
+<p>如果被保护的共享资源在两个或多个软中断上下文访问，那么这个共享资源当然更需要用 <code>spin_lock</code> 和 <code>spin_unlock</code> 来保护，不同的软中断能够同时在不同的 CPU 上运行。</p>
+<p>如果被保护的共享资源在软中断（包括 tasklet 和 timer）或进程上下文和硬中断上下文访问，那么在软中断或进程上下文访问期间，可能被硬中断打断，从而进入硬中断上下文对共享资源进行访问，因此，在进程或软中断上下文需要使用 <code>spin_lock_irq</code> 和 <code>spin_unlock_irq</code> 来保护对共享资源的访问。</p>
+<p>而在中断处理句柄中使用什么版本，需依情况而定。如果只有一个中断处理句柄访问该共享资源，那么在中断处理句柄中仅需要 <code>spin_lock</code> 和 <code>spin_unlock</code> 来保护对共享资源的访问就可以了，因为在执行中断处理句柄期间，不可能被同一 CPU 上的软中断或进程打断。</p>
+<p>但是如果有不同的中断处理句柄访问该共享资源，那么需要在中断处理句柄中使用 <code>spin_lock_irq</code> 和 <code>spin_unlock_irq</code> 来保护对共享资源的访问。</p>
+<p>在使用 <code>spin_lock_irq</code> 和 <code>spin_unlock_irq</code> 的情况下，完全可以用 <code>spin_lock_irqsave</code> 和 <code>spin_unlock_irqrestore</code> 取代，那具体应该使用哪一个也需要依情况而定。如果可以确信在对共享资源访问前中断是使能的，那么使用 <code>spin_lock_irq</code> 更好一些，因为它比 <code>spin_lock_irqsave</code> 要快一些；但是如果你不能确定中断是否使能，那么使用 <code>spin_lock_irqsave</code> 和 <code>spin_unlock_irqrestore</code> 更好，因为它将恢复访问共享资源前的中断标志，而不是直接使能中断。</p>
+<p>当然，有些情况下需要在访问共享资源时必须中断失效，而访问完后必须中断使能，这样的情形使用 <code>spin_lock_irq</code> 和 <code>spin_unlock_irq</code> 最好。</p>
+<p><code>spin_lock</code> 用于阻止在不同 CPU 上的执行单元对共享资源的同时访问，以及不同进程上下文互相抢占导致的对共享资源的非同步访问；而中断失效和软中断失效却是为了阻止在同一 CPU 上软中断或中断对共享资源的非同步访问。</p>
+<h4 id="2-2-3-自旋锁使用及注意事项"><a href="#2-2-3-自旋锁使用及注意事项" class="headerlink" title="2.2.3 自旋锁使用及注意事项"></a>2.2.3 自旋锁使用及注意事项</h4><p>自旋锁使用如下：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token comment" spellcheck="true">// 1.分配自旋锁</span>
+spinlock_t lock<span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 2.初始化自旋锁</span>
+<span class="token function">spin_lock_init</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 3.访问临界区之前获取锁：</span>
+<span class="token function">spin_lock</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 获取自旋锁，立即返回，如果没有获取到锁，将进行忙等待</span>
+<span class="token comment" spellcheck="true">// 或者</span>
+<span class="token function">spin_trylock</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 尝试获取锁，成功返回 true，否则返回 false，所以一定要对返回值进行判断！</span>
+
+<span class="token comment" spellcheck="true">// 4.访问临界区</span>
+
+<span class="token comment" spellcheck="true">// 5.释放自旋锁</span>
+<span class="token function">spin_unlock</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>自旋锁的注意事项：</p>
+<ol>
+<li>自旋锁使 CPU 处于忙等状态，因此临界区执行时间应该尽量短；</li>
+<li>自旋锁是不可重入的；</li>
+<li>自旋锁保护的临界区不应该有睡眠操作。</li>
+</ol>
+<p>对于开中断的自旋锁来说，睡眠操作可能发生如下两种情况：</p>
+<ul>
+<li><strong>死锁</strong>：任务 A 获得自旋锁之后睡眠，接着又发生了中断，而中断处理程序内部又打算获取同一个自旋锁，则此时会发生自死锁——自旋锁是不可重入的。</li>
+<li><strong>CPU 浪费</strong>：倘若中断处理程序内部没有获取同一个自旋锁的操作，则理论上可以产生调度。假设进程 B 打算获取 CPU 的控制权，但由于此时是关抢占的（因为进程 A 还没有解自旋锁，此时依旧处于自旋锁的临界区中），导致进程 B 无法运行。也就是说 CPU 将无法运行任何程序，一直处于无事可做的状态，造成 CPU 的浪费。</li>
+</ul>
+<p>对于顺带关中断的自旋锁来说，显而易见在临界区内是不能睡眠的。因为唤醒一个睡眠的进程依赖于调度器，而调度器是通过时钟中断来判断何时唤醒进程的，倘若在关闭中断的时候进程睡眠，则调度器将再也无法收到时钟中断（因为开中断的操作也是由该进程控制的），从而永远都无法唤醒睡眠的进程。也就是说该进程将处于睡死状态。</p>
+<p>简单来说，自旋锁的初衷就是：在短期间内进行轻量级的锁定。一个被争用的自旋锁使得请求它的线程在等待锁重新可用的期间进行自旋（特别浪费处理器时间），所以自旋锁不应该被持有时间过长。如果需要长时间锁定的话，最好使用信号量。</p>
+<h3 id="2-3-信号量"><a href="#2-3-信号量" class="headerlink" title="2.3 信号量"></a>2.3 信号量</h3><p>信号量是用来协调不同进程间的数据对象的，而最主要的应用是共享内存方式的进程间通信。本质上，信号量是一个计数器，它用来记录对某个资源（如共享内存）的存取状况。一般说来，为了获得共享资源，进程需要执行下列操作：</p>
+<ol>
+<li>测试控制该资源的信号量；</li>
+<li>若此信号量的值为正，则允许进行使用该资源，进程将信号量减 1；</li>
+<li>若此信号量为 0，则该资源目前不可用，进程进入睡眠状态，直至信号量值大于 0，进程被唤醒，转入步骤（1）；</li>
+<li>当进程不再使用一个信号量控制的资源时，信号量值加 1。如果此时有进程正在睡眠等待此信号量，则唤醒此进程。</li>
+</ol>
+<p>维护信号量状态的是 Linux 内核操作系统而不是用户进程。我们可以从头文件 <code>/usr/src/linux/include/linux/sem.h</code> 中看到内核用来维护信号量状态的各个结构的定义。信号量是一个数据集合，用户可以单独使用这一集合的每个元素。要调用的第一个函数是 <code>semget</code>，用以获得一个信号量 ID。Linux 2.6.26 下定义的信号量结构体：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">struct</span> semaphore <span class="token punctuation">{</span>
+    spinlock_t lock<span class="token punctuation">;</span>
+    <span class="token keyword">unsigned</span> <span class="token keyword">int</span> count<span class="token punctuation">;</span>
+    <span class="token keyword">struct</span> list_head wait_list<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>从以上信号量的定义中，可以看到信号量底层使用到了 spin lock 的锁定机制，这个 spinlock 主要用来确保对 count 成员的原子性的操作（<code>count--</code>）和测试（<code>count &gt; 0</code>）。</p>
+<h4 id="2-3-1-信号量的-P-操作"><a href="#2-3-1-信号量的-P-操作" class="headerlink" title="2.3.1 信号量的 P 操作"></a>2.3.1 信号量的 P 操作</h4><pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">void</span> <span class="token function">down</span><span class="token punctuation">(</span><span class="token keyword">struct</span> semaphore <span class="token operator">*</span>sem<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">int</span> <span class="token function">down_interruptible</span><span class="token punctuation">(</span><span class="token keyword">struct</span> semaphore <span class="token operator">*</span>sem<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">int</span> <span class="token function">down_trylock</span><span class="token punctuation">(</span><span class="token keyword">struct</span> semaphore <span class="token operator">*</span>sem<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>函数 1 表示当信号量申请不到时进程会休眠；对于函数 2 来说，它表示如果当进程因申请不到信号量而进入睡眠后，能被信号打断，这里所说的信号是指进程间通信的信号，比如我们的 Ctrl+C，但这时候这个函数的返回值不为 0。</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">int</span> <span class="token function">down_interruptible</span><span class="token punctuation">(</span><span class="token keyword">struct</span> semaphore <span class="token operator">*</span>sem<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">unsigned</span> <span class="token keyword">long</span> flags<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> result <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token function">spin_lock_irqsave</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sem<span class="token operator">-></span>lock<span class="token punctuation">,</span> flags<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">likely</span><span class="token punctuation">(</span>sem<span class="token operator">-></span>count <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        sem<span class="token operator">-></span>count<span class="token operator">--</span><span class="token punctuation">;</span>
+    <span class="token keyword">else</span>
+        result <span class="token operator">=</span> <span class="token function">__down_interruptible</span><span class="token punctuation">(</span>sem<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">spin_unlock_irqrestore</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sem<span class="token operator">-></span>lock<span class="token punctuation">,</span> flags<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> result<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>对此函数的理解：在保证原子操作的前提下，先测试 count 是否大于 0，如果是，说明可以获得信号量，这种情况下需要先将 <code>count--</code>，以确保其他进程不能同时获得该信号量，然后函数返回，其调用者开始进入临界区。如果没有获得信号量，当前进程利用 <code>struct semaphore</code> 中 <code>wait_list</code> 加入等待队列，开始睡眠。</p>
+<p>对于需要休眠的情况，在 <code>__down_interruptible()</code> 函数中，会构造一个 <code>struct semaphore_waiter</code> 类型的变量（<code>struct semaphore_waiter</code> 定义如下）：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">struct</span> semaphore_waiter <span class="token punctuation">{</span>
+    <span class="token keyword">struct</span> list_head list<span class="token punctuation">;</span>
+    <span class="token keyword">struct</span> task_struct <span class="token operator">*</span>task<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> up<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>将当前进程赋给 <code>task</code>，并利用其 <code>list</code> 成员将该变量的节点加入到以 <code>sem</code> 中的 <code>wait_list</code> 为头部的一个列表中。假设有多个进程在 <code>sem</code> 上调用 <code>down_interruptible</code>，则这些进程会按次序挂到 <code>sem</code> 的 <code>wait_list</code> 上，形成一个先进先出的等待队列。</p>
+<blockquote>
+<p><strong>注</strong>：将一个进程阻塞，一般的经过是先把进程放到等待队列中，接着改变进程的状态，比如设为 <code>TASK_INTERRUPTIBLE</code>，然后调用调度函数 <code>schedule()</code>，后者将会把当前进程从 CPU 的运行队列中摘下。</p>
+</blockquote>
+<p>函数 3 试图去获得一个信号量，如果没有获得，函数立刻返回非 0 值，而不会让当前进程进入睡眠状态。</p>
+<h4 id="2-3-2-信号量的-V-操作"><a href="#2-3-2-信号量的-V-操作" class="headerlink" title="2.3.2 信号量的 V 操作"></a>2.3.2 信号量的 V 操作</h4><p><code>void up(struct semaphore *sem);</code></p>
+<p>原型如下：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">void</span> <span class="token function">up</span><span class="token punctuation">(</span><span class="token keyword">struct</span> semaphore <span class="token operator">*</span>sem<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">unsigned</span> <span class="token keyword">long</span> flags<span class="token punctuation">;</span>
+
+    <span class="token function">spin_lock_irqsave</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sem<span class="token operator">-></span>lock<span class="token punctuation">,</span> flags<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">likely</span><span class="token punctuation">(</span><span class="token function">list_empty</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sem<span class="token operator">-></span>wait_list<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        sem<span class="token operator">-></span>count<span class="token operator">++</span><span class="token punctuation">;</span>
+    <span class="token keyword">else</span>
+        <span class="token function">__up</span><span class="token punctuation">(</span>sem<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">spin_unlock_irqrestore</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sem<span class="token operator">-></span>lock<span class="token punctuation">,</span> flags<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>如果没有其他线程等待在目前即将释放的信号量上，那么只需将 <code>count++</code> 即可；如果有其他线程正因为等待该信号量而睡眠，那么调用 <code>__up</code>。</p>
+<p><code>__up</code> 的定义：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">static</span> noinline <span class="token keyword">void</span> __sched <span class="token function">__up</span><span class="token punctuation">(</span><span class="token keyword">struct</span> semaphore <span class="token operator">*</span>sem<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">struct</span> semaphore_waiter <span class="token operator">*</span>waiter <span class="token operator">=</span> <span class="token function">list_first_entry</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sem<span class="token operator">-></span>wait_list<span class="token punctuation">,</span>
+                        <span class="token keyword">struct</span> semaphore_waiter<span class="token punctuation">,</span> list<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">list_del</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>waiter<span class="token operator">-></span>list<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    waiter<span class="token operator">-></span>up <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token function">wake_up_process</span><span class="token punctuation">(</span>waiter<span class="token operator">-></span>task<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这个函数首先获得以 <code>sem</code> 的 <code>wait_list</code> 为头部的链表的第一个有效节点，然后从链表中将其删除，最后唤醒该节点上睡眠的进程。</p>
+<p>由此可见，对于 <code>sem</code> 上的每次 <code>down_interruptible</code> 调用，都会在 <code>sem</code> 的 <code>wait_list</code> 链表尾部加入一个新的节点；对于 <code>sem</code> 上的每次 <code>up</code> 调用，都会删除掉 <code>wait_list</code> 链表中的第一个有效节点，并唤醒睡眠在该节点上的进程。</p>
+<h4 id="2-3-3-信号量的使用"><a href="#2-3-3-信号量的使用" class="headerlink" title="2.3.3 信号量的使用"></a>2.3.3 信号量的使用</h4><pre class="line-numbers language-c"><code class="language-c"><span class="token comment" spellcheck="true">// 1.分配信号量对象</span>
+<span class="token keyword">struct</span> semaphore sema<span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 2.初始化为互斥信号量</span>
+<span class="token function">init_MUTEX</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sema<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 或者：</span>
+<span class="token function">DECLARE_MUTEX</span><span class="token punctuation">(</span>sema<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 3.访问临界区之前获取信号量</span>
+<span class="token function">down</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sema<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 如果获取到信号量，立即返回</span>
+<span class="token comment" spellcheck="true">// 如果信号量不可用，进程将在此休眠，并且休眠的状态是【不可中断的休眠状态 TASK_UNINTERRUPTIBLE】！</span>
+<span class="token comment" spellcheck="true">// 或者</span>
+<span class="token function">down_interruptible</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sema<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 如果信号量不可用，进程将进入【可中断的休眠状态 TASK_INTERRUPTIBLE】，</span>
+<span class="token comment" spellcheck="true">// 如果返回 0 表示正常获取到信号量，如果返回非 0，表示接收到了信号</span>
+<span class="token function">down_trylock</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sema<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 尝试获取信号量，如果信号量不可用，返回非 0，如果信号量可用，返回 0；</span>
+<span class="token comment" spellcheck="true">// 不会引起休眠，可以在中断上下文使用。返回值也要做判断！</span>
+
+<span class="token comment" spellcheck="true">// 4.访问临界区：临界区可以休眠</span>
+
+<span class="token comment" spellcheck="true">// 5.释放信号量</span>
+<span class="token function">up</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sema<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 不仅仅是释放信号量，还会唤醒休眠的进程，让这个进程去获取信号量来访问临界区</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="2-4-互斥量"><a href="#2-4-互斥量" class="headerlink" title="2.4 互斥量"></a>2.4 互斥量</h3><p>互斥体实现了「互相排斥」（mutual exclusion）同步的简单形式（所以名为互斥体 mutex）。互斥体禁止多个线程同时进入受保护的代码「临界区」（critical section），因此，在任意时刻，只有一个线程被允许进入这样的代码保护区。任何线程在进入临界区之前，必须获取（acquire）与此区域相关联的互斥体的所有权。如果已有另一线程拥有了临界区的互斥体，其他线程就不能再进入其中，这些线程必须等待，直到当前的属主线程释放（release）该互斥体。</p>
+<p>Linux 2.6.26 中 mutex 的定义：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">struct</span> mutex <span class="token punctuation">{</span>
+    <span class="token comment" spellcheck="true">/* 1: unlocked, 0: locked, negative: locked, possible waiters */</span>
+    atomic_t                  count<span class="token punctuation">;</span>
+    spinlock_t                wait_lock<span class="token punctuation">;</span>
+    <span class="token keyword">struct</span> list_head          wait_list<span class="token punctuation">;</span>
+<span class="token macro property">#<span class="token directive keyword">ifdef</span> CONFIG_DEBUG_MUTEXES</span>
+    <span class="token keyword">struct</span> thread_info        <span class="token operator">*</span>owner<span class="token punctuation">;</span>
+    <span class="token keyword">const</span> <span class="token keyword">char</span>                <span class="token operator">*</span>name<span class="token punctuation">;</span>
+    <span class="token keyword">void</span>                      <span class="token operator">*</span>magic<span class="token punctuation">;</span>
+<span class="token macro property">#<span class="token directive keyword">endif</span></span>
+<span class="token macro property">#<span class="token directive keyword">ifdef</span> CONFIG_DEBUG_LOCK_ALLOC</span>
+    <span class="token keyword">struct</span> lockdep_map        dep_map<span class="token punctuation">;</span>
+<span class="token macro property">#<span class="token directive keyword">endif</span></span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>对比前面的 <code>struct semaphore</code>，<code>struct mutex</code> 除了增加了几个作为 debug 用途的成员变量外，和 semaphore 几乎长得一样。但是 mutex 的引入主要是为了提供互斥机制，以避免多个进程同时在一个临界区中运行。</p>
+<p>如果静态声明一个 count=1 的 semaphore 变量，可以使用 <code>DECLARE_MUTEX(name)</code>。<code>DECLARE_MUTEX(name)</code> 实际上是定义一个 semaphore，所以它的使用应该对应信号量的 P、V 函数。</p>
+<p>如果要定义一个静态 mutex 型变量，应该使用 <code>DEFINE_MUTEX</code>。</p>
+<p>如果在程序运行期要初始化一个 mutex 变量，可以使用 <code>mutex_init(mutex)</code>。<code>mutex_init</code> 是个宏，在该宏定义的内部，会调用 <code>__mutex_init</code> 函数。</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token macro property">#<span class="token directive keyword">define</span> mutex_init(mutex) \
+do {                                                    \
+    static struct lock_class_key __key;                 \
+                                                        \
+    __mutex_init((mutex), #mutex, &amp;__key);              \
+} while (0)</span>
+
+<span class="token keyword">void</span> <span class="token function">__mutex_init</span><span class="token punctuation">(</span><span class="token keyword">struct</span> mutex <span class="token operator">*</span>lock<span class="token punctuation">,</span> <span class="token keyword">const</span> <span class="token keyword">char</span> <span class="token operator">*</span>name<span class="token punctuation">,</span> <span class="token keyword">struct</span> lock_class_key <span class="token operator">*</span>key<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">atomic_set</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token operator">-></span>count<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">spin_lock_init</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token operator">-></span>wait_lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">INIT_LIST_HEAD</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>lock<span class="token operator">-></span>wait_list<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">debug_mutex_init</span><span class="token punctuation">(</span>lock<span class="token punctuation">,</span> name<span class="token punctuation">,</span> key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>从 <code>__mutex_init</code> 的定义可以看出，在使用 <code>mutex_init</code> 宏来初始化一个 mutex 变量时，应该使用 mutex 的指针型。</p>
+<p>mutex 上的 P、V 操作：<code>void mutex_lock(struct mutex *lock)</code> 和 <code>void __sched mutex_unlock(struct mutex *lock)</code>。</p>
+<p>从原理上讲，mutex 实际上是 count=1 情况下的 semaphore，所以其 PV 操作应该和 semaphore 是一样的。但是在实际的 Linux 代码上，出于性能优化的角度，并非只是单纯的重用 <code>down_interruptible</code> 和 <code>up</code> 的代码。以 ARM 平台的 <code>mutex_lock</code> 为例，实际上是将 <code>mutex_lock</code> 分成两部分实现：fast path 和 slow path。主要是基于这样一个事实：在绝大多数情况下，试图获得互斥体的代码总是可以成功获得。所以 Linux 的代码针对这一事实，用 ARM V6 上的 <code>LDREX</code> 和 <code>STREX</code> 指令来实现 fast path，以期获得最佳的执行性能。</p>
+<p>mutex 底层支持：</p>
+<ul>
+<li><p><strong>Linux</strong>：底层的 pthread mutex 采用 <code>futex(2)</code>（fast userspace mutex）实现，不必每次加锁、解锁都陷入系统调用（从用户态切换到内核态）。</p>
+<p><code>futex(2)</code>：快速用户态互斥锁（fast userspace mutex）。在非竞态（或非锁争用，表示申请即能立即拿到锁而不用等待）的情况下，futex 操作完全在用户态下进行；内核态只负责处理竞态（或锁争用，表示申请了但有其它线程提前拿到了锁，需要等待锁被释放后才能拿到）下的操作（调用相应的系统调用来仲裁）。futex 有两个主要的函数：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token function">futex_wait</span><span class="token punctuation">(</span>addr<span class="token punctuation">,</span> val<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 检查 *addr == val？若相等，则将当前线程放入等待队列 addr 中睡眠</span>
+                        <span class="token comment" spellcheck="true">//（陷入内核态等待唤醒）；否则调用失败并返回错误（依旧处于用户态）</span>
+<span class="token function">futex_wake</span><span class="token punctuation">(</span>addr<span class="token punctuation">,</span> val<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 唤醒 val 个处于等待队列 addr 中的线程（从内核态回到用户态）</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>因此采用 <code>futex(2)</code> 的互斥锁不必每次加锁解锁都从用户态切换到内核态，效率较高。</p>
+</li>
+<li><p><strong>Windows</strong>：底层的 <code>CRITICAL_SECTION</code> 嵌入了一小段自旋锁，如果不能立即拿到锁，它先会自旋一小段时间，如果还拿不到，才挂起当前线程。</p>
+</li>
+</ul>
+<h4 id="2-4-1-互斥量的使用"><a href="#2-4-1-互斥量的使用" class="headerlink" title="2.4.1 互斥量的使用"></a>2.4.1 互斥量的使用</h4><p>pthread mutex 接口函数：</p>
+<pre class="line-numbers language-c"><code class="language-c"><span class="token keyword">int</span> <span class="token function">pthread_mutex_init</span><span class="token punctuation">(</span>pthread_mutex_t <span class="token operator">*</span>mutex<span class="token punctuation">,</span> <span class="token keyword">const</span> pthread_mutexattr_t <span class="token operator">*</span>mutexattr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">int</span> <span class="token function">pthread_mutex_lock</span><span class="token punctuation">(</span>pthread_mutex_t <span class="token operator">*</span>mutex<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">int</span> <span class="token function">pthread_mutex_unlock</span><span class="token punctuation">(</span>pthread_mutex_t <span class="token operator">*</span>mutex<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">int</span> <span class="token function">pthread_mutex_destroy</span><span class="token punctuation">(</span>pthread_mutex_t <span class="token operator">*</span>mutex<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="3-各种锁的区别"><a href="#3-各种锁的区别" class="headerlink" title="3. 各种锁的区别"></a>3. 各种锁的区别</h2><h3 id="3-1-信号量-互斥体和自旋锁的区别"><a href="#3-1-信号量-互斥体和自旋锁的区别" class="headerlink" title="3.1 信号量/互斥体和自旋锁的区别"></a>3.1 信号量/互斥体和自旋锁的区别</h3><p>信号量/互斥体允许进程睡眠，属于睡眠锁；自旋锁则不允许调用者睡眠，而是让其循环等待。所以有以下区别：</p>
+<ol>
+<li>信号量和读写信号量适合于保持时间较长的情况，它们会导致调用者睡眠；而自旋锁适合于保持时间非常短的情况。</li>
+<li>自旋锁可以用于中断上下文，但不能在持锁期间睡眠（否则可能引起死锁）；而信号量因为可能引起睡眠，不允许使用在中断中，只可以用于进程上下文。</li>
+<li>自旋锁保持期间是抢占失效的，自旋锁被持有时，内核不能被抢占；而信号量和读写信号量保持期间是可以被抢占的。</li>
+</ol>
+<p>另外需要注意的是：</p>
+<ol>
+<li>信号量锁保护的临界区可包含可能引起阻塞的代码，而自旋锁则绝对要避免用来保护包含这样代码的临界区。因为阻塞意味着要进行进程的切换，如果进程被切换出去后，另一进程企图获取本自旋锁，死锁就会发生。</li>
+<li>在你占用信号量的同时不能占用自旋锁，因为在你等待信号量时可能会睡眠，而在持有自旋锁时是不允许睡眠的。</li>
+</ol>
+<h3 id="3-2-信号量和互斥体之间的区别"><a href="#3-2-信号量和互斥体之间的区别" class="headerlink" title="3.2 信号量和互斥体之间的区别"></a>3.2 信号量和互斥体之间的区别</h3><p>概念上的区别：</p>
+<ul>
+<li><strong>信号量</strong>：是进程间（线程间）同步用的，一个进程（线程）完成了某一个动作就通过信号量告诉别的进程（线程），别的进程（线程）再进行某些动作。有二值和多值信号量之分。</li>
+<li><strong>互斥锁</strong>：是线程间互斥用的，一个线程占用了某一个共享资源，那么别的线程就无法访问，直到这个线程离开，其他的线程才可以使用这个共享资源。可以把互斥锁看成二值信号量。</li>
+</ul>
+<p>上锁时：</p>
+<ul>
+<li><strong>信号量</strong>：只要信号量的 value 大于 0，其他线程就可以 <code>sem_wait</code> 成功，成功后信号量的 value 减一；若 value 值不大于 0，则 <code>sem_wait</code> 阻塞，直到 <code>sem_post</code> 释放后 value 值加一。</li>
+<li><strong>互斥锁</strong>：只要被锁住，其他任何线程都不可以访问被保护的资源；如果没有被锁住，则获得资源成功，否则进行阻塞等待资源可用。</li>
+</ul>
+<p>使用场所：信号量主要适用于进程间通信，当然，也可用于线程间通信；而互斥锁只能用于线程间通信。</p>
+<h2 id="4-结语"><a href="#4-结语" class="headerlink" title="4. 结语"></a>4. 结语</h2><p>本文尽力从底层 CPU 架构开始解析竞态的产生，以及原子操作和各种锁的上层实现及应用。但由于涉及内容较多，未能一一详尽阐述，其中或有谬误之处，以此作为对锁机制进行的一个较为透彻的分析总结。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/09/19/duo-jin-cheng-duo-xian-cheng-10-bao-hu-xian-cheng-jian-de-gong-xiang-shu-ju/">多进程多线程系列（十一）：保护线程间的共享数据</a></li>
+<li><a href="/2022/07/31/duo-jin-cheng-duo-xian-cheng-xi-lie-dao-du/">多进程多线程系列导读</a></li>
+<li>下一篇：<a href="/2022/09/29/duo-jin-cheng-duo-xian-cheng-12-huan-xing-xian-cheng-shi-fou-yao-chi-you-suo/">多进程多线程系列（十三）：唤醒线程时是否要持有锁</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《多进程多线程系列（十二）：善用锁机制·锁竞争优化》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/09/24/duo-jin-cheng-duo-xian-cheng-11-shan-yong-suo-ji-zhi-zhi-suo-jing-zheng/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/09/26/vim-xi-lie-dao-du/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/27.jpg" class="responsive-img" alt="Vim 系列导读">
+                        
+                        <span class="card-title">Vim 系列导读</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            Vim 的学习曲线陡峭是出了名的，但一旦入门，它就是最能「长在手上」的编辑器。这个系列从练级攻略开始，逐步掌握命令、插件与配置技巧，最终把 Vim 拼装成一台趁手的 IDE。
+第一部分：入门与技巧（一～六）
+Vim 练级攻略：从入门生存到高
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-26
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Vim/" target="_blank">
+                        <span class="chip bg-color">Vim</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/09/20/gpu-09-cuda-zhi-bei-cpp-yu-yan-tuo-zhan/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展">
+                        
+                        <span class="card-title">GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            这是 CUDA 指北系列的第五章，介绍 CUDA 对 C++ 的语言扩展：函数执行空间指定符、变量内存空间指定符、内建向量类型、内建变量，以及内存屏障函数与同步函数。
+首先明确几个概念。
+函数执行空间指定符（Function Executi
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-20
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/GPU/" class="post-category" target="_blank">
+                                    GPU
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/GPU/" target="_blank">
+                        <span class="chip bg-color">GPU</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

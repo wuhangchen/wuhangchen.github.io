@@ -1,0 +1,1117 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="多进程多线程系列（二十四）：多图详解 CPU Cache, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="今天探究的主题是 cache。我们围绕几个问题展开：为什么需要 cache？如何判断一个数据在 cache 中是否命中？cache 的种类有哪些，区别又是什么？
+为什么需要 cache memory在思考 cache 是什么之前，我们首先来">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>多进程多线程系列（二十四）：多图详解 CPU Cache | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20261006.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        多进程多线程系列（二十四）：多图详解 CPU Cache
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E6%A0%BC%E6%B4%9B%E6%96%AF%E7%89%B9%E9%83%A1%E8%B0%9C%E6%9E%97&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 覆满苔藓的岩石，英国格洛斯特郡谜林，迪恩森林，格洛斯特郡，英格兰 (© Fulcanelli_AOS/Getty Images)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                            多进程多线程
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-11-28
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>今天探究的主题是 cache。我们围绕几个问题展开：为什么需要 cache？如何判断一个数据在 cache 中是否命中？cache 的种类有哪些，区别又是什么？</p>
+<h2 id="为什么需要-cache-memory"><a href="#为什么需要-cache-memory" class="headerlink" title="为什么需要 cache memory"></a>为什么需要 cache memory</h2><p>在思考 cache 是什么之前，我们首先来思考第一个问题：我们的程序是如何运行起来的？我们应该知道，程序是运行在 RAM 之中，RAM 就是我们常说的 DDR（例如 DDR3、DDR4 等），我们称之为 main memory（主存）。当我们需要运行一个进程的时候，首先会从 Flash 设备（例如 eMMC、UFS 等）中将可执行程序 load 到 main memory 中，然后开始执行。在 CPU 内部存在一堆的通用寄存器（register）。如果 CPU 需要将一个变量（假设地址是 A）加 1，一般分为以下 3 个步骤：</p>
+<ol>
+<li>CPU 从主存地址 A 处读取数据，放入通用寄存器；</li>
+<li>在寄存器中完成加 1 运算；</li>
+<li>将寄存器中的结果写回主存地址 A。</li>
+</ol>
+<p>现实情况是，CPU 通用寄存器的速度和主存之间存在着太大的差异，两者之间的速度大致是如下关系：CPU register 的速度一般小于 1ns，主存的速度一般是 65ns 左右，速度差异近百倍。因此，上面举例的 3 个步骤中，步骤 1 和步骤 3 实际上速度很慢。当 CPU 试图对主存进行 load/store 操作时，由于主存的速度限制，CPU 不得不等待这漫长的 65ns 时间。如果我们可以提升主存的速度，那么系统将会获得很大的性能提升。</p>
+<p>如今的 DDR 存储设备动不动就是几个 GB，容量很大。如果我们采用更快的材料制作速度更快的主存，并且拥有几乎差不多的容量，其成本将会大幅度上升。我们试图提升主存的速度和容量，又期望其成本很低，这就有点难为人了。因此，我们有一种折中的方法：制作一块速度极快但是容量极小的存储设备，那么其成本也不会太高。这块存储设备我们称之为 cache memory。在硬件上，我们将 cache 放置在 CPU 和主存之间，作为主存数据的缓存。当 CPU 试图从主存中 load/store 数据的时候，CPU 会首先从 cache 中查找对应地址的数据是否已缓存在 cache 中：如果数据已缓存在 cache 中，就直接从 cache 中拿到数据并返回给 CPU。</p>
+<p>当存在 cache 的时候，上面例子中程序运行的流程就变成了：CPU 和主存之间的直接数据传输，转变成 CPU 和 cache 之间的直接数据传输，由 cache 负责和主存之间的数据传输。</p>
+<h2 id="多级-cache-memory"><a href="#多级-cache-memory" class="headerlink" title="多级 cache memory"></a>多级 cache memory</h2><p>cache 的速度在一定程度上同样影响着系统的性能。一般情况下，cache 的速度可以达到 1ns，几乎可以和 CPU 寄存器速度媲美。但是，这就满足人们对性能的追求了吗？并没有。当 cache 中没有缓存我们想要的数据时，依然需要漫长的等待从主存中 load 数据。为了进一步提升性能，引入多级 cache。前面提到的 cache，称之为 L1 cache（第一级 cache）。我们在 L1 cache 后面连接 L2 cache，在 L2 cache 和主存之间连接 L3 cache。等级越高，速度越慢，容量越大，但是速度相比较主存而言依然很快。</p>
+<p>经过 3 级 cache 的缓冲，各级 cache 和主存之间的速度差距也逐级减小。在一个真实的系统上，各级 cache 之间硬件上是如何关联的呢？我们看下 Cortex-A53 架构上各级 cache 之间的硬件抽象框图：在 Cortex-A53 架构上，L1 cache 分为单独的 instruction cache（<code>ICache</code>）和 data cache（<code>DCache</code>）。L1 cache 是 CPU 私有的，每个 CPU 都有一个 L1 cache。一个 cluster 内的所有 CPU 共享一个 L2 cache，L2 cache 不区分指令和数据，都可以缓存。所有 cluster 之间共享 L3 cache，L3 cache 通过总线和主存相连。</p>
+<h2 id="多级-cache-之间的配合工作"><a href="#多级-cache-之间的配合工作" class="headerlink" title="多级 cache 之间的配合工作"></a>多级 cache 之间的配合工作</h2><p>首先引入两个名词概念：命中和缺失。CPU 要访问的数据在 cache 中有缓存，称为「命中」（<code>hit</code>），反之则称为「缺失」（<code>miss</code>）。多级 cache 之间是如何配合工作的呢？我们假设现在考虑的系统只有两级 cache。</p>
+<p>当 CPU 试图从某地址 load 数据时，首先从 L1 cache 中查询是否命中，如果命中则把数据返回给 CPU。如果 L1 cache 缺失，则继续从 L2 cache 中查找。当 L2 cache 命中时，数据会返回给 L1 cache 以及 CPU。如果 L2 cache 也缺失，很不幸，我们需要从主存中 load 数据，将数据返回给 L2 cache、L1 cache 及 CPU。这种多级 cache 的工作方式称之为 <code>inclusive cache</code>：某一地址的数据可能同时存在多级缓存中。与 inclusive cache 对应的是 <code>exclusive cache</code>，这种 cache 保证某一地址的数据缓存只会存在于多级 cache 中的其中一级，也就是说，任意地址的数据不可能同时在 L1 和 L2 cache 中缓存。</p>
+<h2 id="直接映射缓存（Direct-mapped-cache）"><a href="#直接映射缓存（Direct-mapped-cache）" class="headerlink" title="直接映射缓存（Direct mapped cache）"></a>直接映射缓存（Direct mapped cache）</h2><p>我们继续引入一些 cache 相关的名词。cache 的大小称之为 cache size，代表 cache 可以缓存最大数据的大小。我们将 cache 平均分成相等的很多块，每一个块的大小称之为 <code>cache line</code>，其大小是 cache line size。例如一个 64 Bytes 大小的 cache，如果我们将 64 Bytes 平均分成 64 块，那么 cache line 就是 1 字节，总共 64 行 cache line；如果我们将 64 Bytes 平均分成 8 块，那么 cache line 就是 8 字节，总共 8 行 cache line。现在的硬件设计中，一般 cache line 的大小是 4~128 Bytes。为什么没有 1 byte 呢？原因我们后面讨论。</p>
+<p>这里有一点需要注意：cache line 是 cache 和主存之间数据传输的最小单位。什么意思呢？当 CPU 试图 load 一个字节数据的时候，如果 cache 缺失，那么 cache 控制器会从主存中一次性地 load cache line 大小的数据到 cache 中。例如，cache line 大小是 8 字节，CPU 即使只读取一个 byte，在 cache 缺失后，cache 也会从主存中 load 8 字节填充整个 cache line。又是因为什么呢？后面说完就懂了。</p>
+<p>我们假设下面的讲解都是针对 64 Bytes 大小的 cache，并且 cache line 大小是 8 字节。我们可以类似地把这块 cache 想象成一个数组：数组总共 8 个元素，每个元素大小是 8 字节。</p>
+<p>现在我们考虑一个问题：CPU 从 0x0654 地址读取一个字节，cache 控制器是如何判断数据是否在 cache 中命中的呢？cache 大小相对于主存来说，可谓是小巫见大巫，所以 cache 肯定只能缓存主存中极小一部分数据。我们如何根据地址在有限大小的 cache 中查找数据呢？现在硬件采取的做法是对地址进行散列（可以理解成地址取模操作）。我们接下来看看是如何做到的。</p>
+<p>我们一共有 8 行 cache line，cache line 大小是 8 Bytes。所以我们可以利用地址低 3 bits 用来寻址 8 bytes 中的某一字节，我们称这部分 bit 组合为 <code>offset</code>。同理，一共有 8 行 cache line，为了覆盖所有行，我们需要 3 bits 查找某一行，这部分地址称之为 <code>index</code>。现在我们知道，如果两个不同的地址，其地址的 bit3~bit5 如果完全一样的话，那么这两个地址经过硬件散列之后都会找到同一个 cache line。所以，当我们找到 cache line 之后，只代表我们访问的地址对应的数据可能存在这个 cache line 中，但也有可能是其他地址对应的数据。所以，我们又引入 <code>tag array</code> 区域，tag array 和 data array 一一对应。每一个 cache line 都对应唯一一个 tag，tag 中保存的是整个地址位宽去除 index 和 offset 使用的 bit 剩余部分。tag、index 和 offset 三者组合就可以唯一确定一个地址了。因此，当我们根据地址中的 index 位找到 cache line 后，取出当前 cache line 对应的 tag，然后和地址中的 tag 进行比较：如果相等，这说明 cache 命中；如果不相等，说明当前 cache line 存储的是其他地址的数据，这就是 cache 缺失。</p>
+<p>由于 tag 的引入，也解答了我们之前的一个疑问：「为什么硬件 cache line 不做成一个字节？」——这样会导致硬件成本的上升，因为原本 8 个字节对应一个 tag，现在需要 8 个 tag，占用了很多内存。</p>
+<p>tag 旁边还有一个 <code>valid bit</code>，这个 bit 用来表示 cache line 中的数据是否有效（例如：1 代表有效；0 代表无效）。当系统刚启动时，cache 中的数据都应该是无效的，因为还没有缓存任何数据。cache 控制器可以根据 valid bit 确认当前 cache line 数据是否有效。所以，上述比较 tag 确认 cache line 是否命中之前还会检查 valid bit 是否有效：只有在有效的情况下，比较 tag 才有意义；如果无效，直接判定 cache 缺失。</p>
+<p>上面的例子中，cache size 是 64 Bytes 并且 cache line size 是 8 bytes，offset、index 和 tag 分别使用 3 bits、3 bits 和 42 bits（假设地址宽度是 48 bits）。我们现在再看一个例子：512 Bytes cache size，64 Bytes cache line size。根据之前的地址划分方法，offset、index 和 tag 分别使用 6 bits、3 bits 和 39 bits。</p>
+<h2 id="直接映射缓存的优缺点"><a href="#直接映射缓存的优缺点" class="headerlink" title="直接映射缓存的优缺点"></a>直接映射缓存的优缺点</h2><p>直接映射缓存在硬件设计上会更加简单，因此成本上也会较低。根据直接映射缓存的工作方式，我们可以画出主存地址 0x00<del>0x88 对应的 cache 分布：地址 0x00</del>0x3f 处对应的数据可以覆盖整个 cache，0x40~0x7f 地址的数据也同样覆盖整个 cache。</p>
+<p>我们现在思考一个问题：如果一个程序试图依次访问地址 0x00、0x40、0x80，cache 中的数据会发生什么呢？首先我们应该明白，0x00、0x40、0x80 地址中 index 部分是一样的，因此这 3 个地址对应的 cache line 是同一个。所以，当我们访问 0x00 地址时，cache 会缺失，然后数据会从主存中加载到 cache 中第 0 行 cache line。当我们访问 0x40 地址时，依然索引到 cache 中第 0 行 cache line，由于此时该 cache line 中存储的是地址 0x00 对应的数据，所以此时依然会 cache 缺失，然后从主存中加载 0x40 地址数据到第 0 行 cache line 中。同理，继续访问 0x80 地址，依然会 cache 缺失。这就相当于每次访问数据都要从主存中读取，所以 cache 的存在并没有对性能有什么提升——访问 0x40 地址时，就会把 0x00 地址缓存的数据替换。这种现象叫做 cache 颠簸（<code>cache thrashing</code>）。针对这个问题，我们引入多路组相连缓存，我们首先研究下最简单的两路组相连缓存的工作原理。</p>
+<h2 id="两路组相连缓存（Two-way-set-associative-cache）"><a href="#两路组相连缓存（Two-way-set-associative-cache）" class="headerlink" title="两路组相连缓存（Two-way set associative cache）"></a>两路组相连缓存（Two-way set associative cache）</h2><p>我们依然假设 64 Bytes cache size，cache line size 是 8 Bytes。什么是路（way）的概念呢？我们将 cache 平均分成多份，每一份就是一路。因此，两路组相连缓存就是将 cache 平均分成 2 份，每份 32 Bytes。cache 被分成 2 路，每路包含 4 行 cache line。我们将所有索引一样的 cache line 组合在一起，称之为组（set）。例如，一个组有两个 cache line，总共 4 个组。</p>
+<p>我们依然假设从地址 0x0654 读取一个字节数据。由于 cache line size 是 8 Bytes，因此 offset 需要 3 bits，这和之前直接映射缓存一样。不一样的地方是 index：在两路组相连缓存中，index 只需要 2 bits，因为一路只有 4 行 cache line。上面的例子根据 index 找到第 2 行 cache line（从 0 开始计算），第 2 行对应 2 个 cache line，分别对应 way 0 和 way 1。因此，index 也可以称作 set index（组索引）。先根据 index 找到 set，然后将组内的所有 cache line 对应的 tag 取出来和地址中的 tag 部分对比，如果其中一个相等就意味着命中。</p>
+<p>因此，两路组相连缓存较直接映射缓存最大的差异就是：一个地址对应的数据可以对应 2 个 cache line，而直接映射缓存一个地址只对应一个 cache line。那么这究竟有什么好处呢？</p>
+<h2 id="两路组相连缓存优缺点"><a href="#两路组相连缓存优缺点" class="headerlink" title="两路组相连缓存优缺点"></a>两路组相连缓存优缺点</h2><p>两路组相连缓存的硬件成本相对于直接映射缓存更高，因为其每次比较 tag 的时候需要比较多个 cache line 对应的 tag（某些硬件可能还会做并行比较，增加比较速度，这就增加了硬件设计复杂度）。为什么我们还需要两路组相连缓存呢？因为其可以有助于降低 cache 颠簸的可能性。那么是如何降低的呢？根据两路组相连缓存的工作方式，我们可以画出主存地址 0x00~0x4f 对应的 cache 分布。</p>
+<p>我们依然考虑直接映射缓存一节的问题：「如果一个程序试图依次访问地址 0x00、0x40、0x80，cache 中的数据会发生什么呢？」现在 0x00 地址的数据可以被加载到 way 1，0x40 可以被加载到 way 0。这样是不是就在一定程度上避免了直接映射缓存的尴尬境地呢？在两路组相连缓存的情况下，0x00 和 0x40 地址的数据都缓存在 cache 中。试想一下，如果我们是 4 路组相连缓存，后面继续访问 0x80，也可能被缓存。</p>
+<p>因此，当 cache size 一定的情况下，组相连缓存对性能的提升最差情况下也和直接映射缓存一样，在大部分情况下组相连缓存效果比直接映射缓存好，同时其降低了 cache 颠簸的频率。从某种程度上来说，直接映射缓存是组相连缓存的一种特殊情况——每个组只有一个 cache line 而已。因此，直接映射缓存也可以称作单路组相连缓存。</p>
+<h2 id="全相连缓存（Full-associative-cache）"><a href="#全相连缓存（Full-associative-cache）" class="headerlink" title="全相连缓存（Full associative cache）"></a>全相连缓存（Full associative cache）</h2><p>既然组相连缓存那么好，如果所有的 cache line 都在一个组内，岂不是性能更好？是的，这种缓存就是全相连缓存。我们依然以 64 Bytes 大小 cache 为例说明。</p>
+<p>由于所有的 cache line 都在一个组内，因此地址中不需要 set index 部分，因为只有一个组让你选择，间接来说就是你没得选。我们根据地址中的 tag 部分和所有的 cache line 对应的 tag 进行比较（硬件上可能并行比较也可能串行比较），哪个 tag 比较相等，就意味着命中某个 cache line。因此，在全相连缓存中，任意地址的数据可以缓存在任意的 cache line 中，所以这可以最大程度地降低 cache 颠簸的频率，但是硬件成本上也是更高。</p>
+<h2 id="一个四路组相连缓存实例问题"><a href="#一个四路组相连缓存实例问题" class="headerlink" title="一个四路组相连缓存实例问题"></a>一个四路组相连缓存实例问题</h2><p>考虑这么一个问题：32 KB 大小 4 路组相连 cache，cache line 大小是 32 Bytes。请思考以下问题：</p>
+<ol>
+<li>有多少个组？</li>
+<li>假设地址宽度是 48 bits，index、offset 以及 tag 分别占用几个 bit？</li>
+</ol>
+<p>总共 4 路，因此每路大小是 8 KB。cache line size 是 32 Bytes，因此一共有 256 组（8 KB / 32 Bytes）。由于 cache line size 是 32 Bytes，所以 offset 需要 5 位；一共 256 组，所以 index 需要 8 位；剩下的就是 tag 部分，占用 35 位。</p>
+<h2 id="Cache-分配策略（Cache-allocation-policy）"><a href="#Cache-分配策略（Cache-allocation-policy）" class="headerlink" title="Cache 分配策略（Cache allocation policy）"></a>Cache 分配策略（Cache allocation policy）</h2><p>cache 的分配策略是指我们什么情况下应该为数据分配 cache line。cache 分配策略分为读和写两种情况：读分配（<code>read allocate</code>）是指 cache 在读缺失时才为数据分配 cache line 并从主存中加载数据；写分配（<code>write allocate</code>）是指 cache 在写缺失时先分配（并加载）对应的 cache line，然后再执行写入。</p>
+<h2 id="Cache-更新策略（Cache-update-policy）"><a href="#Cache-更新策略（Cache-update-policy）" class="headerlink" title="Cache 更新策略（Cache update policy）"></a>Cache 更新策略（Cache update policy）</h2><p>cache 更新策略是指当发生 cache 命中时，写操作应该如何更新数据。cache 更新策略分成两种：写直通和回写。写直通（<code>write through</code>）是指写操作同时更新 cache 和主存，保证主存中的数据始终是最新值；写回（<code>write back</code>）是指写操作只更新 cache 中对应 cache line 的数据，并将该 cache line 的 dirty bit 置位，只有当这个 cache line 需要被替换时，才把其中的数据写回主存。</p>
+<h2 id="实例"><a href="#实例" class="headerlink" title="实例"></a>实例</h2><p>假设我们有一个 64 Bytes 大小直接映射缓存，cache line 大小是 8 Bytes，采用写分配和写回机制。当 CPU 从地址 0x2a 读取一个字节时，cache 中的数据将会如何变化呢？</p>
+<p>根据 index 找到对应的 cache line，对应的 tag 部分 valid bit 是合法的，但是 tag 的值不相等，因此发生缺失。此时我们需要从地址 0x28 地址加载 8 字节数据到该 cache line 中。但是，我们发现当前 cache line 的 dirty bit 置位，因此，cache line 里面的数据不能被简单地丢弃。由于采用写回机制，所以我们需要将 cache 中的数据 0x11223344 写到地址 0x0128 地址（这个地址根据 tag 中的值及所处的 cache line 行计算得到）。</p>
+<p>当写回操作完成，我们将主存中 0x28 地址开始的 8 个字节加载到该 cache line 中，并清除 dirty bit。然后根据 offset 找到 0x52 返回给 CPU。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/11/23/duo-jin-cheng-duo-xian-cheng-23-yuan-zi-cao-zuo/">多进程多线程系列（二十三）：原子操作</a></li>
+<li><a href="/2022/07/31/duo-jin-cheng-duo-xian-cheng-xi-lie-dao-du/">多进程多线程系列导读</a></li>
+<li>下一篇：<a href="/2022/12/03/duo-jin-cheng-duo-xian-cheng-25-nei-cun-yi-zhi-xing-mo-xing/">多进程多线程系列（二十五）：内存一致性模型</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《多进程多线程系列（二十四）：多图详解 CPU Cache》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/11/28/duo-jin-cheng-duo-xian-cheng-24-duo-tu-xiang-jie-cpu-cache/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/11/29/vim-10-zi-dong-tian-jia-ban-quan-xin-xi/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="Vim 系列（十）：自动添加版权信息">
+                        
+                        <span class="card-title">Vim 系列（十）：自动添加版权信息</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            很多时候我们希望在自己的文件头增加一段简单的版权信息、作者邮箱等说明信息。之前使用了 vim-scripts/DoxygenToolkit.vim 这个 Vim 插件，但不知为何，使用时老是有问题，而且很多时候并不需要那么复杂的功能。所以作
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-29
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/Vim/" class="post-category" target="_blank">
+                                    Vim
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Vim/" target="_blank">
+                        <span class="chip bg-color">Vim</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/11/23/duo-jin-cheng-duo-xian-cheng-23-yuan-zi-cao-zuo/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="多进程多线程系列（二十三）：原子操作">
+                        
+                        <span class="card-title">多进程多线程系列（二十三）：原子操作</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            有一件事情，你不得不承认：C 语言相对汇编来说是高级语言。为什么？因为高级语言会形成封装。比如，我需要把一个变量 A 自增（A++），对于 CPU 来说，这条语句会被展开成一系列动作：先从内存里把这个变量读进运算寄存器，然后运算增加，最后再
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-23
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

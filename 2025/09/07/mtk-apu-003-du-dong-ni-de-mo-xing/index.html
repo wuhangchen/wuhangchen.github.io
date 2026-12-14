@@ -1,0 +1,1235 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="深入浅出MTK APU部署LLM实战（3）：读懂你的模型——config.json 的部署视角精读, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="部署的第一步不是动手，是完全理解你的模型。这一讲拿 Qwen2-0.5B-Instruct 的配置文件逐项过一遍——不是为了背参数，而是这些数字每一个都会在后面的流程里再次出现：量化时决定怎么切图，编译时决定文件名，部署时填进 YAML 配">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>深入浅出MTK APU部署LLM实战（3）：读懂你的模型——config.json 的部署视角精读 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20260928.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        深入浅出MTK APU部署LLM实战（3）：读懂你的模型——config.json 的部署视角精读
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E7%BE%8E%E5%9B%BD%E9%98%BF%E6%8B%89%E6%96%AF%E5%8A%A0%E5%B7%9E%E5%8D%A1%E8%A5%BF%E6%B4%9B%E5%A4%AB%E6%B2%B3&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 卡西洛夫河冰川融水滋养的湛蓝河水，阿拉斯加州，美国 (© jared lloyd/Getty Images)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                            MTK APU
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2025-09-07
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    7 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>部署的第一步不是动手，是完全理解你的模型。这一讲拿 Qwen2-0.5B-Instruct 的配置文件逐项过一遍——不是为了背参数，而是这些数字每一个都会在后面的流程里再次出现：量化时决定怎么切图，编译时决定文件名，部署时填进 YAML 配置。现在读懂它们，后面就少问无数个”这个数是哪来的”。</p>
+<p>先看全貌（Qwen2-0.5B 的 config.json，留部署相关的字段）：</p>
+<pre class="line-numbers language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"architectures"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"Qwen2ForCausalLM"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"bos_token_id"</span><span class="token operator">:</span> <span class="token number">151643</span><span class="token punctuation">,</span>
+  <span class="token property">"eos_token_id"</span><span class="token operator">:</span> <span class="token number">151645</span><span class="token punctuation">,</span>
+  <span class="token property">"hidden_size"</span><span class="token operator">:</span> <span class="token number">896</span><span class="token punctuation">,</span>
+  <span class="token property">"intermediate_size"</span><span class="token operator">:</span> <span class="token number">4864</span><span class="token punctuation">,</span>
+  <span class="token property">"max_position_embeddings"</span><span class="token operator">:</span> <span class="token number">32768</span><span class="token punctuation">,</span>
+  <span class="token property">"num_attention_heads"</span><span class="token operator">:</span> <span class="token number">14</span><span class="token punctuation">,</span>
+  <span class="token property">"num_hidden_layers"</span><span class="token operator">:</span> <span class="token number">24</span><span class="token punctuation">,</span>
+  <span class="token property">"num_key_value_heads"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+  <span class="token property">"rms_norm_eps"</span><span class="token operator">:</span> <span class="token number">1e-06</span><span class="token punctuation">,</span>
+  <span class="token property">"rope_theta"</span><span class="token operator">:</span> <span class="token number">1000000.0</span><span class="token punctuation">,</span>
+  <span class="token property">"tie_word_embeddings"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  <span class="token property">"torch_dtype"</span><span class="token operator">:</span> <span class="token string">"bfloat16"</span><span class="token punctuation">,</span>
+  <span class="token property">"vocab_size"</span><span class="token operator">:</span> <span class="token number">151936</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="1-亲手数一遍参数量"><a href="#1-亲手数一遍参数量" class="headerlink" title="1. 亲手数一遍参数量"></a>1. 亲手数一遍参数量</h2><p>别跳过这一步。”0.5B”不能只是个标签，你要知道它由什么构成——这直接决定后面每一步的体积和速度直觉。</p>
+<p><strong>每层的三大块</strong>：</p>
+<pre class="line-numbers language-text"><code class="language-text">QKV 投影：896 × (896 + 128 + 128) ≈ 1.03M
+   （为什么 KV 是 128？往下看第 2 节的 GQA）
+输出投影：896 × 896 ≈ 0.80M
+MLP：3 × 896 × 4864 ≈ 13.07M   ← gate + up + down 三个矩阵
+─────────────────────
+每层合计 ≈ 14.9M<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>24 层 ≈ 358M。看到没有——MLP 一家占了每层的 87%。Transformer 的”注意力”名气大，但参数量大头是那个朴素的前馈网络。这个事实后面会反复用到：量化省的体积、decode 搬的数据，八成是 MLP 的矩阵。</p>
+<p><strong>词向量</strong>：<code>151936 × 896 ≈ 136M</code>。加上 358M，总共 494M——“0.5B”就是这么来的。</p>
+<p>这里有个部署要点：词表参数占了模型近四分之一。所以你会看到部署方案里词向量被单独抽出来做成一份 INT16 查找表（约 272MB），不进 NPU——因为查表（token id → 向量）这种 gather 操作 CPU 做又快又便宜，NPU 反而不擅长。框架 CPU 查完表，把向量喂给 NPU。</p>
+<h2 id="2-GQA：14-个头只配-2-组-KV"><a href="#2-GQA：14-个头只配-2-组-KV" class="headerlink" title="2. GQA：14 个头只配 2 组 KV"></a>2. GQA：14 个头只配 2 组 KV</h2><p><code>num_attention_heads: 14</code> 但 <code>num_key_value_heads: 2</code>——14 个 query 头共享 2 组 Key/Value，每 7 个 query 头共用一组。这叫 <strong>GQA</strong>（Grouped-Query Attention），Qwen2 全系都开。</p>
+<p>部署视角看 GQA，看的是 KV cache 的尺寸：</p>
+<pre class="line-numbers language-text"><code class="language-text">每层每 token 的 cache = 2(K和V) × 2组KV头 × 64维 × 2字节(INT16)
+                      = 512 字节
+24 层 × 2048 长度 = 512 × 24 × 2048 ≈ 25MB<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>25MB，而且 decode 每步读写。对比一下：如果 14 个头各配一组 KV（传统 MHA），这个数字直接 ×7，变成 175MB——那 decode 的带宽账就彻底没法看了。GQA 是 LLM 能进手机的前提条件之一，选模型时 KV 头数是个要盯住的数。</p>
+<p>另一个细节：YAML 配置里只填 <code>numHead: 14</code>，不填 KV 头数。因为 KV 头数已经体现在模型的 cache 形状里了，框架只需要 query 头数来构造掩码和位置编码。</p>
+<h2 id="3-RoPE-的-theta：那个写错不报错的参数"><a href="#3-RoPE-的-theta：那个写错不报错的参数" class="headerlink" title="3. RoPE 的 theta：那个写错不报错的参数"></a>3. RoPE 的 theta：那个写错不报错的参数</h2><p><code>rope_theta: 1000000.0</code>——一百万，比教科书标准的 10000 大两个数量级。作用是把旋转位置编码的频率分布重新调配，支撑 32768 的位置上限（<code>max_position_embeddings</code>）。</p>
+<p>部署要点是：这套框架把 RoPE 做成了”预计算查找表 + 模型输入”。NPU 里算三角函数又贵又不精确，所以框架初始化时用 CPU 按全部位置算好 cos/sin 总表，每步推理取当前 token 位置对应的切片，作为输入张量喂给 NPU，NPU 只做逐元素乘加。</p>
+<p>两个后果：</p>
+<ol>
+<li>YAML 里有对应的 <code>rotEmbType: INT16</code> 字段——位置编码表也是个定形张量输入</li>
+<li><code>rotEmbBase</code> 必须和 <code>rope_theta</code> <strong>一字不差</strong>。写错一个零，位置编码全部错位，但模型形状不报任何错——输出还能保持”像语言”，就是内容驴唇不对马嘴。<strong>这是端侧部署里最险的一类 bug：不崩溃、不报错、输出是垃圾</strong>。<a href="/2025/09/28/mtk-apu-010-cai-keng-shi-lu/">第 10 讲</a>排坑时会再遇到它</li>
+</ol>
+<h2 id="4-词表与特殊-token"><a href="#4-词表与特殊-token" class="headerlink" title="4. 词表与特殊 token"></a>4. 词表与特殊 token</h2><p><code>vocab_size: 151936</code>，其中部署时真正要紧的是三个特殊 token：</p>
+<table>
+<thead>
+<tr>
+<th>token</th>
+<th>id</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>``</td>
+<td>151643</td>
+<td>官方 eos</td>
+</tr>
+<tr>
+<td><code>&lt;|im_start|&gt;</code></td>
+<td>151644</td>
+<td>对话段开始（部署配置里的 bosId）</td>
+</tr>
+<tr>
+<td><code>&lt;|im_end|&gt;</code></td>
+<td>151645</td>
+<td>对话段结束（部署配置里的 eosId/stopToken）</td>
+</tr>
+</tbody></table>
+<p>一个新人很容易踩的坑在这里：模型 config 里的 <code>eos_token_id</code> 和生成配置里的可能不一致。Qwen2-0.5B 的 config.json 写 151645 单个数，generation_config.json 写 <code>[151645, 151643]</code> 一个列表——两个都算”说完”。部署配置里 <code>stopToken</code> 留空时默认只用 151645；如果线上观察到一个字都不生成或者生成停不下来，先把这几个 id 的关系捋一遍（<a href="/2025/09/28/mtk-apu-010-cai-keng-shi-lu/">第 10 讲</a>展开）。</p>
+<h2 id="5-对话模板：Instruct-模型的隐形输入"><a href="#5-对话模板：Instruct-模型的隐形输入" class="headerlink" title="5. 对话模板：Instruct 模型的隐形输入"></a>5. 对话模板：Instruct 模型的隐形输入</h2><p>Instruct（对话）模型不是”你给一句话它接一句”，它要求输入按特定模板拼接。Qwen 的模板长这样：</p>
+<pre class="line-numbers language-text"><code class="language-text">&lt;|im_start|&gt;system
+You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+{你的问题}&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>模型是在这个格式的语料上指令微调的，模板乱了，输出质量断崖下跌——不是报错，是答非所问、中英混杂、复述模板本身。</p>
+<p>这个模板在部署流程里要出现两次，而且两处是独立实现：</p>
+<ol>
+<li><strong>量化时</strong>：校准数据要先套模板再喂模型（校准的目的是统计激活分布，分布得跟真实推理对齐）</li>
+<li><strong>运行时</strong>：框架把用户输入套上模板再分词</li>
+</ol>
+<p>量化侧用一份 JSON 声明模板，运行时侧是 C++ 里硬编码的字符串。两处不一致，就会出现”校准时的数据分布”和”实际推理的数据分布”错位——一种看不见的精度损失。自己换模型换模板时，务必两边同步改。</p>
+<h2 id="6-两个容易忽略的字段"><a href="#6-两个容易忽略的字段" class="headerlink" title="6. 两个容易忽略的字段"></a>6. 两个容易忽略的字段</h2><p><code>tie_word_embeddings: true</code>——输出层（把隐藏态映射到词表 logits 的大矩阵）和输入词向量共用同一份权重。所以 136M 的词表只算一份，logits 计算时直接复用 embedding 矩阵。这个字段也决定了词向量查找表既要干”输入”的活（id→向量）也要干”输出”的活（隐藏态→151936 维 logits）。</p>
+<p><code>mask_value: -10000</code>——注意力掩码里”屏蔽”位置填的值。Qwen2 用的是 -10000，不是常见的 -inf 或 -65504。这个值必须原样进部署侧框架的掩码构造代码：值不一样不会崩，但屏蔽会”漏”出微弱的注意力，输出质量悄悄劣化——又是一个不报错的暗坑。</p>
+<h2 id="7-一张对照表收尾"><a href="#7-一张对照表收尾" class="headerlink" title="7. 一张对照表收尾"></a>7. 一张对照表收尾</h2><p>config.json 的每个架构字段，都有明确的部署去向。这张表是本讲的全部内容，也是你日后换任何模型的第一张检查单：</p>
+<table>
+<thead>
+<tr>
+<th>基模字段</th>
+<th>值</th>
+<th>部署去向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>hidden_size</td>
+<td>896</td>
+<td>YAML <code>hiddenSize</code>；每层算子宽度</td>
+</tr>
+<tr>
+<td>num_hidden_layers</td>
+<td>24</td>
+<td>YAML <code>numLayer</code>；DLA 文件名里的 <code>24layer</code></td>
+</tr>
+<tr>
+<td>num_attention_heads</td>
+<td>14</td>
+<td>YAML <code>numHead</code>（KV 头数不用，已进 cache 形状）</td>
+</tr>
+<tr>
+<td>num_key_value_heads</td>
+<td>2</td>
+<td>决定 cache 尺寸（约 25MB @ 2048c INT16）</td>
+</tr>
+<tr>
+<td>intermediate_size</td>
+<td>4864</td>
+<td>编译进图；MLP 是参数和带宽大头</td>
+</tr>
+<tr>
+<td>vocab_size</td>
+<td>151936</td>
+<td>词向量表 272MB，CPU 侧查表</td>
+</tr>
+<tr>
+<td>rope_theta</td>
+<td>1e6</td>
+<td>YAML <code>rotEmbBase</code>；<strong>写错输出垃圾但不报错</strong></td>
+</tr>
+<tr>
+<td>max_position_embeddings</td>
+<td>32768</td>
+<td>YAML <code>maxTokenLength</code>；实际 cache 长度另定</td>
+</tr>
+<tr>
+<td>tie_word_embeddings</td>
+<td>true</td>
+<td>词表只存一份，输入输出两头用</td>
+</tr>
+<tr>
+<td>eos/bos id</td>
+<td>151643/44/45</td>
+<td>YAML <code>specialTokens</code></td>
+</tr>
+<tr>
+<td>torch_dtype</td>
+<td>bfloat16</td>
+<td>量化的起点精度</td>
+</tr>
+<tr>
+<td>mask_value</td>
+<td>-10000</td>
+<td>框架掩码构造代码必须原样使用</td>
+</tr>
+</tbody></table>
+<h2 id="自测"><a href="#自测" class="headerlink" title="自测"></a>自测</h2><ol>
+<li>不看上文算一遍：每层 MLP 多少参数？占每层的百分之几？</li>
+<li>GQA 的 14:2 让 KV cache 比 MHA（14:14）小几倍？如果换成 7B（28 头 4 KV 头）呢？</li>
+<li>把 <code>rotEmbBase</code> 写成 10000 会发生什么？会报错吗？为什么这类问题比崩溃更危险？</li>
+<li>词向量为什么留在 CPU 查表，不进 NPU？<code>tie_word_embeddings</code> 让这份表承担了哪两个角色？</li>
+<li>部署时对话模板出现在哪两个环节？两处不一致的后果是什么？</li>
+</ol>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li><a href="/2025/08/31/mtk-apu-xi-lie-dao-du/">MTK APU 系列导读</a></li>
+<li>上一篇：<a href="https://wuhangchen.github.io/2025/09/04/mtk-apu-002-wei-shi-me-shou-ji-npu-pao-llm-zhe-me-fei-jing/">深入浅出MTK APU部署LLM实战（2）：为什么手机 NPU 跑 LLM 这么费劲</a></li>
+<li>下一篇：<a href="https://wuhangchen.github.io/2025/09/10/mtk-apu-004-gong-ju-lian-yu-huan-jing/">深入浅出MTK APU部署LLM实战（4）：工具链与环境——三套互相独立的装备</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《深入浅出MTK APU部署LLM实战（3）：读懂你的模型——config.json 的部署视角精读》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2025/09/07/mtk-apu-003-du-dong-ni-de-mo-xing/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2025/09/10/mtk-apu-004-gong-ju-lian-yu-huan-jing/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（4）：工具链与环境——三套互相独立的装备">
+                        
+                        <span class="card-title">深入浅出MTK APU部署LLM实战（4）：工具链与环境——三套互相独立的装备</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            这一讲讲host master要准备什么。端侧部署有个新手常踩的结构性误区：以为装一个环境就够。实际上流水线上三段（量化、编译、构建）用的是三套互不相干的工具链，版本还各有讲究。先把全景画出来，再逐套装。
+1. 三套工具链，一段一个阶段  
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-10
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/MTK-APU/" target="_blank">
+                        <span class="chip bg-color">MTK APU</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2025/09/04/mtk-apu-002-wei-shi-me-shou-ji-npu-pao-llm-zhe-me-fei-jing/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（2）：为什么手机 NPU 跑 LLM 这么费劲">
+                        
+                        <span class="card-title">深入浅出MTK APU部署LLM实战（2）：为什么手机 NPU 跑 LLM 这么费劲</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            这一讲不碰任何工具和文件，只回答一个问题：为什么 LLM 部署到 NPU，比部署 CNN 那类传统模型要难一个量级。后面所有看似奇怪的设计——拆两个模型、权重单独放一个文件、配置里密密麻麻的数字——动机全在这里。把这讲读透，后面的内容就不是
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-04
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/MTK-APU/" target="_blank">
+                        <span class="chip bg-color">MTK APU</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

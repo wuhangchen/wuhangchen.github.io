@@ -1,0 +1,1431 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="这是 CUDA 指北系列的第五章，介绍 CUDA 对 C++ 的语言扩展：函数执行空间指定符、变量内存空间指定符、内建向量类型、内建变量，以及内存屏障函数与同步函数。
+首先明确几个概念。
+函数执行空间指定符（Function Executi">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20260925.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E7%86%8A%E8%80%B3%E5%9B%BD%E5%AE%B6%E7%BA%AA%E5%BF%B5%E5%8C%BA&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 熊耳国家纪念区附近的雪松台地和骡子角，犹他州，美国 (© Jeff Clay/Tandem Stills + Motion)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/GPU/" target="_blank">
+                            <span class="chip bg-color">GPU</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/GPU/" class="post-category" target="_blank">
+                            GPU
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-09-20
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    18 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>这是 CUDA 指北系列的第五章，介绍 CUDA 对 C++ 的语言扩展：函数执行空间指定符、变量内存空间指定符、内建向量类型、内建变量，以及内存屏障函数与同步函数。</p>
+<p>首先明确几个概念。</p>
+<h2 id="函数执行空间指定符（Function-Execution-Space-Specifiers）"><a href="#函数执行空间指定符（Function-Execution-Space-Specifiers）" class="headerlink" title="函数执行空间指定符（Function Execution Space Specifiers）"></a>函数执行空间指定符（Function Execution Space Specifiers）</h2><p>函数执行空间指定符表示一个函数是在主机上执行还是在设备上执行，以及它是否可以从主机或设备调用。</p>
+<h3 id="global"><a href="#global" class="headerlink" title="__global__"></a><code>__global__</code></h3><p><code>__global__</code> 执行空间指定符声明一个函数为 kernel：该函数在设备上执行，可以从主机代码调用（在支持设备端调用的较新计算能力设备上，也可以从设备端调用）。</p>
+<p><code>__global__</code> 函数必须具有 void 返回类型，并且不能是类的成员。</p>
+<p>对 <code>__global__</code> 函数的任何调用都必须指定其执行配置（即 <code>&lt;&lt;&lt;…&gt;&gt;&gt;</code> 语法）。</p>
+<p>调用 <code>__global__</code> 函数是异步的，意味着它在设备完成执行之前就会返回。</p>
+<h3 id="device"><a href="#device" class="headerlink" title="__device__"></a><code>__device__</code></h3><p><code>__device__</code> 执行空间指定符声明一个函数为设备函数：该函数在设备上执行，且只能从设备代码调用。</p>
+<p><code>__global__</code> 和 <code>__device__</code> 执行空间指定符不能一起使用。</p>
+<h3 id="host"><a href="#host" class="headerlink" title="__host__"></a><code>__host__</code></h3><p><code>__host__</code> 执行空间指定符声明一个函数为主机函数：该函数在主机上执行，且只能从主机代码调用。</p>
+<p>平常写函数的时候不带这个指定符，默认在 CPU 上跑。</p>
+<p>仅声明一个函数具有 <code>__host__</code> 执行空间指定符，或不带任何 <code>__host__</code>、<code>__device__</code> 或 <code>__global__</code> 执行空间指定符，这两者效果一样；在任一情况下，函数只为主机编译。</p>
+<p><code>__global__</code> 和 <code>__host__</code> 执行空间指定符不能一起使用。</p>
+<p><code>__device__</code> 和 <code>__host__</code> 执行空间指定符可以一起使用，此时函数会为主机和设备各编译一份。<code>__CUDA_ARCH__</code> 宏可以用来区分主机和设备的代码路径：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">__host__ __device__ <span class="token function">func</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+<span class="token macro property">#<span class="token directive keyword">if</span> __CUDA_ARCH__ >= 800</span>
+   <span class="token comment" spellcheck="true">// Device code path for compute capability 8.x</span>
+<span class="token macro property">#<span class="token directive keyword">elif</span> __CUDA_ARCH__ >= 700</span>
+   <span class="token comment" spellcheck="true">// Device code path for compute capability 7.x</span>
+<span class="token macro property">#<span class="token directive keyword">elif</span> __CUDA_ARCH__ >= 600</span>
+   <span class="token comment" spellcheck="true">// Device code path for compute capability 6.x</span>
+<span class="token macro property">#<span class="token directive keyword">elif</span> __CUDA_ARCH__ >= 500</span>
+   <span class="token comment" spellcheck="true">// Device code path for compute capability 5.x</span>
+<span class="token macro property">#<span class="token directive keyword">elif</span> !defined(__CUDA_ARCH__)</span>
+   <span class="token comment" spellcheck="true">// Host code path</span>
+<span class="token macro property">#<span class="token directive keyword">endif</span></span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="未定义行为"><a href="#未定义行为" class="headerlink" title="未定义行为"></a>未定义行为</h3><p>当出现以下情况时，跨执行空间的调用具有未定义行为：在主机代码中调用 <code>__device__</code> 函数；在设备代码中调用 <code>__host__</code> 函数；在不支持设备端调用的架构上从设备代码调用 <code>__global__</code> 函数。</p>
+<h3 id="noinline-和-forceinline"><a href="#noinline-和-forceinline" class="headerlink" title="__noinline__ 和 __forceinline__"></a><code>__noinline__</code> 和 <code>__forceinline__</code></h3><p>编译器在适当时会将任何 <code>__device__</code> 函数内联。</p>
+<p><code>__noinline__</code> 函数限定符可用作提示，让编译器尽可能不内联该函数。</p>
+<p><code>__forceinline__</code> 函数限定符可用于强制编译器内联该函数。</p>
+<p><code>__noinline__</code> 和 <code>__forceinline__</code> 函数限定符不能一起使用，也不能应用于内联函数。</p>
+<h3 id="inline-hint"><a href="#inline-hint" class="headerlink" title="__inline_hint__"></a><code>__inline_hint__</code></h3><p><code>__inline_hint__</code> 限定符启用编译器中更积极的内联。与 <code>__forceinline__</code> 不同，它并不暗示该函数是内联的，可以用于在使用 LTO（链接时优化）时提高跨模块的内联。</p>
+<p><code>__noinline__</code> 和 <code>__forceinline__</code> 函数限定符均不能与 <code>__inline_hint__</code> 函数限定符一起使用。</p>
+<h2 id="变量内存空间指定符（Variable-Memory-Space-Specifiers）"><a href="#变量内存空间指定符（Variable-Memory-Space-Specifiers）" class="headerlink" title="变量内存空间指定符（Variable Memory Space Specifiers）"></a>变量内存空间指定符（Variable Memory Space Specifiers）</h2><p>变量内存空间指定符表示设备上变量的内存位置。</p>
+<p>在设备代码中声明的自动变量，如果没有本节中描述的任何 <code>__device__</code>、<code>__shared__</code> 和 <code>__constant__</code> 内存空间指定符，通常位于寄存器中。但在某些情况下，编译器可能选择将其放在 local memory 中，这可能会导致性能下降。</p>
+<h3 id="device-1"><a href="#device-1" class="headerlink" title="__device__"></a><code>__device__</code></h3><p><code>__device__</code> 内存空间指定符声明一个变量位于设备上。</p>
+<p>最多只能与本节接下来的三个内存空间指定符中的一个一起使用，以进一步指明变量属于哪个内存空间。如果没有任何一个出现，则变量位于设备全局内存中。</p>
+<h3 id="constant"><a href="#constant" class="headerlink" title="__constant__"></a><code>__constant__</code></h3><p><code>__constant__</code> 内存空间指定符（可选地与 <code>__device__</code> 一起使用）声明一个变量位于常量内存中：该变量随创建它的 CUDA 上下文存在，网格中的所有线程和主机端均可访问（主机端可通过 <code>cudaMemcpyToSymbol()</code> 等运行时函数写入）。</p>
+<h3 id="shared"><a href="#shared" class="headerlink" title="__shared__"></a><code>__shared__</code></h3><p><code>__shared__</code> 内存空间指定符（可选地与 <code>__device__</code> 一起使用）声明一个变量位于线程块的共享内存中：块内所有线程共享该变量，其生命周期与线程块相同，且块外不可见。</p>
+<p>如下声明共享内存中的变量作为外部数组：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">extern</span> __shared__ <span class="token keyword">float</span> shared<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>数组的大小在启动时确定（见执行配置）。以这种方式声明的所有变量都从内存中的相同地址开始，因此必须通过偏移显式管理变量在数组中的布局。例如，如果想要</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">short</span> array0<span class="token punctuation">[</span><span class="token number">128</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">float</span> array1<span class="token punctuation">[</span><span class="token number">64</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">int</span>   array2<span class="token punctuation">[</span><span class="token number">256</span><span class="token punctuation">]</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>在动态分配的共享内存中，可以以下列方式声明和初始化数组：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">extern</span> __shared__ <span class="token keyword">float</span> array<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+__device__ <span class="token keyword">void</span> <span class="token function">func</span><span class="token punctuation">(</span><span class="token punctuation">)</span>      <span class="token comment" spellcheck="true">// __device__ or __global__ function</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">short</span><span class="token operator">*</span> array0 <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">short</span><span class="token operator">*</span><span class="token punctuation">)</span>array<span class="token punctuation">;</span>
+    <span class="token keyword">float</span><span class="token operator">*</span> array1 <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">float</span><span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>array0<span class="token punctuation">[</span><span class="token number">128</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">int</span><span class="token operator">*</span>   array2 <span class="token operator">=</span>   <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>array1<span class="token punctuation">[</span><span class="token number">64</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<blockquote>
+<p><strong>注意</strong>：指针需要与它们指向的类型对齐，因此以下代码无效，因为 <code>array1</code> 没有对齐到 4 字节：</p>
+</blockquote>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">extern</span> __shared__ <span class="token keyword">float</span> array<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+__device__ <span class="token keyword">void</span> <span class="token function">func</span><span class="token punctuation">(</span><span class="token punctuation">)</span>      <span class="token comment" spellcheck="true">// __device__ or __global__ function</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">short</span><span class="token operator">*</span> array0 <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">short</span><span class="token operator">*</span><span class="token punctuation">)</span>array<span class="token punctuation">;</span>
+    <span class="token keyword">float</span><span class="token operator">*</span> array1 <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">float</span><span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>array0<span class="token punctuation">[</span><span class="token number">127</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>内置向量类型的对齐要求见下文内建向量类型一节的表格。</p>
+<h3 id="grid-constant"><a href="#grid-constant" class="headerlink" title="__grid_constant__"></a><code>__grid_constant__</code></h3><p>对于计算架构 7.0 及以上，<code>__grid_constant__</code> 注解用于修饰一个 const 限定的非引用类型的 <code>__global__</code> 函数参数，表示该参数是 kernel 的输入，在整个网格范围内保持不变。</p>
+<p>如果取了 <code>__global__</code> 函数参数的地址，编译器通常会在线程局部内存中复制 kernel 参数，并使用复制的地址，部分支持 C++ 语义，允许每个线程修改其自己的局部副本的函数参数。用 <code>__grid_constant__</code> 注解 <code>__global__</code> 函数参数可确保编译器不会在线程局部内存中创建 kernel 参数的副本，而是使用参数本身的通用地址，避免局部副本可能会提高性能。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">__device__ <span class="token keyword">void</span> <span class="token function">unknown_function</span><span class="token punctuation">(</span>S <span class="token keyword">const</span><span class="token operator">&amp;</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+__global__ <span class="token keyword">void</span> <span class="token function">kernel</span><span class="token punctuation">(</span><span class="token keyword">const</span> __grid_constant__ S s<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   s<span class="token punctuation">.</span>x <span class="token operator">+</span><span class="token operator">=</span> threadIdx<span class="token punctuation">.</span>x<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 未定义行为：尝试修改只读内存</span>
+
+   <span class="token comment" spellcheck="true">// 编译器不会为“s”创建每线程局部副本：</span>
+   <span class="token function">unknown_function</span><span class="token punctuation">(</span>s<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="managed"><a href="#managed" class="headerlink" title="__managed__"></a><code>__managed__</code></h3><p><code>__managed__</code> 内存空间指定符（可选地与 <code>__device__</code> 一起使用）声明一个变量位于托管内存中：它可以被系统中的主机和所有设备直接访问。</p>
+<h3 id="restrict"><a href="#restrict" class="headerlink" title="__restrict__"></a><code>__restrict__</code></h3><p><code>nvcc</code> 通过 <code>__restrict__</code> 关键字支持受限指针（restricted pointer）。</p>
+<p>受限指针在 C99 中引入，用于减轻存在于 C 类型语言中的别名问题，该问题阻碍了从代码重排到常见子表达式消除的所有类型的优化。</p>
+<p>以下是一个受别名问题影响的例子，使用受限指针可以帮助编译器减少指令数量：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">void</span> <span class="token function">foo</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> a<span class="token punctuation">,</span>
+         <span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> b<span class="token punctuation">,</span>
+         <span class="token keyword">float</span><span class="token operator">*</span> c<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    c<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> b<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> b<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> b<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> a<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> a<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> b<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span> <span class="token operator">=</span> b<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在 C 类型语言中，指针 a、b 和 c 可能被别名，所以通过 c 的任何写入都可能修改 a 或 b 的元素。这意味着为了保证功能正确性，编译器不能将 a[0] 和 b[0] 加载到寄存器中，相乘它们，并将结果存储到 c[0] 和 c[1] 中，因为如果比如 a[0] 实际上是 c[0] 的同一位置，则结果将与抽象执行模型不同。因此，编译器不能利用常见的子表达式。同样，编译器不能仅仅将 c[4] 的计算重新排序到 c[0] 和 c[1] 的计算附近，因为前面对 c[3] 的写入可能改变了 c[4] 的计算输入。</p>
+<p>通过将 a、b 和 c 设为受限指针，程序员向编译器断言这些指针实际上不是别名，这在本例中意味着通过 c 的写入永远不会覆盖 a 或 b 的元素。这将函数原型更改如下：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">void</span> <span class="token function">foo</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> __restrict__ a<span class="token punctuation">,</span>
+         <span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> __restrict__ b<span class="token punctuation">,</span>
+         <span class="token keyword">float</span><span class="token operator">*</span> __restrict__ c<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>请注意，所有指针参数都需要被设为受限，以便编译器优化器获得任何好处。添加了 <code>__restrict__</code> 关键字后，编译器现在可以随意重新排序并进行常见子表达式消除，同时保持与抽象执行模型相同的功能：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">void</span> <span class="token function">foo</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> __restrict__ a<span class="token punctuation">,</span>
+         <span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> __restrict__ b<span class="token punctuation">,</span>
+         <span class="token keyword">float</span><span class="token operator">*</span> __restrict__ c<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">float</span> t0 <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">float</span> t1 <span class="token operator">=</span> b<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">float</span> t2 <span class="token operator">=</span> t0 <span class="token operator">*</span> t1<span class="token punctuation">;</span>
+    <span class="token keyword">float</span> t3 <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> t2<span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> t2<span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">]</span> <span class="token operator">=</span> t2<span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> t2 <span class="token operator">*</span> t3<span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span> <span class="token operator">=</span> t0 <span class="token operator">*</span> t3<span class="token punctuation">;</span>
+    c<span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span> <span class="token operator">=</span> t1<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这里的效果是减少了内存访问次数和计算次数，但同时被「缓存」加载和常见子表达式导致的寄存器压力增加所抵消。</p>
+<p>由于寄存器压力在许多 CUDA 代码中是一个关键问题，受限指针的使用可能会对 CUDA 代码的性能产生负面影响，因为降低了占用率。</p>
+<h2 id="内建向量类型（Built-in-Vector-Types）"><a href="#内建向量类型（Built-in-Vector-Types）" class="headerlink" title="内建向量类型（Built-in Vector Types）"></a>内建向量类型（Built-in Vector Types）</h2><h3 id="char、short、int、long、longlong、float、double"><a href="#char、short、int、long、longlong、float、double" class="headerlink" title="char、short、int、long、longlong、float、double"></a>char、short、int、long、longlong、float、double</h3><p>这些是从基本整数和浮点类型派生的向量类型。它们是结构体，第 1、2、3 和 4 个组件分别可以通过字段 x、y、z 和 w 访问。它们都带有形式为 make_<type name> 的构造函数，例如：</type></p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">int2 <span class="token function">make_int2</span><span class="token punctuation">(</span><span class="token keyword">int</span> x<span class="token punctuation">,</span> <span class="token keyword">int</span> y<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>用于创建一个值为 (x, y) 的 int2 类型的向量。</p>
+<p>向量类型的对齐要求如下表所示：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>对齐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>char1</code>、<code>uchar1</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>char2</code>、<code>uchar2</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>char3</code>、<code>uchar3</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>char4</code>、<code>uchar4</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>short1</code>、<code>ushort1</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>short2</code>、<code>ushort2</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>short3</code>、<code>ushort3</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>short4</code>、<code>ushort4</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>int1</code>、<code>uint1</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>int2</code>、<code>uint2</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>int3</code>、<code>uint3</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>int4</code>、<code>uint4</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>long1</code>、<code>ulong1</code></td>
+<td>4（若 <code>sizeof(long)</code> 等于 <code>sizeof(int)</code>），否则 8</td>
+</tr>
+<tr>
+<td><code>long2</code>、<code>ulong2</code></td>
+<td>8（若 <code>sizeof(long)</code> 等于 <code>sizeof(int)</code>），否则 16</td>
+</tr>
+<tr>
+<td><code>long3</code>、<code>ulong3</code></td>
+<td>4（若 <code>sizeof(long)</code> 等于 <code>sizeof(int)</code>），否则 8</td>
+</tr>
+<tr>
+<td><code>long4</code>、<code>ulong4</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>longlong1</code>、<code>ulonglong1</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>longlong2</code>、<code>ulonglong2</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>longlong3</code>、<code>ulonglong3</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>longlong4</code>、<code>ulonglong4</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>float1</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>float2</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>float3</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>float4</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>double1</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>double2</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>double3</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>double4</code></td>
+<td>16</td>
+</tr>
+</tbody></table>
+<h3 id="dim3"><a href="#dim3" class="headerlink" title="dim3"></a>dim3</h3><p>此类型是基于 <code>uint3</code> 的整数向量类型，用于指定尺寸。当定义 dim3 类型的变量时，任何未指定的组件都将初始化为 1。</p>
+<h2 id="内建变量（Built-in-Variables）"><a href="#内建变量（Built-in-Variables）" class="headerlink" title="内建变量（Built-in Variables）"></a>内建变量（Built-in Variables）</h2><p>内建变量指定了网格和块的维度以及块和线程索引，它们仅在设备上执行的函数中有效。</p>
+<h3 id="gridDim"><a href="#gridDim" class="headerlink" title="gridDim"></a><code>gridDim</code></h3><p>此变量为 dim3 类型，包含网格的维度。</p>
+<h3 id="blockIdx"><a href="#blockIdx" class="headerlink" title="blockIdx"></a><code>blockIdx</code></h3><p>此变量为 <code>uint3</code> 类型，包含网格内的块索引。</p>
+<h3 id="blockDim"><a href="#blockDim" class="headerlink" title="blockDim"></a><code>blockDim</code></h3><p>此变量为 dim3 类型，包含块的维度。</p>
+<h3 id="threadIdx"><a href="#threadIdx" class="headerlink" title="threadIdx"></a><code>threadIdx</code></h3><p>此变量为 <code>uint3</code> 类型，包含块内的线程索引。</p>
+<h3 id="warpSize"><a href="#warpSize" class="headerlink" title="warpSize"></a><code>warpSize</code></h3><p>此变量为 int 类型，包含线程中的 warp 大小。</p>
+<h2 id="内存屏障函数（Memory-Fence-Functions）"><a href="#内存屏障函数（Memory-Fence-Functions）" class="headerlink" title="内存屏障函数（Memory Fence Functions）"></a>内存屏障函数（Memory Fence Functions）</h2><p>CUDA 编程模型假设设备具有弱序内存模型，即 CUDA 线程将数据写入共享内存、全局内存、页锁定的主机内存或对等设备的内存的顺序，不一定是另一个 CUDA 或主机线程观察到的数据写入顺序。如果两个线程在没有同步的情况下从同一内存位置读取或写入，则其行为是未定义的。</p>
+<p>在以下示例中，线程 1 执行 <code>writeXY()</code>，而线程 2 执行 <code>readXY()</code>：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">__device__ <span class="token keyword">int</span> X <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> Y <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+
+__device__ <span class="token keyword">void</span> <span class="token function">writeXY</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    X <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+    Y <span class="token operator">=</span> <span class="token number">20</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+__device__ <span class="token keyword">void</span> <span class="token function">readXY</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">int</span> B <span class="token operator">=</span> Y<span class="token punctuation">;</span>
+    <span class="token keyword">int</span> A <span class="token operator">=</span> X<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>两个线程同时从相同的内存位置 X 和 Y 读写。任何数据竞争都是未定义行为，并且没有定义的语义，A 和 B 的结果可以是任何值。</p>
+<p>内存屏障函数可以用于在内存访问上强制执行顺序一致的排序（sequentially consistent ordering）。内存屏障函数在强制执行排序的范围（scope）上有所不同，但它们独立于访问的内存空间（共享内存、全局内存、页锁定的主机内存和对等设备的内存）。</p>
+<p><code>void __threadfence_block();</code> 等同于 <code>cuda::atomic_thread_fence(cuda::memory_order_seq_cst, cuda::thread_scope_block)</code>，确保调用线程在调用 <code>__threadfence_block()</code> 之前对所有内存的写入，被块中的所有线程观察到发生在调用之后的所有写入之前。</p>
+<p><code>void __threadfence();</code> 等同于 <code>cuda::atomic_thread_fence(cuda::memory_order_seq_cst, cuda::thread_scope_device)</code>，确保调用线程在调用 <code>__threadfence()</code> 之前对所有内存的写入，被设备中的所有线程观察到发生在调用之后的所有写入之前。</p>
+<p><code>void __threadfence_system();</code> 等同于 <code>cuda::atomic_thread_fence(cuda::memory_order_seq_cst, cuda::thread_scope_system)</code>，确保调用线程在调用 <code>__threadfence_system()</code> 之前对所有内存的写入，被设备中的所有线程、主机线程和对等设备中的所有线程观察到发生在调用之后的所有写入之前。</p>
+<p><code>__threadfence_system()</code> 仅由计算能力为 2.x 及更高的设备支持。</p>
+<p>在上述代码示例中，我们可以在代码中插入屏障，如下所示：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">__device__ <span class="token keyword">int</span> X <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> Y <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+
+__device__ <span class="token keyword">void</span> <span class="token function">writeXY</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    X <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+    <span class="token function">__threadfence</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    Y <span class="token operator">=</span> <span class="token number">20</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+__device__ <span class="token keyword">void</span> <span class="token function">readXY</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">int</span> B <span class="token operator">=</span> Y<span class="token punctuation">;</span>
+    <span class="token function">__threadfence</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">int</span> A <span class="token operator">=</span> X<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>对于此代码，可以观察到以下结果：<code>A=10、B=20</code>；<code>A=1、B=2</code>；<code>A=10、B=2</code>。第四种结果（<code>A=1、B=20</code>）是不可能发生的，因为第一次写入操作必须在第二次写入之前被看到。如果线程 1 和线程 2 在同一个块中，那么只需要使用 <code>__threadfence_block()</code> 即可；但如果它们不在同一个块中，那么对于同一设备上的 CUDA 线程需要使用 <code>__threadfence()</code>，而对于来自不同设备的 CUDA 线程则必须使用 <code>__threadfence_system()</code>。</p>
+<p>一个典型的应用场景是，一些线程需要使用由其他线程生成的数据。例如，在下面的代码示例中，展示了一个 kernel，它能在一次调用中计算一个含 N 个数字的数组的总和。每个块首先计算数组的一个子集的和，并将结果保存在全局内存中。当所有块都完成后，最后完成的块会从全局内存中读取这些部分和，并将它们加起来以得到最终结果。为了判定哪个块是最后完成的，每个块都会原子性地递增一个计数器，以此表示它已完成计算并存储了它的部分和（详见关于原子函数的部分）。最后一个块是接收到等于 gridDim.x-1 的计数器值的块。如果在存储部分和与递增计数器之间没有设置内存栅栏，那么计数器可能在部分和被存储之前就已递增，从而可能达到 gridDim.x-1 的值，导致最后一个块在这些部分和实际上还未在内存中更新之前就开始读取它们。</p>
+<p>内存栅栏函数仅影响线程的内存操作顺序，并不能保证这些操作对其他线程可见（像 <code>__syncthreads()</code> 那样仅对同一块内的线程可见，详见同步函数部分）。在下面的代码示例中，结果变量被声明为易失性（参见易失性限定符部分），以此确保其内存操作对其他线程可见。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">__device__ <span class="token keyword">unsigned</span> <span class="token keyword">int</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+__shared__ <span class="token keyword">bool</span> isLastBlockDone<span class="token punctuation">;</span>
+__global__ <span class="token keyword">void</span> <span class="token function">sum</span><span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token keyword">float</span><span class="token operator">*</span> array<span class="token punctuation">,</span> <span class="token keyword">unsigned</span> <span class="token keyword">int</span> N<span class="token punctuation">,</span>
+                    <span class="token keyword">volatile</span> <span class="token keyword">float</span><span class="token operator">*</span> result<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment" spellcheck="true">// Each block sums a subset of the input array.</span>
+    <span class="token keyword">float</span> partialSum <span class="token operator">=</span> <span class="token function">calculatePartialSum</span><span class="token punctuation">(</span>array<span class="token punctuation">,</span> N<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>threadIdx<span class="token punctuation">.</span>x <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+        <span class="token comment" spellcheck="true">// Thread 0 of each block stores the partial sum</span>
+        <span class="token comment" spellcheck="true">// to global memory. The compiler will use</span>
+        <span class="token comment" spellcheck="true">// a store operation that bypasses the L1 cache</span>
+        <span class="token comment" spellcheck="true">// since the "result" variable is declared as</span>
+        <span class="token comment" spellcheck="true">// volatile. This ensures that the threads of</span>
+        <span class="token comment" spellcheck="true">// the last block will read the correct partial</span>
+        <span class="token comment" spellcheck="true">// sums computed by all other blocks.</span>
+        result<span class="token punctuation">[</span>blockIdx<span class="token punctuation">.</span>x<span class="token punctuation">]</span> <span class="token operator">=</span> partialSum<span class="token punctuation">;</span>
+
+        <span class="token comment" spellcheck="true">// Thread 0 makes sure that the incrementation</span>
+        <span class="token comment" spellcheck="true">// of the "count" variable is only performed after</span>
+        <span class="token comment" spellcheck="true">// the partial sum has been written to global memory.</span>
+        <span class="token function">__threadfence</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment" spellcheck="true">// Thread 0 signals that it is done.</span>
+        <span class="token keyword">unsigned</span> <span class="token keyword">int</span> value <span class="token operator">=</span> <span class="token function">atomicInc</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>count<span class="token punctuation">,</span> gridDim<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment" spellcheck="true">// Thread 0 determines if its block is the last</span>
+        <span class="token comment" spellcheck="true">// block to be done.</span>
+        isLastBlockDone <span class="token operator">=</span> <span class="token punctuation">(</span>value <span class="token operator">==</span> <span class="token punctuation">(</span>gridDim<span class="token punctuation">.</span>x <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment" spellcheck="true">// Synchronize to make sure that each thread reads</span>
+    <span class="token comment" spellcheck="true">// the correct value of isLastBlockDone.</span>
+    <span class="token function">__syncthreads</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>isLastBlockDone<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+        <span class="token comment" spellcheck="true">// The last block sums the partial sums</span>
+        <span class="token comment" spellcheck="true">// stored in result[0 .. gridDim.x-1]</span>
+        <span class="token keyword">float</span> totalSum <span class="token operator">=</span> <span class="token function">calculateTotalSum</span><span class="token punctuation">(</span>result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>threadIdx<span class="token punctuation">.</span>x <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+            <span class="token comment" spellcheck="true">// Thread 0 of last block stores the total sum</span>
+            <span class="token comment" spellcheck="true">// to global memory and resets the count</span>
+            <span class="token comment" spellcheck="true">// variable, so that the next kernel call</span>
+            <span class="token comment" spellcheck="true">// works properly.</span>
+            result<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> totalSum<span class="token punctuation">;</span>
+            count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="同步函数（Synchronization-Functions）"><a href="#同步函数（Synchronization-Functions）" class="headerlink" title="同步函数（Synchronization Functions）"></a>同步函数（Synchronization Functions）</h2><p><code>void __syncthreads();</code></p>
+<p>该函数会等待线程块中的所有线程都达到同一点，并确保这些线程在 <code>__syncthreads()</code> 之前对全局内存和共享内存的所有访问，对块中的所有线程可见。</p>
+<p><code>__syncthreads()</code> 主要用于协调同一块中的线程之间的通信。当块内的线程访问共享或全局内存中的同一地址时，可能会出现读后写、写后读或写后写的风险，通过在这些内存访问之间同步线程，可以有效避免这类数据风险。</p>
+<p>在条件代码中可以使用 <code>__syncthreads()</code>，但前提是整个线程块中的条件判断结果必须相同，否则代码可能会挂起或产生意外的副作用。</p>
+<p>计算能力为 2.x 及以上的设备支持 <code>__syncthreads()</code> 的三种变体：</p>
+<p><code>int __syncthreads_count(int predicate);</code></p>
+<p>这个函数与 <code>__syncthreads()</code> 相同，但增加了一个功能：它会评估块中所有线程的 predicate（谓词），并返回 predicate 非零评估的线程数。</p>
+<p><code>int __syncthreads_and(int predicate);</code></p>
+<p>这个函数与 <code>__syncthreads()</code> 相同，但增加了一个功能：它会评估块中所有线程的 predicate，并仅在所有线程的 predicate 都为非零时返回非零值。</p>
+<p><code>int __syncthreads_or(int predicate);</code></p>
+<p>这个函数与 <code>__syncthreads()</code> 相同，但增加了一个功能：它会评估块中所有线程的 predicate，并仅在任一线程的 predicate 为非零时返回非零值。</p>
+<p><code>void __syncwarp(unsigned mask = 0xffffffff);</code></p>
+<p>这个函数使得执行线程等待，直到掩码中指定的所有 warp 通道执行了 <code>__syncwarp()</code>（具有相同的掩码）后才继续执行。每个调用线程必须在掩码中有自己的位设置，且掩码中指定的所有未退出线程必须执行具有相同掩码的对应 <code>__syncwarp()</code>，否则结果是不确定的。</p>
+<p>执行 <code>__syncwarp()</code> 可以保证参与屏障的线程之间的内存顺序。因此，如果 warp 内的线程想要通过内存进行通信，它们可以先向内存中存储数据，然后执行 <code>__syncwarp()</code>，之后再安全地读取其他线程在 warp 中存储的值。</p>
+<blockquote>
+<p><strong>注意</strong>：对于 <code>.target sm_6x</code> 或更低版本，掩码中的所有线程必须在收敛过程中执行相同的 <code>__syncwarp()</code>，并且所有掩码中的值的并集必须等于活动掩码，否则其行为是不确定的。</p>
+</blockquote>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/09/13/gpu-08-cuda-zhi-bei-xing-neng-ti-sheng-zhi-nan/">GPU 系列（八）：CUDA C++ 编程指北（四）·性能提升指南</a></li>
+<li><a href="/2022/07/25/gpu-xi-lie-dao-du/">GPU 系列导读</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/09/20/gpu-09-cuda-zhi-bei-cpp-yu-yan-tuo-zhan/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/09/24/duo-jin-cheng-duo-xian-cheng-11-shan-yong-suo-ji-zhi-zhi-suo-jing-zheng/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="多进程多线程系列（十二）：善用锁机制·锁竞争优化">
+                        
+                        <span class="card-title">多进程多线程系列（十二）：善用锁机制·锁竞争优化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            作者：韩文鹏
+任何线上服务系统对性能追求都是无止境的，更高的性能意味着可以用更少的资源、更低的成本处理更多的业务。然而性能提升涉及到多个方面，抛开业务和架构等外在因素，程序设计中的锁竞争是非常常见的系统性能杀手。本文就来分析总结一下锁竞争的
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-24
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/09/19/duo-jin-cheng-duo-xian-cheng-10-bao-hu-xian-cheng-jian-de-gong-xiang-shu-ju/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="多进程多线程系列（十一）：保护线程间的共享数据">
+                        
+                        <span class="card-title">多进程多线程系列（十一）：保护线程间的共享数据</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            多进程和多线程最本质的区别在于共享和隔离的程度不同。对于多进程方式来说，因为隔离程度高，所以程序员很少需要去担心进程空间的数据被破坏，但是并发任务之间共享数据就变得很困难了；对于多线程方式来说，因为隔离程度低，所以共享数据非常容易，但是，相
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-19
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

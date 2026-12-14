@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,37 +287,37 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/21/rpc-38-lalb-suan-fa/" target="_blank">
+                    <a href="/2024/05/05/shu-ju-ku-002-guan-xi-shu-ju-ku-gai-shu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="RPC 系列（三十八）：lalb 自适应负载均衡">
+                            <img src="/medias/featureimages/bing-20261011.jpg" class="responsive-img" alt="数据库系列（2）：关系数据库概述" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十八）：lalb 自适应负载均衡</span>
+                            <span class="card-title">数据库系列（2）：关系数据库概述</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            LALB 全称 Locality-aware load balancing，是一个能把请求及时、自动地送到延时最低的下游的负载均衡算法，特别适合混合部署环境。该算法产生自 DP 系统，现已加入 brpc。
-为什么需要 LALB最常见的分流算
+                            为什么需要数据库？因为应用程序需要保存用户的数据，比如 Word 需要把用户文档保存起来，以便下次继续编辑或者拷贝到另一台电脑。
+要保存用户的数据，一个最简单的方法是把用户数据写入文件。例如，要保存一个班级所有学生的信息，可以向文件中写入一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-05
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -321,8 +328,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -332,32 +339,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/14/rpc-37-fu-zai-jun-heng/" target="_blank">
+                    <a href="/2024/04/28/shu-ju-ku-001-sql-jiao-cheng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="RPC 系列（三十七）：brpc 的负载均衡">
+                            <img src="/medias/featureimages/bing-20260917.jpg" class="responsive-img" alt="数据库系列（1）：SQL 教程" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十七）：brpc 的负载均衡</span>
+                            <span class="card-title">数据库系列（1）：SQL 教程</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            上游一般通过命名服务发现所有的下游节点，并通过多种负载均衡方法把流量分配给下游节点。当下游节点出现问题时，它可能会被隔离以提高负载均衡的效率。被隔离的节点会定期被健康检查，成功后重新加入正常节点。理解「命名服务 + 负载均衡 + 健康检查」
+                            这是小白的零基础 SQL 教程。
+什么是 SQL？简单地说，SQL 就是访问和处理关系数据库的计算机标准语言。也就是说，无论用什么编程语言（Java、Python、C++……）编写程序，只要涉及到操作关系数据库，比如，一个电商网站需要把用户
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -368,8 +376,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -379,32 +387,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/05/07/rpc-36-zu-he-tong-dao/" target="_blank">
+                    <a href="/2024/04/27/shu-ju-ku-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="RPC 系列（三十六）：brpc 的组合通道">
+                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="数据库系列导读" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十六）：brpc 的组合通道</span>
+                            <span class="card-title">数据库系列导读</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            随着服务规模的增大，对下游的访问流程会越来越复杂，其中往往包含多个同时发起的 RPC 或有复杂的层次结构。但这类代码的多线程陷阱很多，用户可能写出了 bug 也不自知，复现和调试也比较困难。而且实现要么只能支持同步的情况，要么得为异步重写一
+                            数据库是后端开发绕不开的底盘。这个系列共 32 篇，以廖雪峰 SQL 教程为主线，按「概念 → MySQL 上手 → 查询 → 增删改 → 事务与锁 → 生态」的顺序递进：先用 6 篇打好关系模型的底子，再顺着 SQL 语法一路进阶，最后落
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-05-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -415,8 +423,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -426,33 +434,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/30/rpc-35-brpc-client/" target="_blank">
+                    <a href="/2023/02/21/cao-zuo-xi-tong-02-li-yong-cpu-huan-cun-you-hua-dai-ma/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="RPC 系列（三十五）：brpc Client 全解">
+                            <img src="/medias/featureimages/bing-20260917.jpg" class="responsive-img" alt="操作系统系列（二）：利用 CPU 缓存原理优化代码性能" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十五）：brpc Client 全解</span>
+                            <span class="card-title">操作系统系列（二）：利用 CPU 缓存原理优化代码性能</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文对应的示例是 example/echo_c++ 中的 client 端代码。
-Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代之的是 brpc::Channel，它代表和一台或一组服务器的交互通道。Client 和
+                            在计算机的世界里，有一场如同龟兔赛跑般的速度较量，主角便是 CPU 和内存。龟兔赛跑的故事大家都耳熟能详，兔子速度飞快，乌龟则慢吞吞的。在计算机中，CPU 就如同那敏捷的兔子，拥有超高的运算速度，能够在极短的时间内完成大量复杂的计算任务；而
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-30
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/操作系统/" class="post-category" target="_blank">
+                                    操作系统
                                 </a>
                                 
                                 
@@ -463,8 +470,8 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/操作系统/" target="_blank">
+                            <span class="chip bg-color">操作系统</span>
                         </a>
                         
                     </div>
@@ -474,32 +481,33 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/23/rpc-34-server-diao-shi/" target="_blank">
+                    <a href="/2023/02/14/cao-zuo-xi-tong-01-ji-suan-ji-cao-zuo-xi-tong-zong-lan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="RPC 系列（三十四）：brpc Server 的调试方法">
+                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="操作系统系列（一）：计算机操作系统总览" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十四）：brpc Server 的调试方法</span>
+                            <span class="card-title">操作系统系列（一）：计算机操作系统总览</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            工作线程是否够用查看 /vars/bthread_worker_count 和 /vars/bthread_worker_usage，分别是工作线程的个数和正在被使用的工作线程个数。如果 usage 和 count 接近，说明线程不够用了。
+                            本文对计算机操作系统的核心知识做一次系统梳理：从操作系统的基本特征与基本功能出发，依次覆盖进程管理、死锁、内存管理、设备管理与链接等主题，帮助读者建立起对操作系统的整体认识。
+一、概述基本特征1. 并发并发是指宏观上在一段时间内能同时运行多
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-23
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/操作系统/" class="post-category" target="_blank">
+                                    操作系统
                                 </a>
                                 
                                 
@@ -510,8 +518,8 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/操作系统/" target="_blank">
+                            <span class="chip bg-color">操作系统</span>
                         </a>
                         
                     </div>
@@ -521,42 +529,34 @@ Client 指发起请求的一端，在 brpc 中没有对应的实体，取而代�
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/16/rpc-33-lian-jie-guan-li/" target="_blank">
+                    <a href="/2023/02/13/cao-zuo-xi-tong-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="RPC 系列（三十三）：brpc 的连接管理">
+                            <img src="/medias/featureimages/bing-20260912.jpg" class="responsive-img" alt="操作系统系列导读" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十三）：brpc 的连接管理</span>
+                            <span class="card-title">操作系统系列导读</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            /connections 服务可以查看所有的连接。一个典型的页面如下。
-server 端的连接（server_socket_count: 5）：
-
-
-
-CreatedTime
-RemoteSide
-SSL
-Protocol
-fd
-Bytes
+                            操作系统是所有软件的地基：进程、内存、文件、设备，每一层抽象都值得理解。这个系列先建立操作系统的整体认知，再深入 CPU 缓存这一最贴近代码性能的硬件细节。
+系列文章
+计算机操作系统总览：基本特征、进程管理、死锁、内存管理、设备管理与链接（
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-16
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/操作系统/" class="post-category" target="_blank">
+                                    操作系统
                                 </a>
                                 
                                 
@@ -567,8 +567,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/操作系统/" target="_blank">
+                            <span class="chip bg-color">操作系统</span>
                         </a>
                         
                     </div>
@@ -578,32 +578,33 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/09/rpc-32-vars-bian-liang/" target="_blank">
+                    <a href="/2023/02/07/git-06-che-di-gao-dong-rebase/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="RPC 系列（三十二）：brpc 的 vars 变量">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Git 系列（六）：这一次彻底搞懂 Git Rebase" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十二）：brpc 的 vars 变量</span>
+                            <span class="card-title">Git 系列（六）：这一次彻底搞懂 Git Rebase</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            bvar 是多线程环境下的计数器类库，方便记录和查看用户程序中的各类数值，它利用了 thread local 存储减少了 cache bouncing，相比 UbMonitor（百度内的老计数器库）几乎不会给程序增加性能开销，也快于竞争频繁
+                            使用 Git 已经好几年了，却始终只是熟悉一些常用的操作。对于 Git Rebase 却很少用到，直到这一次，不得不用。
+一、起因上线构建的过程中扫了一眼代码变更，突然发现，commit 提交竟然多达 62 次。我们来看看都提交了什么东西：
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-09
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-02-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -614,8 +615,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -625,32 +626,33 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/04/02/rpc-31-bvar-zhi-biao/" target="_blank">
+                    <a href="/2023/01/31/git-05-merge-cuo-wu-fen-zhi-hui-tui/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="RPC 系列（三十一）：bvar 与性能指标">
+                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="Git 系列（五）：merge 了错误分支，如何回退到 merge 前的状态" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十一）：bvar 与性能指标</span>
+                            <span class="card-title">Git 系列（五）：merge 了错误分支，如何回退到 merge 前的状态</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            bvar 是多线程环境下的计数器类库，方便记录和查看用户程序中的各类数值。它利用了 thread local 存储减少了 cache bouncing，相比 UbMonitor（百度内的老计数器库）几乎不会给程序增加性能开销，也快于竞争频繁
+                            在日常开发中，合并错分支是时有发生的事：本想合并别的分支，一不小心 merge 了错误的分支。下面通过一个典型的场景，看看如何优雅地回退到 merge 之前的状态。
+问题场景当前是 master 分支，小明和小王在中午 12 点分别新建了 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-04-02
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-31
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -661,8 +663,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -672,32 +674,33 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/03/26/rpc-30-rpcz-guan-ce/" target="_blank">
+                    <a href="/2023/01/24/git-04-fen-chi-tou-zhi-zhen/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="RPC 系列（三十）：用 rpcz 观测 RPC">
+                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="Git 系列（四）：分离头指针（detached HEAD）及解决办法" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（三十）：用 rpcz 观测 RPC</span>
+                            <span class="card-title">Git 系列（四）：分离头指针（detached HEAD）及解决办法</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            用户能通过 /rpcz 看到最近请求的详细信息，并可以插入注释（annotation）。不同于 tracing system（如 Dapper）以全局视角看到整体系统的延时分布，rpcz 更多是一个调试工具。虽然角色有所不同，但在 brpc
+                            我的博客是用 Hexo 生成的静态网站，文章内容用 Git 作版本控制。前几天在一次提交之后，发现提交的内容不见了，到底发生了什么？
+案件回放当时我认为自己正处在 master 分支上，编辑提交后随手查看了一下 git log，发现 mas
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-03-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-24
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -708,8 +711,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -719,32 +722,34 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/03/19/rpc-29-gflags-pei-zhi/" target="_blank">
+                    <a href="/2023/01/17/git-03-xiu-gai-yuan-cheng-cang-ku-di-zhi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="RPC 系列（二十九）：brpc 的 gflags 配置">
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Git 系列（三）：修改远程仓库地址" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十九）：brpc 的 gflags 配置</span>
+                            <span class="card-title">Git 系列（三）：修改远程仓库地址</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            brpc 使用 gflags 管理配置。如果你的程序也使用 gflags，那么你应该已经可以修改和 brpc 相关的 flags，你可以浏览 flags 服务了解每个 flag 的具体功能。如果你的程序还没有使用 gflags，我们建议你使
+                            某天突然 IT 部门告知服务器要更换地址了，本地有 clone 出来的 git 库，则需要修改一下 origin 的地址，以便能继续 push 和 pull。
+修改方法在命令行、项目所在目录下执行：
+$ git remote set-url
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-03-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -755,8 +760,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -766,32 +771,32 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/03/12/rpc-28-cuo-wu-ma/" target="_blank">
+                    <a href="/2023/01/10/git-02-ben-di-yu-yuan-cheng-fen-zhi-guan-lian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="RPC 系列（二十八）：brpc 错误码">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="Git 系列（二）：本地分支与远程分支如何关联" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十八）：brpc 错误码</span>
+                            <span class="card-title">Git 系列（二）：本地分支与远程分支如何关联</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            错误码与 Controllerbrpc 使用 brpc::Controller 设置和获取一次 RPC 的参数，Controller::ErrorCode() 和 Controller::ErrorText() 则分别是该次 RPC 的错误
+                            在日常协作中经常会遇到两个问题：一是如何把本地新建的分支同步到远程分支上（该分支在远程上还没有）；二是如何在本地把远程新建的分支同步到本地（本地还没有该分支）。要解答这两个问题，需要先了解 Git 的跟踪分支（tracking branch
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-03-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-10
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -802,8 +807,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -813,32 +818,32 @@ Bytes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/03/05/rpc-27-zi-ding-yi-xie-yi/" target="_blank">
+                    <a href="/2023/01/03/git-01-clone-pull-fetch-qu-bie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="RPC 系列（二十七）：brpc 自定义协议">
+                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="Git 系列（一）：git clone、git pull 与 git fetch 的区别" loading="lazy">
                             
-                            <span class="card-title">RPC 系列（二十七）：brpc 自定义协议</span>
+                            <span class="card-title">Git 系列（一）：git clone、git pull 与 git fetch 的区别</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            server 端多协议brpc server 一个端口支持多种协议，大部分时候这对部署和运维更加方便。由于不同协议的格式大相径庭，严格地来说，一个端口很难无二义地支持所有协议。出于解耦和可扩展性的考虑，也不太可能集中式地构建一个针对所有协议
+                            最近在一个学习小组里学习 AI 的课程，所有的学习资料和 homework 都放在 GitLab 上。今天一个小队友从 GitLab 上拉取仓库的时候问起了这个问题：git clone、git pull 和 git fetch 到底有什么区
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-03-05
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-03
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/bRPC/" class="post-category" target="_blank">
-                                    bRPC
+                                <a href="/categories/Git/" class="post-category" target="_blank">
+                                    Git
                                 </a>
                                 
                                 
@@ -849,8 +854,8 @@ Bytes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/bRPC/" target="_blank">
-                            <span class="chip bg-color">bRPC</span>
+                        <a href="/tags/Git/" target="_blank">
+                            <span class="chip bg-color">Git</span>
                         </a>
                         
                     </div>
@@ -859,12 +864,22 @@ Bytes
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -875,7 +890,7 @@ Bytes
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">7 / 28</div>
+            <div class="center-align b-text-gray">7 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -888,6 +903,10 @@ Bytes
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -896,29 +915,13 @@ Bytes
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -949,14 +952,12 @@ Bytes
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -966,7 +967,7 @@ Bytes
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -988,15 +989,7 @@ Bytes
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1005,8 +998,110 @@ Bytes
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1036,12 +1131,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1050,8 +1145,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1068,8 +1161,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

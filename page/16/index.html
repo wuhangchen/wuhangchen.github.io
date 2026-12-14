@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,357 +287,27 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/10/cmake-09-jian-ce-cao-zuo-xi-tong/" target="_blank">
+                    <a href="/2022/03/22/xing-neng-you-hua-07-ipcs-ming-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="CMake 系列（九）：检测操作系统">
+                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="性能优化系列（七）：ipcs —— 查询进程间通信状态" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（九）：检测操作系统</span>
+                            <span class="card-title">性能优化系列（七）：ipcs —— 查询进程间通信状态</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMake 是一组跨平台工具。不过，了解操作系统（OS）上执行的配置或构建步骤也很重要，与操作系统相关的 CMake 代码会根据操作系统启用条件编译，或者在可用或必要时使用特定于编译器的扩展。本示例中，我们将通过一个不需要编译任何源代码的示
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-10
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/05/03/cmake-08-jiao-ben-kong-zhi-liu/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="CMake 系列（八）：脚本控制流">
-                            
-                            <span class="card-title">CMake 系列（八）：脚本控制流</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            本章前面的示例中，已经使用过 if-else-endif。CMake 还提供了创建循环的语言工具：foreach-endforeach 和 while-endwhile。两者都可以与 break() 结合使用，以便尽早从循环中跳出。本示例将
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-03
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/04/26/cmake-07-she-zhi-bian-yi-qi-xuan-xiang/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="CMake 系列（七）：设置编译器选项">
-                            
-                            <span class="card-title">CMake 系列（七）：设置编译器选项</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            前面的示例展示了如何探测 CMake，从而获得关于编译器的信息，以及如何切换项目中的编译器。本篇的任务是控制项目的编译器标志。CMake 为调整或扩展编译器标志提供了很大的灵活性，可以选择下面两种方法：
-
-CMake 将编译选项视为目标属性
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-26
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/04/19/cmake-06-qie-huan-gou-jian-lei-xing/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260914.jpg" class="responsive-img" alt="CMake 系列（六）：切换构建类型">
-                            
-                            <span class="card-title">CMake 系列（六）：切换构建类型</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            CMake 可以配置构建类型，例如 Debug、Release 等。配置时，可以为 Debug 或 Release 构建设置相关的选项或属性，例如编译器和链接器标志。控制生成构建系统使用的配置变量是 CMAKE_BUILD_TYPE。该变量
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-19
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/04/12/cmake-05-zhi-ding-bian-yi-qi/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="CMake 系列（五）：指定编译器">
-                            
-                            <span class="card-title">CMake 系列（五）：指定编译器</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            前面的示例中，我们还没有过多考虑如何选择编译器。CMake 可以根据平台和生成器选择编译器，还能将编译器标志设置为默认值。然而，我们通常希望能够控制编译器的选择。后面的示例中，我们还将考虑构建类型的选择，并展示如何控制编译器标志。
-
-提示：
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-12
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/04/05/cmake-04-yong-tiao-jian-kong-zhi-bian-yi/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="CMake 系列（四）：用条件控制编译">
-                            
-                            <span class="card-title">CMake 系列（四）：用条件控制编译</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            前面几篇的示例比较简单，CMake 的执行流是线性的：从一组源文件到单个可执行文件，或者再生成静态库/动态库。为了确保完全控制构建项目、配置、编译和链接所涉及的所有步骤的执行流，CMake 提供了自己的语言。本篇将探索条件结构 if-els
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-05
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/03/29/cmake-03-gou-jian-he-lian-jie-jing-tai-ku-yu-dong-tai-ku/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="CMake 系列（三）：构建和链接静态库与动态库">
-                            
-                            <span class="card-title">CMake 系列（三）：构建和链接静态库与动态库</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            上一篇中，我们只用单个源文件构建可执行文件。实际项目中往往会有多个源文件，通常分布在不同子目录中。这种实践有助于理顺项目的源代码结构，支持模块化、代码重用和关注点分离，还可以简化并加速项目的重新编译。本篇将展示如何将源代码编译成库，以及如何
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-29
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/03/22/cmake-02-qie-huan-gou-jian-sheng-cheng-qi/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="CMake 系列（二）：切换构建生成器">
-                            
-                            <span class="card-title">CMake 系列（二）：切换构建生成器</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            CMake 是一个构建系统生成器，可以使用单个 CMakeLists.txt 为不同平台上的不同工具集配置项目。您可以在 CMakeLists.txt 中描述构建系统必须执行的操作，以配置并编译代码；基于这些指令，CMake 将为所选的构建
+                            ipcs 是 Linux 下显示进程间通信设施状态的工具，可以显示消息队列、共享内存和信号量的信息。对于程序员非常有用，普通的系统管理员一般用不到此指令。
+IPC 资源查询查看系统使用的 IPC 资源$ ipcs
+输出示例：
+------ 
                             
                         </div>
                         <div class="publish-info">
@@ -641,8 +318,8 @@ CMake 将编译选项视为目标属性
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -653,8 +330,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -664,22 +341,70 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/15/cmake-01-bian-yi-di-yi-ge-ke-zhi-xing-wen-jian/" target="_blank">
+                    <a href="/2022/03/18/go-11-defer-guan-jian-zi-de-shi-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="CMake 系列（一）：编译第一个可执行文件">
+                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="Go 系列（十一）：defer 关键字的实现" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（一）：编译第一个可执行文件</span>
+                            <span class="card-title">Go 系列（十一）：defer 关键字的实现</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本篇将演示如何用 CMake 配置并构建一个最简单的项目：整个项目只有一个源文件，最终生成一个可执行文件。我们以 C++ 为例进行讨论。
+                            defer 和 go 一样都是 Go 语言提供的关键字。defer 用于资源的释放，会在函数返回之前进行调用，一般采用如下模式：
+f, err := os.Open(filename)
+if err != nil {
+    panic(e
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-18
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
 
-提示：本示例在 CMake 3.5 或更高版本中有效，并已在 GNU/Linux、macOS 和 W
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/03/15/xing-neng-you-hua-06-lsof-ming-ling/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261014.jpg" class="responsive-img" alt="性能优化系列（六）：lsof —— 一切皆文件" loading="lazy">
+                            
+                            <span class="card-title">性能优化系列（六）：lsof —— 一切皆文件</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            lsof（list open files）是一个查看当前系统文件的工具。在 Linux 环境下，任何事物都以文件的形式存在，通过文件不仅可以访问常规数据，还可以访问网络连接和硬件。例如传输控制协议（TCP）和用户数据报协议（UDP）套接字等
                             
                         </div>
                         <div class="publish-info">
@@ -690,8 +415,8 @@ CMake 将编译选项视为目标属性
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -702,8 +427,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -713,32 +438,33 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/14/cmake-xi-lie-dao-du/" target="_blank">
+                    <a href="/2022/03/13/go-10-bi-bao-de-shi-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260912.jpg" class="responsive-img" alt="CMake 系列导读：从第一个可执行文件到工程化构建的完整路径">
+                            <img src="/medias/featureimages/bing-20260928.jpg" class="responsive-img" alt="Go 系列（十）：闭包的实现" loading="lazy">
                             
-                            <span class="card-title">CMake 系列导读：从第一个可执行文件到工程化构建的完整路径</span>
+                            <span class="card-title">Go 系列（十）：闭包的实现</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列把 CMake 的核心用法整理成了一条由浅入深的完整路径：从把单个源文件编译成可执行文件的第一步开始，经过构建类型与编译器选项的精细控制，进入操作系统与外部库的环境检测，再到函数、宏、模块化的工程化组织，最后以动态库链接和 GDB 
+                            闭包是由函数及其相关引用环境组合而成的实体（即：闭包 = 函数 + 引用环境）。
+Go 中的闭包闭包是函数式语言中的概念，没有研究过函数式语言的用户可能很难理解闭包的强大，相关的概念超出了本书的范围。Go 语言是支持闭包的，这里只是简单地讲
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -749,8 +475,8 @@ CMake 将编译选项视为目标属性
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -760,21 +486,21 @@ CMake 将编译选项视为目标属性
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/08/boost-boost-split-shi-yong/" target="_blank">
+                    <a href="/2022/03/08/go-09-interface-de-nei-bu-shi-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="Boost string_algo：split() 字符串切分">
+                            <img src="/medias/featureimages/bing-20261012.jpg" class="responsive-img" alt="Go 系列（九）：interface 的内部实现" loading="lazy">
                             
-                            <span class="card-title">Boost string_algo：split() 字符串切分</span>
+                            <span class="card-title">Go 系列（九）：interface 的内部实现</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            使用 boost::split() 之前，需要先引用头文件 &lt;boost/algorithm/string.hpp&gt;。
-boost::split() 函数用于切割 string 字符串，将切割之后的字符串放到一个 std::ve
+                            interface 是 Go 语言中最成功的设计之一。空的 interface 可以被当作“鸭子”类型使用，它使得 Go 这样的静态语言拥有了一定的动态性，但却又不损失静态语言在类型安全方面拥有的编译时检查的优势。
+依赖于接口而不是实现，优
                             
                         </div>
                         <div class="publish-info">
@@ -785,8 +511,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -797,8 +523,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -808,23 +534,121 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/03/01/boost-property-tree/" target="_blank">
+                    <a href="/2022/03/08/xing-neng-you-hua-05-ldd-ming-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="Boost property_tree：配置与数据解析">
+                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="性能优化系列（五）：ldd —— 查看程序依赖库" loading="lazy">
                             
-                            <span class="card-title">Boost property_tree：配置与数据解析</span>
+                            <span class="card-title">性能优化系列（五）：ldd —— 查看程序依赖库</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            既然 Boost 提供了 property_tree 这样好的工具来给 C++ 解析 XML 和 JSON，必须要留有一定的篇幅来讲它。
-原先项目中使用到了 JSON，需要用 C++ 解析一段返回值，JSON 格式如下：
+                            ldd 的作用：用来查看程序运行所需的共享库，常用来解决程序因缺少某个库文件而不能运行的一些问题。
+使用示例示例：查看 test 程序运行所依赖的库：
+ldd test
+libstdc++.so.6 =&gt; /usr/lib64/lib
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-08
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/03/03/go-08-map-de-di-ceng-shi-xian/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Go 系列（八）：map 的底层实现" loading="lazy">
+                            
+                            <span class="card-title">Go 系列（八）：map 的底层实现</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            Go 中的 map 在底层是用哈希表实现的，你可以在 $GOROOT/src/pkg/runtime/hashmap.goc 找到它的实现。
+数据结构哈希表的数据结构中一些关键的域如下所示：
+struct Hmap
 {
-  &quot
+    uint8 
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-03
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/03/01/xing-neng-you-hua-04-sar-ming-ling/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="性能优化系列（四）：sar —— 找出系统瓶颈的利器" loading="lazy">
+                            
+                            <span class="card-title">性能优化系列（四）：sar —— 找出系统瓶颈的利器</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            sar 是 System Activity Reporter（系统活动情况报告）的缩写。sar 工具将对系统当前的状态进行取样，然后通过计算数据和比例来表达系统的当前运行状态。它的特点是可以连续对系统取样，获得大量的取样数据；取样数据和分析
                             
                         </div>
                         <div class="publish-info">
@@ -835,8 +659,8 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -847,8 +671,205 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/26/go-07-slice-de-nei-bu-shi-xian/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="Go 系列（七）：slice 的内部实现" loading="lazy">
+                            
+                            <span class="card-title">Go 系列（七）：slice 的内部实现</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            一个 slice 是一个数组某个部分的引用。在内存中，它是一个包含 3 个域的结构体：指向 slice 中第一个元素的指针、slice 的长度，以及 slice 的容量。长度是下标操作的上界，如 x[i] 中 i 必须小于长度；容量是分割操
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-26
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/22/xing-neng-you-hua-03-iostat-ming-ling/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="性能优化系列（三）：iostat —— 监视 I/O 子系统" loading="lazy">
+                            
+                            <span class="card-title">性能优化系列（三）：iostat —— 监视 I/O 子系统</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            iostat 是 I/O statistics（输入/输出统计）的缩写，用来动态监视系统的磁盘操作活动。
+命令功能通过 iostat 可以方便地查看 CPU、网卡、tty 设备、磁盘、CD-ROM 等等设备的活动情况和负载信息。
+工具实例实
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-22
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/21/go-06-nil-de-yu-yi/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="Go 系列（六）：nil 的语义" loading="lazy">
+                            
+                            <span class="card-title">Go 系列（六）：nil 的语义</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            什么？nil 是一种数据结构么？为什么会讲到它，没搞错吧？没搞错。不仅仅是 Go 语言中，每门语言中 nil 都是非常重要的，它代表的是空值的语义。
+在不同语言中，表示空这个概念都有细微不同。比如在 scheme 语言（一种 Lisp 方言
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-21
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/16/go-05-zhi-zhen-sheng-ming-yu-qu-di-zhi/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="Go 系列（五）：指针声明 * 与取地址 &" loading="lazy">
+                            
+                            <span class="card-title">Go 系列（五）：指针声明 * 与取地址 &</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            类型 *T 是指向 T 类型值的指针，其零值为 nil。
+var p *int
+&amp; 操作符会生成一个指向其操作数的指针。
+i := 42
+p = &amp;i
+* 操作符表示指针指向的底层值。
+fmt.Println(*p) // 
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-16
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -857,12 +878,22 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -873,7 +904,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">16 / 28</div>
+            <div class="center-align b-text-gray">16 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -886,6 +917,10 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -894,29 +929,13 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -947,14 +966,12 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -964,7 +981,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -986,15 +1003,7 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1003,8 +1012,110 @@ boost::split() 函数用于切割 string 字符串，将切割之后的字符串
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1034,12 +1145,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1048,8 +1159,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1066,8 +1175,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

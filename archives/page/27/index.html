@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -257,12 +264,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -321,7 +328,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         },
         calendar: [{
             left: 'center',
-            range: ["2025-10-14", "2026-10-14"],
+            range: ["2025-12-14", "2026-12-14"],
             cellSize: [13, 13],
             splitLine: {
                 show: false
@@ -347,7 +354,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             type: 'heatmap',
             coordinateSystem: 'calendar',
             calendarIndex: 0,
-            data: [["2025-10-14", 0], ["2025-10-15", 0], ["2025-10-16", 0], ["2025-10-17", 0], ["2025-10-18", 0], ["2025-10-19", 0], ["2025-10-20", 0], ["2025-10-21", 0], ["2025-10-22", 0], ["2025-10-23", 0], ["2025-10-24", 0], ["2025-10-25", 0], ["2025-10-26", 0], ["2025-10-27", 0], ["2025-10-28", 0], ["2025-10-29", 0], ["2025-10-30", 0], ["2025-10-31", 0], ["2025-11-01", 0], ["2025-11-02", 0], ["2025-11-03", 0], ["2025-11-04", 0], ["2025-11-05", 0], ["2025-11-06", 0], ["2025-11-07", 0], ["2025-11-08", 0], ["2025-11-09", 0], ["2025-11-10", 0], ["2025-11-11", 0], ["2025-11-12", 0], ["2025-11-13", 0], ["2025-11-14", 0], ["2025-11-15", 0], ["2025-11-16", 0], ["2025-11-17", 0], ["2025-11-18", 0], ["2025-11-19", 0], ["2025-11-20", 0], ["2025-11-21", 0], ["2025-11-22", 0], ["2025-11-23", 0], ["2025-11-24", 0], ["2025-11-25", 0], ["2025-11-26", 0], ["2025-11-27", 0], ["2025-11-28", 0], ["2025-11-29", 0], ["2025-11-30", 0], ["2025-12-01", 0], ["2025-12-02", 0], ["2025-12-03", 0], ["2025-12-04", 0], ["2025-12-05", 0], ["2025-12-06", 0], ["2025-12-07", 0], ["2025-12-08", 0], ["2025-12-09", 0], ["2025-12-10", 0], ["2025-12-11", 0], ["2025-12-12", 0], ["2025-12-13", 0], ["2025-12-14", 0], ["2025-12-15", 0], ["2025-12-16", 0], ["2025-12-17", 0], ["2025-12-18", 0], ["2025-12-19", 0], ["2025-12-20", 0], ["2025-12-21", 0], ["2025-12-22", 0], ["2025-12-23", 0], ["2025-12-24", 0], ["2025-12-25", 1], ["2025-12-26", 0], ["2025-12-27", 0], ["2025-12-28", 0], ["2025-12-29", 0], ["2025-12-30", 0], ["2025-12-31", 0], ["2026-01-01", 1], ["2026-01-02", 0], ["2026-01-03", 0], ["2026-01-04", 0], ["2026-01-05", 0], ["2026-01-06", 1], ["2026-01-07", 0], ["2026-01-08", 0], ["2026-01-09", 1], ["2026-01-10", 0], ["2026-01-11", 1], ["2026-01-12", 0], ["2026-01-13", 0], ["2026-01-14", 0], ["2026-01-15", 0], ["2026-01-16", 1], ["2026-01-17", 0], ["2026-01-18", 0], ["2026-01-19", 0], ["2026-01-20", 0], ["2026-01-21", 1], ["2026-01-22", 0], ["2026-01-23", 0], ["2026-01-24", 0], ["2026-01-25", 0], ["2026-01-26", 1], ["2026-01-27", 0], ["2026-01-28", 0], ["2026-01-29", 0], ["2026-01-30", 0], ["2026-01-31", 1], ["2026-02-01", 0], ["2026-02-02", 0], ["2026-02-03", 0], ["2026-02-04", 0], ["2026-02-05", 1], ["2026-02-06", 0], ["2026-02-07", 0], ["2026-02-08", 0], ["2026-02-09", 0], ["2026-02-10", 1], ["2026-02-11", 0], ["2026-02-12", 0], ["2026-02-13", 0], ["2026-02-14", 0], ["2026-02-15", 1], ["2026-02-16", 1], ["2026-02-17", 0], ["2026-02-18", 0], ["2026-02-19", 0], ["2026-02-20", 1], ["2026-02-21", 0], ["2026-02-22", 0], ["2026-02-23", 0], ["2026-02-24", 0], ["2026-02-25", 1], ["2026-02-26", 0], ["2026-02-27", 0], ["2026-02-28", 0], ["2026-03-01", 0], ["2026-03-02", 1], ["2026-03-03", 0], ["2026-03-04", 0], ["2026-03-05", 1], ["2026-03-06", 0], ["2026-03-07", 1], ["2026-03-08", 0], ["2026-03-09", 0], ["2026-03-10", 0], ["2026-03-11", 0], ["2026-03-12", 1], ["2026-03-13", 0], ["2026-03-14", 0], ["2026-03-15", 0], ["2026-03-16", 0], ["2026-03-17", 1], ["2026-03-18", 0], ["2026-03-19", 0], ["2026-03-20", 0], ["2026-03-21", 0], ["2026-03-22", 1], ["2026-03-23", 0], ["2026-03-24", 0], ["2026-03-25", 0], ["2026-03-26", 0], ["2026-03-27", 0], ["2026-03-28", 0], ["2026-03-29", 0], ["2026-03-30", 0], ["2026-03-31", 0], ["2026-04-01", 0], ["2026-04-02", 0], ["2026-04-03", 0], ["2026-04-04", 0], ["2026-04-05", 0], ["2026-04-06", 0], ["2026-04-07", 0], ["2026-04-08", 0], ["2026-04-09", 0], ["2026-04-10", 0], ["2026-04-11", 0], ["2026-04-12", 0], ["2026-04-13", 0], ["2026-04-14", 0], ["2026-04-15", 0], ["2026-04-16", 0], ["2026-04-17", 0], ["2026-04-18", 0], ["2026-04-19", 0], ["2026-04-20", 0], ["2026-04-21", 0], ["2026-04-22", 0], ["2026-04-23", 0], ["2026-04-24", 0], ["2026-04-25", 0], ["2026-04-26", 0], ["2026-04-27", 0], ["2026-04-28", 0], ["2026-04-29", 0], ["2026-04-30", 0], ["2026-05-01", 0], ["2026-05-02", 0], ["2026-05-03", 0], ["2026-05-04", 0], ["2026-05-05", 0], ["2026-05-06", 0], ["2026-05-07", 0], ["2026-05-08", 0], ["2026-05-09", 0], ["2026-05-10", 0], ["2026-05-11", 0], ["2026-05-12", 0], ["2026-05-13", 0], ["2026-05-14", 0], ["2026-05-15", 0], ["2026-05-16", 0], ["2026-05-17", 0], ["2026-05-18", 0], ["2026-05-19", 0], ["2026-05-20", 0], ["2026-05-21", 0], ["2026-05-22", 0], ["2026-05-23", 0], ["2026-05-24", 0], ["2026-05-25", 0], ["2026-05-26", 0], ["2026-05-27", 0], ["2026-05-28", 0], ["2026-05-29", 0], ["2026-05-30", 0], ["2026-05-31", 0], ["2026-06-01", 0], ["2026-06-02", 0], ["2026-06-03", 0], ["2026-06-04", 0], ["2026-06-05", 0], ["2026-06-06", 0], ["2026-06-07", 0], ["2026-06-08", 0], ["2026-06-09", 0], ["2026-06-10", 0], ["2026-06-11", 0], ["2026-06-12", 0], ["2026-06-13", 0], ["2026-06-14", 0], ["2026-06-15", 0], ["2026-06-16", 0], ["2026-06-17", 0], ["2026-06-18", 0], ["2026-06-19", 0], ["2026-06-20", 0], ["2026-06-21", 0], ["2026-06-22", 0], ["2026-06-23", 0], ["2026-06-24", 0], ["2026-06-25", 0], ["2026-06-26", 0], ["2026-06-27", 0], ["2026-06-28", 0], ["2026-06-29", 0], ["2026-06-30", 0], ["2026-07-01", 0], ["2026-07-02", 0], ["2026-07-03", 0], ["2026-07-04", 0], ["2026-07-05", 0], ["2026-07-06", 0], ["2026-07-07", 0], ["2026-07-08", 0], ["2026-07-09", 0], ["2026-07-10", 0], ["2026-07-11", 0], ["2026-07-12", 0], ["2026-07-13", 0], ["2026-07-14", 0], ["2026-07-15", 0], ["2026-07-16", 0], ["2026-07-17", 0], ["2026-07-18", 0], ["2026-07-19", 0], ["2026-07-20", 0], ["2026-07-21", 0], ["2026-07-22", 0], ["2026-07-23", 0], ["2026-07-24", 0], ["2026-07-25", 0], ["2026-07-26", 0], ["2026-07-27", 0], ["2026-07-28", 0], ["2026-07-29", 0], ["2026-07-30", 0], ["2026-07-31", 0], ["2026-08-01", 0], ["2026-08-02", 0], ["2026-08-03", 0], ["2026-08-04", 0], ["2026-08-05", 0], ["2026-08-06", 0], ["2026-08-07", 0], ["2026-08-08", 0], ["2026-08-09", 0], ["2026-08-10", 0], ["2026-08-11", 0], ["2026-08-12", 0], ["2026-08-13", 0], ["2026-08-14", 0], ["2026-08-15", 0], ["2026-08-16", 0], ["2026-08-17", 0], ["2026-08-18", 0], ["2026-08-19", 0], ["2026-08-20", 0], ["2026-08-21", 0], ["2026-08-22", 0], ["2026-08-23", 0], ["2026-08-24", 0], ["2026-08-25", 0], ["2026-08-26", 0], ["2026-08-27", 0], ["2026-08-28", 0], ["2026-08-29", 0], ["2026-08-30", 0], ["2026-08-31", 0], ["2026-09-01", 0], ["2026-09-02", 0], ["2026-09-03", 0], ["2026-09-04", 0], ["2026-09-05", 0], ["2026-09-06", 0], ["2026-09-07", 0], ["2026-09-08", 0], ["2026-09-09", 0], ["2026-09-10", 0], ["2026-09-11", 0], ["2026-09-12", 0], ["2026-09-13", 0], ["2026-09-14", 0], ["2026-09-15", 0], ["2026-09-16", 0], ["2026-09-17", 0], ["2026-09-18", 0], ["2026-09-19", 0], ["2026-09-20", 0], ["2026-09-21", 0], ["2026-09-22", 0], ["2026-09-23", 0], ["2026-09-24", 0], ["2026-09-25", 0], ["2026-09-26", 0], ["2026-09-27", 0], ["2026-09-28", 0], ["2026-09-29", 0], ["2026-09-30", 0], ["2026-10-01", 0], ["2026-10-02", 0], ["2026-10-03", 0], ["2026-10-04", 0], ["2026-10-05", 0], ["2026-10-06", 0], ["2026-10-07", 0], ["2026-10-08", 0], ["2026-10-09", 0], ["2026-10-10", 0], ["2026-10-11", 0], ["2026-10-12", 0], ["2026-10-13", 0], ["2026-10-14", 0]]
+            data: [["2025-12-14", 0], ["2025-12-15", 0], ["2025-12-16", 0], ["2025-12-17", 0], ["2025-12-18", 0], ["2025-12-19", 0], ["2025-12-20", 0], ["2025-12-21", 0], ["2025-12-22", 0], ["2025-12-23", 0], ["2025-12-24", 0], ["2025-12-25", 1], ["2025-12-26", 0], ["2025-12-27", 0], ["2025-12-28", 0], ["2025-12-29", 0], ["2025-12-30", 0], ["2025-12-31", 0], ["2026-01-01", 1], ["2026-01-02", 0], ["2026-01-03", 0], ["2026-01-04", 0], ["2026-01-05", 0], ["2026-01-06", 1], ["2026-01-07", 0], ["2026-01-08", 0], ["2026-01-09", 1], ["2026-01-10", 0], ["2026-01-11", 1], ["2026-01-12", 0], ["2026-01-13", 0], ["2026-01-14", 0], ["2026-01-15", 0], ["2026-01-16", 1], ["2026-01-17", 0], ["2026-01-18", 0], ["2026-01-19", 0], ["2026-01-20", 0], ["2026-01-21", 1], ["2026-01-22", 0], ["2026-01-23", 0], ["2026-01-24", 0], ["2026-01-25", 0], ["2026-01-26", 1], ["2026-01-27", 0], ["2026-01-28", 0], ["2026-01-29", 0], ["2026-01-30", 0], ["2026-01-31", 1], ["2026-02-01", 0], ["2026-02-02", 0], ["2026-02-03", 0], ["2026-02-04", 0], ["2026-02-05", 1], ["2026-02-06", 0], ["2026-02-07", 0], ["2026-02-08", 0], ["2026-02-09", 0], ["2026-02-10", 1], ["2026-02-11", 0], ["2026-02-12", 0], ["2026-02-13", 0], ["2026-02-14", 0], ["2026-02-15", 1], ["2026-02-16", 1], ["2026-02-17", 0], ["2026-02-18", 0], ["2026-02-19", 0], ["2026-02-20", 1], ["2026-02-21", 0], ["2026-02-22", 0], ["2026-02-23", 0], ["2026-02-24", 0], ["2026-02-25", 1], ["2026-02-26", 0], ["2026-02-27", 0], ["2026-02-28", 0], ["2026-03-01", 0], ["2026-03-02", 1], ["2026-03-03", 0], ["2026-03-04", 0], ["2026-03-05", 1], ["2026-03-06", 0], ["2026-03-07", 1], ["2026-03-08", 0], ["2026-03-09", 0], ["2026-03-10", 0], ["2026-03-11", 0], ["2026-03-12", 1], ["2026-03-13", 0], ["2026-03-14", 0], ["2026-03-15", 0], ["2026-03-16", 0], ["2026-03-17", 1], ["2026-03-18", 0], ["2026-03-19", 0], ["2026-03-20", 0], ["2026-03-21", 0], ["2026-03-22", 1], ["2026-03-23", 0], ["2026-03-24", 0], ["2026-03-25", 0], ["2026-03-26", 0], ["2026-03-27", 2], ["2026-03-28", 0], ["2026-03-29", 0], ["2026-03-30", 0], ["2026-03-31", 0], ["2026-04-01", 0], ["2026-04-02", 0], ["2026-04-03", 1], ["2026-04-04", 0], ["2026-04-05", 0], ["2026-04-06", 0], ["2026-04-07", 0], ["2026-04-08", 0], ["2026-04-09", 0], ["2026-04-10", 1], ["2026-04-11", 0], ["2026-04-12", 0], ["2026-04-13", 0], ["2026-04-14", 0], ["2026-04-15", 0], ["2026-04-16", 0], ["2026-04-17", 1], ["2026-04-18", 0], ["2026-04-19", 0], ["2026-04-20", 0], ["2026-04-21", 0], ["2026-04-22", 0], ["2026-04-23", 0], ["2026-04-24", 1], ["2026-04-25", 0], ["2026-04-26", 0], ["2026-04-27", 0], ["2026-04-28", 0], ["2026-04-29", 0], ["2026-04-30", 0], ["2026-05-01", 1], ["2026-05-02", 0], ["2026-05-03", 0], ["2026-05-04", 0], ["2026-05-05", 0], ["2026-05-06", 0], ["2026-05-07", 0], ["2026-05-08", 1], ["2026-05-09", 0], ["2026-05-10", 0], ["2026-05-11", 0], ["2026-05-12", 0], ["2026-05-13", 0], ["2026-05-14", 0], ["2026-05-15", 0], ["2026-05-16", 0], ["2026-05-17", 0], ["2026-05-18", 0], ["2026-05-19", 0], ["2026-05-20", 0], ["2026-05-21", 0], ["2026-05-22", 0], ["2026-05-23", 0], ["2026-05-24", 0], ["2026-05-25", 0], ["2026-05-26", 0], ["2026-05-27", 0], ["2026-05-28", 0], ["2026-05-29", 0], ["2026-05-30", 0], ["2026-05-31", 0], ["2026-06-01", 0], ["2026-06-02", 0], ["2026-06-03", 0], ["2026-06-04", 0], ["2026-06-05", 0], ["2026-06-06", 0], ["2026-06-07", 0], ["2026-06-08", 0], ["2026-06-09", 0], ["2026-06-10", 0], ["2026-06-11", 0], ["2026-06-12", 0], ["2026-06-13", 0], ["2026-06-14", 0], ["2026-06-15", 0], ["2026-06-16", 0], ["2026-06-17", 0], ["2026-06-18", 0], ["2026-06-19", 0], ["2026-06-20", 0], ["2026-06-21", 0], ["2026-06-22", 0], ["2026-06-23", 0], ["2026-06-24", 0], ["2026-06-25", 0], ["2026-06-26", 0], ["2026-06-27", 0], ["2026-06-28", 0], ["2026-06-29", 0], ["2026-06-30", 0], ["2026-07-01", 0], ["2026-07-02", 0], ["2026-07-03", 0], ["2026-07-04", 0], ["2026-07-05", 0], ["2026-07-06", 0], ["2026-07-07", 0], ["2026-07-08", 0], ["2026-07-09", 0], ["2026-07-10", 0], ["2026-07-11", 0], ["2026-07-12", 0], ["2026-07-13", 0], ["2026-07-14", 0], ["2026-07-15", 0], ["2026-07-16", 0], ["2026-07-17", 0], ["2026-07-18", 0], ["2026-07-19", 0], ["2026-07-20", 0], ["2026-07-21", 0], ["2026-07-22", 0], ["2026-07-23", 0], ["2026-07-24", 0], ["2026-07-25", 0], ["2026-07-26", 0], ["2026-07-27", 0], ["2026-07-28", 0], ["2026-07-29", 0], ["2026-07-30", 0], ["2026-07-31", 0], ["2026-08-01", 0], ["2026-08-02", 0], ["2026-08-03", 0], ["2026-08-04", 0], ["2026-08-05", 0], ["2026-08-06", 0], ["2026-08-07", 0], ["2026-08-08", 0], ["2026-08-09", 0], ["2026-08-10", 0], ["2026-08-11", 0], ["2026-08-12", 0], ["2026-08-13", 0], ["2026-08-14", 0], ["2026-08-15", 0], ["2026-08-16", 0], ["2026-08-17", 0], ["2026-08-18", 0], ["2026-08-19", 0], ["2026-08-20", 0], ["2026-08-21", 0], ["2026-08-22", 0], ["2026-08-23", 0], ["2026-08-24", 0], ["2026-08-25", 0], ["2026-08-26", 0], ["2026-08-27", 0], ["2026-08-28", 0], ["2026-08-29", 0], ["2026-08-30", 0], ["2026-08-31", 0], ["2026-09-01", 0], ["2026-09-02", 0], ["2026-09-03", 0], ["2026-09-04", 0], ["2026-09-05", 0], ["2026-09-06", 0], ["2026-09-07", 0], ["2026-09-08", 0], ["2026-09-09", 0], ["2026-09-10", 0], ["2026-09-11", 0], ["2026-09-12", 0], ["2026-09-13", 0], ["2026-09-14", 0], ["2026-09-15", 0], ["2026-09-16", 0], ["2026-09-17", 0], ["2026-09-18", 0], ["2026-09-19", 0], ["2026-09-20", 0], ["2026-09-21", 0], ["2026-09-22", 0], ["2026-09-23", 0], ["2026-09-24", 0], ["2026-09-25", 0], ["2026-09-26", 0], ["2026-09-27", 0], ["2026-09-28", 0], ["2026-09-29", 0], ["2026-09-30", 0], ["2026-10-01", 0], ["2026-10-02", 0], ["2026-10-03", 0], ["2026-10-04", 0], ["2026-10-05", 0], ["2026-10-06", 0], ["2026-10-07", 0], ["2026-10-08", 0], ["2026-10-09", 0], ["2026-10-10", 0], ["2026-10-11", 0], ["2026-10-12", 0], ["2026-10-13", 0], ["2026-10-14", 0], ["2026-10-15", 0], ["2026-10-16", 0], ["2026-10-17", 0], ["2026-10-18", 0], ["2026-10-19", 0], ["2026-10-20", 0], ["2026-10-21", 0], ["2026-10-22", 0], ["2026-10-23", 0], ["2026-10-24", 0], ["2026-10-25", 0], ["2026-10-26", 0], ["2026-10-27", 0], ["2026-10-28", 0], ["2026-10-29", 0], ["2026-10-30", 0], ["2026-10-31", 0], ["2026-11-01", 0], ["2026-11-02", 0], ["2026-11-03", 0], ["2026-11-04", 0], ["2026-11-05", 0], ["2026-11-06", 0], ["2026-11-07", 0], ["2026-11-08", 0], ["2026-11-09", 0], ["2026-11-10", 0], ["2026-11-11", 0], ["2026-11-12", 0], ["2026-11-13", 0], ["2026-11-14", 0], ["2026-11-15", 0], ["2026-11-16", 0], ["2026-11-17", 0], ["2026-11-18", 0], ["2026-11-19", 0], ["2026-11-20", 0], ["2026-11-21", 0], ["2026-11-22", 0], ["2026-11-23", 0], ["2026-11-24", 0], ["2026-11-25", 0], ["2026-11-26", 0], ["2026-11-27", 0], ["2026-11-28", 0], ["2026-11-29", 0], ["2026-11-30", 0], ["2026-12-01", 0], ["2026-12-02", 0], ["2026-12-03", 0], ["2026-12-04", 0], ["2026-12-05", 0], ["2026-12-06", 0], ["2026-12-07", 0], ["2026-12-08", 0], ["2026-12-09", 0], ["2026-12-10", 0], ["2026-12-11", 0], ["2026-12-12", 0], ["2026-12-13", 0], ["2026-12-14", 0]]
         }]
 
     };
@@ -366,7 +373,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             
             <div class="cd-timeline-img year" data-aos="zoom-in-up">
-                <a href="/archives/2018">2018</a>
+                <a href="/archives/2020">2020</a>
             </div>
             
 
@@ -374,44 +381,43 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             
             <div class="cd-timeline-img month" data-aos="zoom-in-up">
-                <a href="/archives/2018/12">12</a>
+                <a href="/archives/2020/07">07</a>
             </div>
             
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>20</span>
+                <span>06</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/12/20/c-xi-lie-dao-du/">
+                        <a href="/2020/07/06/cmake-18-yuan-ma-fen-cheng-mo-kuai/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="C++ 系列导读：从指针到内存管理的完整路径">
+                                <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="CMake 系列（十八）：将 CMake 源码分成模块" loading="lazy">
                                 
-                                <span class="card-title">C++ 系列导读：从指针到内存管理的完整路径</span>
+                                <span class="card-title">CMake 系列（十八）：将 CMake 源码分成模块</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                这是博客里最长寿的一个系列：从 2018 年的指针、引用，一路写到双缓冲、无锁编程和内存碎片化。32 篇文章按「基础语法 → 语言特性 → 工程实践 → 高级进阶 → 实战案例」递进，按发文时间顺序读即是推荐阅读顺序。
-第一阶段：基础语法打
+                                项目通常从单个 CMakeLists.txt 文件开始，随着时间的推移，这个文件会逐渐增长。本篇演示一种将 CMakeLists.txt 拆分成更小单元的机制。将 CMakeLists.txt 拆分为模块有几个动机，这些模块可以包含在主 C
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-12-20
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-07-06
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/C/" class="post-category" target="_blank">
-                                        C++
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -422,202 +428,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/C/"><span class="chip bg-color">C++</span></a>
-                            
-                        </div>
-                        
-                    </div>
-                </div>
-            </article>
-        </div>
-        
-        <div class="cd-timeline-block">
-
-            
-            
-
-            
-            
-
-            
-            <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>13</span>
-            </div>
-            <article class="cd-timeline-content" data-aos="fade-up">
-                <div class="article col s12 m6">
-                    <div class="card">
-                        <a href="/2018/12/13/linux-systemd-ru-men/">
-                            <div class="card-image">
-                                
-                                
-                                <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Linux systemd 入门教程：命令篇">
-                                
-                                <span class="card-title">Linux systemd 入门教程：命令篇</span>
-                            </div>
-                        </a>
-                        <div class="card-content article-content">
-                            <div class="summary block-with-text">
-                                
-                                一、由来历史上，Linux 的启动一直采用 init 进程。下面的命令用来启动服务：
-$ sudo /etc/init.d/apache2 start
-
-# 或者
-
-$ service apache2 start
-这种方法有两个缺点。一是启
-                                
-                            </div>
-                            <div class="publish-info">
-                                <span class="publish-date">
-                                    <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-12-13
-                                </span>
-                                <span class="publish-author">
-                                    
-                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                    
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
-                                    </a>
-                                    
-                                    
-                                </span>
-                            </div>
-                        </div>
-
-                        
-                        <div class="card-action article-tags">
-                            
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
-                            
-                        </div>
-                        
-                    </div>
-                </div>
-            </article>
-        </div>
-        
-        <div class="cd-timeline-block">
-
-            
-            
-
-            
-            
-            
-            <div class="cd-timeline-img month" data-aos="zoom-in-up">
-                <a href="/archives/2018/11">11</a>
-            </div>
-            
-
-            
-            <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>29</span>
-            </div>
-            <article class="cd-timeline-content" data-aos="fade-up">
-                <div class="article col s12 m6">
-                    <div class="card">
-                        <a href="/2018/11/29/linux-inode-hao-jin/">
-                            <div class="card-image">
-                                
-                                
-                                <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Linux inode 资源耗尽问题">
-                                
-                                <span class="card-title">Linux inode 资源耗尽问题</span>
-                            </div>
-                        </a>
-                        <div class="card-content article-content">
-                            <div class="summary block-with-text">
-                                
-                                Linux 下文件数据储存在块（block）中，文件的元信息（创建者、创建日期、大小等）储存在 inode 中，inode 中文译为”索引节点”。
-inode 的基本概念inode 也占用硬盘空间。格式化时操作系统会把硬盘分成两个区域：数据
-                                
-                            </div>
-                            <div class="publish-info">
-                                <span class="publish-date">
-                                    <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-11-29
-                                </span>
-                                <span class="publish-author">
-                                    
-                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                    
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
-                                    </a>
-                                    
-                                    
-                                </span>
-                            </div>
-                        </div>
-
-                        
-                        <div class="card-action article-tags">
-                            
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
-                            
-                        </div>
-                        
-                    </div>
-                </div>
-            </article>
-        </div>
-        
-        <div class="cd-timeline-block">
-
-            
-            
-
-            
-            
-
-            
-            <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>15</span>
-            </div>
-            <article class="cd-timeline-content" data-aos="fade-up">
-                <div class="article col s12 m6">
-                    <div class="card">
-                        <a href="/2018/11/15/linux-gcc-ban-ben-qie-huan/">
-                            <div class="card-image">
-                                
-                                
-                                <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="Linux 下切换多个 GCC 版本">
-                                
-                                <span class="card-title">Linux 下切换多个 GCC 版本</span>
-                            </div>
-                        </a>
-                        <div class="card-content article-content">
-                            <div class="summary block-with-text">
-                                
-                                一、查看当前 GCC 版本gcc -v
-可以看出当前使用的是 gcc version 4.9.4。如果想使用 5.x 版本，先看看系统里有没有安装：
-ls /usr/bin/gcc*
-这里已经安装过多个版本，可以看到有 gcc-4.9、gc
-                                
-                            </div>
-                            <div class="publish-info">
-                                <span class="publish-date">
-                                    <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-11-15
-                                </span>
-                                <span class="publish-author">
-                                    
-                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                    
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
-                                    </a>
-                                    
-                                    
-                                </span>
-                            </div>
-                        </div>
-
-                        
-                        <div class="card-action article-tags">
-                            
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -641,37 +452,32 @@ ls /usr/bin/gcc*
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/11/01/linux-make/">
+                        <a href="/2020/07/01/cmake-17-han-shu-yu-hong-chong-yong-dai-ma/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="Linux 源码安装三步：configure、make、make install">
+                                <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="CMake 系列（十七）：用函数和宏重用代码" loading="lazy">
                                 
-                                <span class="card-title">Linux 源码安装三步：configure、make、make install</span>
+                                <span class="card-title">CMake 系列（十七）：用函数和宏重用代码</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                Unix 开发中，从源码编译安装库文件时下面三个命令是家常便饭，俗称”三连”：
-./configure
-make
-make install
-下面看看这三步分别做了什么。
-configure执行 ./configure 是正式编译前的环境准备
+                                任何编程语言中，函数都允许我们抽象（隐藏）细节并避免代码重复，CMake 也不例外。本篇将以宏和函数为例进行讨论，并介绍一个宏，用于方便地定义测试并设置测试的顺序。我们的目标是定义一个宏，用来替换 add_test 和 set_tests_
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-11-01
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-07-01
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -682,7 +488,7 @@ configure执行 ./configure 是正式编译前的环境准备
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -700,48 +506,43 @@ configure执行 ./configure 是正式编译前的环境准备
             
             
             <div class="cd-timeline-img month" data-aos="zoom-in-up">
-                <a href="/archives/2018/10">10</a>
+                <a href="/archives/2020/06">06</a>
             </div>
             
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>18</span>
+                <span>26</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/10/18/linux-xie-zai-ruan-jian/">
+                        <a href="/2020/06/26/cmake-16-googletest-dan-yuan-ce-shi/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="Ubuntu 完全卸载软件包">
+                                <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="CMake 系列（十六）：用 Google Test 做单元测试" loading="lazy">
                                 
-                                <span class="card-title">Ubuntu 完全卸载软件包</span>
+                                <span class="card-title">CMake 系列（十六）：用 Google Test 做单元测试</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                卸载软件时常常有配置残留，下面是一套完整的清理流程。
-先查看已安装的相关软件：
-dpkg -l | grep 软件名
-找到一大堆相关的包后，卸载核心的包：
-sudo apt-get remove --purge 软件包名
-继续 grep，直
+                                本篇演示如何在 CMake 的帮助下使用 Google Test 框架实现单元测试。Google Test 不仅仅是一个头文件，更是一个库，包含需要构建和链接的源文件。可以把它们与我们的代码项目放在一起，但为了使代码项目更加轻量级，我们选择
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-10-18
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-06-26
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -752,7 +553,7 @@ sudo apt-get remove --purge 软件包名
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -771,40 +572,37 @@ sudo apt-get remove --purge 软件包名
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>04</span>
+                <span>21</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/10/04/linux-pi-liang-shan-chu-wen-jian/">
+                        <a href="/2020/06/21/cmake-15-jian-ce-boost-ku/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="Linux 删除大量文件的效率对比">
+                                <img src="/medias/featureimages/bing-20260922.jpg" class="responsive-img" alt="CMake 系列（十五）：检测 Boost 库" loading="lazy">
                                 
-                                <span class="card-title">Linux 删除大量文件的效率对比</span>
+                                <span class="card-title">CMake 系列（十五）：检测 Boost 库</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                删除大量小文件时，不同方法的效率差异巨大。先建立 50 万个测试文件：
-for i in $(seq 1 500000); do echo text >> $i.txt; done
-下面逐一对比几种删除方式。
-rm 删除time rm -f
+                                Boost 是一组 C++ 通用库。这些库提供了许多现代 C++ 项目不可或缺、但 C++ 标准尚未提供的功能，例如元编程、处理可选参数和文件系统操作等组件。其中许多特性后来被 C++11、C++14 和 C++17 标准所采纳，但对于需要
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-10-04
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-06-21
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -815,7 +613,7 @@ rm 删除time rm -f
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -831,64 +629,41 @@ rm 删除time rm -f
 
             
             
-            
-            <div class="cd-timeline-img month" data-aos="zoom-in-up">
-                <a href="/archives/2018/09">09</a>
-            </div>
-            
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>20</span>
+                <span>16</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/09/20/linux-dd-ming-ling/">
+                        <a href="/2020/06/16/cmake-14-jian-ce-eigen-ku/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="Linux dd 命令">
+                                <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="CMake 系列（十四）：检测 Eigen 库" loading="lazy">
                                 
-                                <span class="card-title">Linux dd 命令</span>
+                                <span class="card-title">CMake 系列（十四）：检测 Eigen 库</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                dd 命令用于复制文件并对原文件的内容进行转换和格式化处理。
-语法格式dd [OPTIONS]...
-选项说明
-
-
-选项
-含义
-
-
-
-if=文件名
-指定源文件
-
-
-of=文件名
-指定目的文件
-
-
-ibs=bytes
-指定读入块大小为 byt
+                                BLAS 库为矩阵和向量操作提供了标准化接口，不过这个接口是用 Fortran 语言书写的。虽然已经展示过如何在 C++ 中直接使用这些库，但在现代 C++ 程序中，我们希望有更高级的接口。
+纯头文件实现的 Eigen 库使用模板编程来提供
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-09-20
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-06-16
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -899,7 +674,67 @@ ibs=bytes
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="cd-timeline-block">
+
+            
+            
+
+            
+            
+
+            
+            <div class="cd-timeline-img day" data-aos="zoom-in-up">
+                <span>11</span>
+            </div>
+            <article class="cd-timeline-content" data-aos="fade-up">
+                <div class="article col s12 m6">
+                    <div class="card">
+                        <a href="/2020/06/11/cmake-13-jian-ce-python-ku/">
+                            <div class="card-image">
+                                
+                                
+                                <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="CMake 系列（十三）：检测 Python 库" loading="lazy">
+                                
+                                <span class="card-title">CMake 系列（十三）：检测 Python 库</span>
+                            </div>
+                        </a>
+                        <div class="card-content article-content">
+                            <div class="summary block-with-text">
+                                
+                                可以使用 Python 工具来分析和操作程序的输出。然而，还有更强大的方法可以将解释语言（如 Python）与编译语言（如 C 或 C++）组合在一起使用。一种是扩展 Python，通过编译成共享库的 C 或 C++ 模块为 Python 
+                                
+                            </div>
+                            <div class="publish-info">
+                                <span class="publish-date">
+                                    <i
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-06-11
+                                </span>
+                                <span class="publish-author">
+                                    
+                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                    
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
+                                    </a>
+                                    
+                                    
+                                </span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="card-action article-tags">
+                            
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -923,34 +758,32 @@ ibs=bytes
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/09/06/linux-grep-cha-zhao/">
+                        <a href="/2020/06/06/cmake-12-jian-ce-python-jie-shi-qi/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Linux grep 文本查找">
+                                <img src="/medias/featureimages/bing-20260911.jpg" class="responsive-img" alt="CMake 系列（十二）：检测 Python 解释器" loading="lazy">
                                 
-                                <span class="card-title">Linux grep 文本查找</span>
+                                <span class="card-title">CMake 系列（十二）：检测 Python 解释器</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                grep 是 Linux 下最常用的文本搜索命令，经常结合管道符 | 使用——即在前面命令的执行结果中查找包含指定字符串的内容。
-基础用法：结合管道过滤ps -ef 列出进程很多，用 grep 过滤出 redis 相关进程：
-$ ps -e
+                                Python 是一种非常流行的语言。许多项目使用 Python 编写的工具来打包主程序和库，或者在配置或构建过程中使用 Python 脚本。在这些情况下，需要确保运行时对 Python 解释器的依赖也得到满足。本示例将展示如何检测和使用 P
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-09-06
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-06-06
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -961,7 +794,67 @@ $ ps -e
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="cd-timeline-block">
+
+            
+            
+
+            
+            
+
+            
+            <div class="cd-timeline-img day" data-aos="zoom-in-up">
+                <span>01</span>
+            </div>
+            <article class="cd-timeline-content" data-aos="fade-up">
+                <div class="article col s12 m6">
+                    <div class="card">
+                        <a href="/2020/06/01/cmake-11-chu-li-bian-yi-qi-xiang-guan-de-yuan-dai-ma/">
+                            <div class="card-image">
+                                
+                                
+                                <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="CMake 系列（十一）：处理与编译器相关的源代码" loading="lazy">
+                                
+                                <span class="card-title">CMake 系列（十一）：处理与编译器相关的源代码</span>
+                            </div>
+                        </a>
+                        <div class="card-content article-content">
+                            <div class="summary block-with-text">
+                                
+                                这个方法与前面的方法类似：我们将使用 CMake 来编译依赖于环境的条件源代码，本例中该依赖是编译器。为了可移植性，我们应尽量避免编写新代码，但遇到有依赖的情况也要去解决，特别是在使用历史代码或处理编译器相关工具（如 sanitizers）
+                                
+                            </div>
+                            <div class="publish-info">
+                                <span class="publish-date">
+                                    <i
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-06-01
+                                </span>
+                                <span class="publish-author">
+                                    
+                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                    
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
+                                    </a>
+                                    
+                                    
+                                </span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="card-action article-tags">
+                            
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -979,44 +872,45 @@ $ ps -e
             
             
             <div class="cd-timeline-img month" data-aos="zoom-in-up">
-                <a href="/archives/2018/08">08</a>
+                <a href="/archives/2020/05">05</a>
             </div>
             
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>23</span>
+                <span>27</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/08/23/linux-cha-zhao-da-wen-jian/">
+                        <a href="/2020/05/27/cmake-10-chu-li-ping-tai-xiang-guan-de-yuan-dai-ma/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/bing-20260921.jpg" class="responsive-img" alt="Linux 查找大文件">
+                                <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="CMake 系列（十）：处理与平台相关的源代码" loading="lazy">
                                 
-                                <span class="card-title">Linux 查找大文件</span>
+                                <span class="card-title">CMake 系列（十）：处理与平台相关的源代码</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                在 Windows 中可以用 TreeSize 查找大文件或文件夹，Linux 下也可以。本文整理 Linux 中查找大文件/大目录的方法。
-查找大文件有时你需要了解系统里有哪些大文件（如超过 100M 或 1G，阈值视情况而定）。例如搜索
+                                理想情况下，应该避免依赖于平台的源代码，但是有时我们没有选择，特别是当要求配置和编译不是自己编写的代码时。本示例中，将演示如何使用 CMake 根据操作系统编译源代码。
+
+提示：本示例包含一个 C++ 示例，在 CMake 3.5 或更高版
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-08-23
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-05-27
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -1027,7 +921,7 @@ $ ps -e
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -1046,40 +940,37 @@ $ ps -e
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>09</span>
+                <span>22</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/08/09/linux-ming-ling-xing-tui-jian/">
+                        <a href="/2020/05/22/cmake-09-jian-ce-cao-zuo-xi-tong/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="Linux 命令行神器推荐">
+                                <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="CMake 系列（九）：检测操作系统" loading="lazy">
                                 
-                                <span class="card-title">Linux 命令行神器推荐</span>
+                                <span class="card-title">CMake 系列（九）：检测操作系统</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                以下是一些实用的命令行工具推荐。
-ag比 grep、ack 更快的递归搜索文件内容。
-jqjson 文件处理及格式化显示，支持高亮，可替代 python -m json.tool。
-ncdu可视化的空间分析程序（基于 ncurses）。当发
+                                CMake 是一组跨平台工具。不过，了解操作系统（OS）上执行的配置或构建步骤也很重要，与操作系统相关的 CMake 代码会根据操作系统启用条件编译，或者在可用或必要时使用特定于编译器的扩展。本示例中，我们将通过一个不需要编译任何源代码的示
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-08-09
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-05-22
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -1090,7 +981,7 @@ ncdu可视化的空间分析程序（基于 ncurses）。当发
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -1106,49 +997,40 @@ ncdu可视化的空间分析程序（基于 ncurses）。当发
 
             
             
-            
-            <div class="cd-timeline-img month" data-aos="zoom-in-up">
-                <a href="/archives/2018/07">07</a>
-            </div>
-            
 
             
             <div class="cd-timeline-img day" data-aos="zoom-in-up">
-                <span>26</span>
+                <span>17</span>
             </div>
             <article class="cd-timeline-content" data-aos="fade-up">
                 <div class="article col s12 m6">
                     <div class="card">
-                        <a href="/2018/07/26/linux-hao-yong-de-shell-ming-ling/">
+                        <a href="/2020/05/17/cmake-08-jiao-ben-kong-zhi-liu/">
                             <div class="card-image">
                                 
                                 
-                                <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Linux 实用 Shell 命令技巧">
+                                <img src="/medias/featureimages/3.jpg" class="responsive-img" alt="CMake 系列（八）：脚本控制流" loading="lazy">
                                 
-                                <span class="card-title">Linux 实用 Shell 命令技巧</span>
+                                <span class="card-title">CMake 系列（八）：脚本控制流</span>
                             </div>
                         </a>
                         <div class="card-content article-content">
                             <div class="summary block-with-text">
                                 
-                                rm 安全增强如果要谨慎使用 rm 命令，可以为它设置一个别名，在删除之前需要确认：
-$ rm -i    # 请求确认
-可以用 unalias 临时禁用别名，直到下次登录或重新设置：
-$ unalias rm
-如果 rm -i 已被设为默
+                                本章前面的示例中，已经使用过 if-else-endif。CMake 还提供了创建循环的语言工具：foreach-endforeach 和 while-endwhile。两者都可以与 break() 结合使用，以便尽早从循环中跳出。本示例将
                                 
                             </div>
                             <div class="publish-info">
                                 <span class="publish-date">
                                     <i
-                                        class="fa fa-clock-o fa-fw icon-date"></i>2018-07-26
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-05-17
                                 </span>
                                 <span class="publish-author">
                                     
                                     <i class="fa fa-bookmark fa-fw icon-category"></i>
                                     
-                                    <a href="/categories/Linux/" class="post-category" target="_blank">
-                                        Linux
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
                                     </a>
                                     
                                     
@@ -1159,7 +1041,69 @@ $ unalias rm
                         
                         <div class="card-action article-tags">
                             
-                            <a href="/tags/Linux/"><span class="chip bg-color">Linux</span></a>
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="cd-timeline-block">
+
+            
+            
+
+            
+            
+
+            
+            <div class="cd-timeline-img day" data-aos="zoom-in-up">
+                <span>12</span>
+            </div>
+            <article class="cd-timeline-content" data-aos="fade-up">
+                <div class="article col s12 m6">
+                    <div class="card">
+                        <a href="/2020/05/12/cmake-07-she-zhi-bian-yi-qi-xuan-xiang/">
+                            <div class="card-image">
+                                
+                                
+                                <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="CMake 系列（七）：设置编译器选项" loading="lazy">
+                                
+                                <span class="card-title">CMake 系列（七）：设置编译器选项</span>
+                            </div>
+                        </a>
+                        <div class="card-content article-content">
+                            <div class="summary block-with-text">
+                                
+                                前面的示例展示了如何探测 CMake，从而获得关于编译器的信息，以及如何切换项目中的编译器。本篇的任务是控制项目的编译器标志。CMake 为调整或扩展编译器标志提供了很大的灵活性，可以选择下面两种方法：
+
+CMake 将编译选项视为目标属性
+                                
+                            </div>
+                            <div class="publish-info">
+                                <span class="publish-date">
+                                    <i
+                                        class="fa fa-clock-o fa-fw icon-date"></i>2020-05-12
+                                </span>
+                                <span class="publish-author">
+                                    
+                                    <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                    
+                                    <a href="/categories/CMake/" class="post-category" target="_blank">
+                                        CMake
+                                    </a>
+                                    
+                                    
+                                </span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="card-action article-tags">
+                            
+                            <a href="/tags/CMake/"><span class="chip bg-color">CMake</span></a>
                             
                         </div>
                         
@@ -1184,7 +1128,7 @@ $ unalias rm
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">27 / 28</div>
+            <div class="center-align b-text-gray">27 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -1205,29 +1149,13 @@ $ unalias rm
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -1258,14 +1186,12 @@ $ unalias rm
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -1275,7 +1201,7 @@ $ unalias rm
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -1297,15 +1223,7 @@ $ unalias rm
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1314,8 +1232,110 @@ $ unalias rm
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1345,12 +1365,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1359,8 +1379,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1377,8 +1395,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

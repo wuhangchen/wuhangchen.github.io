@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,38 +287,38 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2025/01/07/go-22-waitgroup-de-yuan-ma-she-ji/" target="_blank">
+                    <a href="/2025/09/13/mtk-apu-005-liang-hua-si-bu-qu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="Go 系列（二十二）：WaitGroup 的源码设计">
+                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（5）：量化四部曲——校准是精度之母" loading="lazy">
                             
-                            <span class="card-title">Go 系列（二十二）：WaitGroup 的源码设计</span>
+                            <span class="card-title">深入浅出MTK APU部署LLM实战（5）：量化四部曲——校准是精度之母</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            sync.WaitGroup 是 sync 包下的内容，用于控制协程间的同步。WaitGroup 的使用场景同名字的含义一样：当我们需要等待一组协程都执行完成以后，才能做后续的处理时，就可以考虑使用它。
-func main() {
-    
+                            从这一讲起进入流水线正题。量化分四步走，每步一个脚本/命令，产物层层递进：
+① 做校准数据集    ② 量化 PTQ    ③ 定形（128t + 1t）    ④ 验证推理
+这一讲把每步做什么、参数怎么选、怎么判断”做完了且做得好”讲透。
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-01-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-13
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
                                 </a>
                                 
                                 
@@ -322,8 +329,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
                         </a>
                         
                     </div>
@@ -333,33 +340,33 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/12/31/go-21-bing-fa-kong-zhi-jian-shu/" target="_blank">
+                    <a href="/2025/09/10/mtk-apu-004-gong-ju-lian-yu-huan-jing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="Go 系列（二十一）：并发控制简述">
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（4）：工具链与环境——三套互相独立的装备" loading="lazy">
                             
-                            <span class="card-title">Go 系列（二十一）：并发控制简述</span>
+                            <span class="card-title">深入浅出MTK APU部署LLM实战（4）：工具链与环境——三套互相独立的装备</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Golang 中通过 go 关键字就可开启一个 goroutine，因此，在 Go 中可以轻松写出并发代码。但是，如何对这些并发执行的 goroutines 有效地控制？
-提到并发控制，很多人可能最先想到的是锁。Golang 中同样提供了锁
+                            这一讲讲host master要准备什么。端侧部署有个新手常踩的结构性误区：以为装一个环境就够。实际上流水线上三段（量化、编译、构建）用的是三套互不相干的工具链，版本还各有讲究。先把全景画出来，再逐套装。
+1. 三套工具链，一段一个阶段  
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-12-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-10
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
                                 </a>
                                 
                                 
@@ -370,8 +377,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
                         </a>
                         
                     </div>
@@ -381,39 +388,32 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/12/24/go-20-liang-ge-xie-cheng-jiao-ti-shu-chu/" target="_blank">
+                    <a href="/2025/09/07/mtk-apu-003-du-dong-ni-de-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Go 系列（二十）：两个协程交替输出">
+                            <img src="/medias/featureimages/bing-20260928.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（3）：读懂你的模型——config.json 的部署视角精读" loading="lazy">
                             
-                            <span class="card-title">Go 系列（二十）：两个协程交替输出</span>
+                            <span class="card-title">深入浅出MTK APU部署LLM实战（3）：读懂你的模型——config.json 的部署视角精读</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            题目现在有两个 goroutine：
-
-一个输出 1、3、5、7、9……
-另一个输出 2、4、6、8、10……
-
-写一段代码，让他们输出 1、2、3、4、5、6、7、8、9、10……
-解法使用 Go 的 channel 来解决比较合适。
-需
+                            部署的第一步不是动手，是完全理解你的模型。这一讲拿 Qwen2-0.5B-Instruct 的配置文件逐项过一遍——不是为了背参数，而是这些数字每一个都会在后面的流程里再次出现：量化时决定怎么切图，编译时决定文件名，部署时填进 YAML 配
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-12-24
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
                                 </a>
                                 
                                 
@@ -424,8 +424,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
                         </a>
                         
                     </div>
@@ -435,33 +435,32 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/12/17/go-19-channel-shi-yong-ji-qiao/" target="_blank">
+                    <a href="/2025/09/04/mtk-apu-002-wei-shi-me-shou-ji-npu-pao-llm-zhe-me-fei-jing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="Go 系列（十九）：channel 使用技巧">
+                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（2）：为什么手机 NPU 跑 LLM 这么费劲" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十九）：channel 使用技巧</span>
+                            <span class="card-title">深入浅出MTK APU部署LLM实战（2）：为什么手机 NPU 跑 LLM 这么费劲</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Go 协程一般使用 channel（通道）通信从而协调/同步他们的工作。合理利用 Go 协程和 channel 能帮助我们大大提高程序的性能。本文将介绍一些使用 channel 的场景及技巧。
-场景一：使用 channel 返回运算结果计算
+                            这一讲不碰任何工具和文件，只回答一个问题：为什么 LLM 部署到 NPU，比部署 CNN 那类传统模型要难一个量级。后面所有看似奇怪的设计——拆两个模型、权重单独放一个文件、配置里密密麻麻的数字——动机全在这里。把这讲读透，后面的内容就不是
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-12-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-04
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
                                 </a>
                                 
                                 
@@ -472,8 +471,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
                         </a>
                         
                     </div>
@@ -483,33 +482,33 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/12/10/go-18-xiao-xi-dui-lie-de-gai-nian-yu-shi-jian/" target="_blank">
+                    <a href="/2025/09/01/mtk-apu-001-quan-jing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="Go 系列（十八）：消息队列的概念与实践">
+                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战（1）：全景——从 988MB 到手机出字，一共要走几步" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十八）：消息队列的概念与实践</span>
+                            <span class="card-title">深入浅出MTK APU部署LLM实战（1）：全景——从 988MB 到手机出字，一共要走几步</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            什么是消息队列姐姐真是把我愁坏了，自己写的精通 kafka，竟然不知道什么是消息队列。于是，一向好脾气的我开始给姐姐讲一讲什么是消息队列。
-消息队列，我们一般称它为 MQ（Message Queue），两个单词的结合，这两个英文单词想必大家
+                            先把整条路完整走一遍。这一讲不深入任何细节，只回答三个问题：这条路上有几站、每站产出什么、总体量是怎么一步步变化的。后面每一讲都是其中一站的展开。
+1. 出发点：一个 988MB 的基模起点是 HuggingFace 上下载的 Qwen2-
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-12-10
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-09-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
                                 </a>
                                 
                                 
@@ -520,8 +519,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
                         </a>
                         
                     </div>
@@ -531,32 +530,32 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/12/03/go-17-go-de-csp-bing-fa-mo-xing/" target="_blank">
+                    <a href="/2025/08/31/mtk-apu-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Go 系列（十七）：Go 的 CSP 并发模型">
+                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="深入浅出MTK APU部署LLM实战：系列导读" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十七）：Go 的 CSP 并发模型</span>
+                            <span class="card-title">深入浅出MTK APU部署LLM实战：系列导读</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在并发编程中，许多编程语言采用共享内存/状态模型。然而，Go 通过实现通信顺序进程（CSP）区别于众多语言。在 CSP 中，一个程序由并行的进程组成，这些进程不共享状态，而是使用通道进行通信和同步它们的操作。因此，对于有意采用 Go 的开发
+                            端侧大模型的资料两极分化：一边是论文和架构图，一边是”XX 秒出字”的演示视频。中间缺的那一层——工程上到底怎么把一个 HuggingFace 模型塞进手机 NPU，中间每一步在干什么、会踩什么坑——一直少有人系统写。这个系列补的就是这一层
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-12-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2025-08-31
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/MTK-APU/" class="post-category" target="_blank">
+                                    MTK APU
                                 </a>
                                 
                                 
@@ -567,8 +566,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/MTK-APU/" target="_blank">
+                            <span class="chip bg-color">MTK APU</span>
                         </a>
                         
                     </div>
@@ -578,32 +577,32 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/11/26/go-16-encoding-json-shi-yong-zhi-nan/" target="_blank">
+                    <a href="/2024/12/01/shu-ju-ku-032-redis-xue-xi-lu-xian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="Go 系列（十六）：encoding/json 使用指南">
+                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="数据库系列（32）：Redis 学习路线" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十六）：encoding/json 使用指南</span>
+                            <span class="card-title">数据库系列（32）：Redis 学习路线</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            JSON (JavaScript Object Notation) is a simple data interchange format. Syntactically it resembles the objects and lists 
+                            Redis 的重要性不需要小编再次强调，无论是你工作中，还是面试中，你几乎不可能离开他，尤其是面试中，几乎每次面试都会被问到，他也是区分你实力的一个重要标志，小编有一次面试就是夭折在 Redis，那时对 Redis 的了解仅限于客户端的使用
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-12-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -614,8 +613,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -625,34 +624,34 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/11/19/go-15-bian-cheng-mo-shi-cuo-wu-chu-li/" target="_blank">
+                    <a href="/2024/11/24/shu-ju-ku-031-redis-tu-jie/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="Go 系列（十五）：编程模式·错误处理">
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="数据库系列（31）：Redis 图解" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十五）：编程模式·错误处理</span>
+                            <span class="card-title">数据库系列（31）：Redis 图解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            
-错误处理一直以来是编程必需要面对的问题，错误处理如果做得好的话，代码的稳定性会很好。不同的语言有不同的错误处理的方式，Go 语言也一样。在本篇文章中，我们来讨论一下 Go 语言的错误处理，尤其是那令人抓狂的 if err != nil。
-
+                            Redis 现在应该是各大厂标配了，不过可能很多人只懂得怎么用，但对其原理不甚了解，今天我们就用图解的形式来深入了解 Redis 高性能，高可用的秘密
+什么是 Redis？
+Redis（REmote DIctionary Service）是
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-24
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -663,8 +662,8 @@ func main() {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -674,34 +673,33 @@ func main() {
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/11/12/go-14-bian-cheng-mo-shi-qie-pian-jie-kou-shi-jian-yu-xing-neng/" target="_blank">
+                    <a href="/2024/11/17/shu-ju-ku-030-sqlite-ji-ben-cao-zuo/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260927.jpg" class="responsive-img" alt="Go 系列（十四）：编程模式·切片、接口、时间与性能">
+                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="数据库系列（30）：SQLite 基本操作" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十四）：编程模式·切片、接口、时间与性能</span>
+                            <span class="card-title">数据库系列（30）：SQLite 基本操作</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            
-在本篇文章中，我会介绍 Go 语言编程模式的一些基本技术和要点，这样可以让你更容易掌握 Go 语言编程。其中主要包括数组切片的一些小坑，还有接口编程，以及时间和程序运行性能相关的话题。
-Slice首先，我们先来讨论一下 Slice，中文翻
+                            sqlite&gt;.tables                                                --查看当前数据库所有表
+sqlite&gt;.tables table_name              
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -712,8 +710,8 @@ Slice首先，我们先来讨论一下 Slice，中文翻
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -723,32 +721,33 @@ Slice首先，我们先来讨论一下 Slice，中文翻
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/11/05/go-13-fei-lei-xing-an-quan-zhi-zhen-yu-unsafe/" target="_blank">
+                    <a href="/2024/11/10/shu-ju-ku-029-fang-wen-shu-ju-ku/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="Go 系列（十三）：非类型安全指针与 unsafe">
+                            <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="数据库系列（29）：访问数据库" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十三）：非类型安全指针与 unsafe</span>
+                            <span class="card-title">数据库系列（29）：访问数据库</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Golang 语言中的 unsafe 包中包含的操作会绕过 Golang 程序的类型安全检查，直接操作内存，从而达到提升性能的目的。导入 unsafe 包可能是不可移植的（non-portable，随着 Golang 的版本迭代可能会失效）
+                            程序运行的时候，数据都是在内存中的。当程序终止的时候，通常都需要将数据保存到磁盘上，无论是保存到本地磁盘，还是通过网络保存到服务器上，最终都会将数据写入磁盘文件。
+而如何定义数据的存储格式就是一个大问题。如果我们自己来定义存储格式，比如保存
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-05
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-10
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -759,8 +758,8 @@ Slice首先，我们先来讨论一下 Slice，中文翻
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -770,32 +769,32 @@ Slice首先，我们先来讨论一下 Slice，中文翻
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/10/29/go-12-go-guan-jian-zi-yu-goroutine-de-dan-sheng/" target="_blank">
+                    <a href="/2024/11/03/shu-ju-ku-028-mysql-si-suo-wen-ti-shi-zhan-jie-xi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/27.jpg" class="responsive-img" alt="Go 系列（十二）：go 关键字与 goroutine 的诞生">
+                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="数据库系列（28）：MySQL 死锁问题实战解析" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十二）：go 关键字与 goroutine 的诞生</span>
+                            <span class="card-title">数据库系列（28）：MySQL 死锁问题实战解析</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 Go 语言中，表达式 go f(x, y, z) 会启动一个新的 goroutine 运行函数 f(x, y, z)。函数 f，变量 x、y、z 的值是在原 goroutine 计算的，只有函数 f 的执行是在新的 goroutine 
+                            随着支付业务的不断壮大，核心支付服务的并发度也越来越高，为确保多线程高并发的情况下对相同资源操作的数据一致性，采用 MySQL 锁机制进行数据操作。在这样高并发、高吞吐的系统性能要求情况下，带来的是潜在的数据库死锁问题。倘若出现数据库死锁问
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-10-29
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-11-03
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -806,8 +805,8 @@ Slice首先，我们先来讨论一下 Slice，中文翻
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -817,35 +816,34 @@ Slice首先，我们先来讨论一下 Slice，中文翻
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2024/10/22/go-11-defer-guan-jian-zi-de-shi-xian/" target="_blank">
+                    <a href="/2024/10/27/shu-ju-ku-027-mysql-bei-guan-suo-yu-le-guan-suo/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="Go 系列（十一）：defer 关键字的实现">
+                            <img src="/medias/featureimages/bing-20260917.jpg" class="responsive-img" alt="数据库系列（27）：MySQL 悲观锁与乐观锁" loading="lazy">
                             
-                            <span class="card-title">Go 系列（十一）：defer 关键字的实现</span>
+                            <span class="card-title">数据库系列（27）：MySQL 悲观锁与乐观锁</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            defer 和 go 一样都是 Go 语言提供的关键字。defer 用于资源的释放，会在函数返回之前进行调用，一般采用如下模式：
-f, err := os.Open(filename)
-if err != nil {
-    panic(e
+                            悲观锁与乐观锁是人们定义出来的概念，你可以理解为一种思想，是处理并发资源的常用手段。
+不要把他们与 mysql 中提供的锁机制(表锁，行锁，排他锁，共享锁)混为一谈。
+一、悲观锁顾名思义，就是对于数据的处理持悲观态度，总认为会发生并发冲突，
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-10-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2024-10-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Go/" class="post-category" target="_blank">
-                                    Go
+                                <a href="/categories/数据库/" class="post-category" target="_blank">
+                                    数据库
                                 </a>
                                 
                                 
@@ -856,8 +854,8 @@ if err != nil {
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Go/" target="_blank">
-                            <span class="chip bg-color">Go</span>
+                        <a href="/tags/数据库/" target="_blank">
+                            <span class="chip bg-color">数据库</span>
                         </a>
                         
                     </div>
@@ -866,12 +864,22 @@ if err != nil {
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -882,7 +890,7 @@ if err != nil {
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">4 / 28</div>
+            <div class="center-align b-text-gray">4 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -895,6 +903,10 @@ if err != nil {
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -903,29 +915,13 @@ if err != nil {
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -956,14 +952,12 @@ if err != nil {
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -973,7 +967,7 @@ if err != nil {
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -995,15 +989,7 @@ if err != nil {
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1012,8 +998,110 @@ if err != nil {
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1043,12 +1131,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1057,8 +1145,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1075,8 +1161,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

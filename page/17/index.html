@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,72 +287,28 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/22/boost-asio-duo-xian-cheng-mo-xing/" target="_blank">
+                    <a href="/2022/02/15/xing-neng-you-hua-02-vmstat-ming-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Boost.Asio 多线程模型">
+                            <img src="/medias/featureimages/3.jpg" class="responsive-img" alt="性能优化系列（二）：vmstat —— 监视内存使用情况" loading="lazy">
                             
-                            <span class="card-title">Boost.Asio 多线程模型</span>
+                            <span class="card-title">性能优化系列（二）：vmstat —— 监视内存使用情况</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost.Asio 有两种支持多线程的方式，第一种方式比较简单：在多线程的场景下，每个线程都持有一个 io_service，并且每个线程都调用各自的 io_service 的 run() 方法（io_service 的运行机制可以看本站的
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-22
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
+                            vmstat 是 Virtual Memory Statistics（虚拟内存统计）的缩写，可实时动态监视操作系统的虚拟内存、进程、CPU 活动。
+命令语法vmstat [-V] [-n] [delay [count]]
+参数说明：
 
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/02/15/boost-asio-tong-bu-vs-yi-bu/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="Boost.Asio：同步 vs 异步">
-                            
-                            <span class="card-title">Boost.Asio：同步 vs 异步</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            同步VS异步Boost.Asio的作者做了一个很惊艳的工作：它可以让你在同步和异步中自由选择，从而更好地适应你的应用。
-在之前的章节中，我们已经学习了各种类型应用的框架，比如同步客户端，同步服务端，异步客户端，异步服务端。它们中的每一个都可
+-V
                             
                         </div>
                         <div class="publish-info">
@@ -356,8 +319,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -368,8 +331,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -379,20 +342,70 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/08/boost-asio-ke-hu-duan-he-fu-wu-duan/" target="_blank">
+                    <a href="/2022/02/11/go-04-ji-ben-lei-xing-de-nei-cun-bu-ju/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="Boost.Asio：客户端和服务端">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="Go 系列（四）：基本类型的内存布局" loading="lazy">
                             
-                            <span class="card-title">Boost.Asio：客户端和服务端</span>
+                            <span class="card-title">Go 系列（四）：基本类型的内存布局</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            客户端和服务端在这一章节，我们会深入学习怎样使用 Boost.Asio 建立非凡的客户端和服务端应用。你可以运行并测试它们，而且在理解之后，你可以把它们作为框架来构造自己的应用。本章会大量用到上一章的工具函数，如果对 read_comple
+                            向新手介绍 Go 语言时，解释一下 Go 中各种类型变量在内存中的布局，通常有利于帮助他们加深理解。先看一些基础的例子：
+
+变量 i 属于类型 int，在内存中用一个 32 位字长（word）表示（32 位内存布局方式）。
+变量 j 由于做
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-11
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/08/xing-neng-you-hua-01-top-ming-ling/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20260908.jpg" class="responsive-img" alt="性能优化系列（一）：top —— Linux 下的任务管理器" loading="lazy">
+                            
+                            <span class="card-title">性能优化系列（一）：top —— Linux 下的任务管理器</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            top 命令是 Linux 下常用的性能分析工具，能够实时显示系统中各个进程的资源占用状况，类似于 Windows 的任务管理器。top 是一个动态显示过程，可以通过用户按键来不断刷新当前状态；如果在前台执行该命令，它将独占前台，直到用户终
                             
                         </div>
                         <div class="publish-info">
@@ -403,8 +416,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -415,8 +428,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -426,20 +439,115 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02/01/boost-io-service-shen-ru-li-jie/" target="_blank">
+                    <a href="/2022/02/07/xing-neng-you-hua-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="深入理解 Boost.Asio 的 io_service">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="性能优化系列导读" loading="lazy">
                             
-                            <span class="card-title">深入理解 Boost.Asio 的 io_service</span>
+                            <span class="card-title">性能优化系列导读</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            IO模型io_service 对象是 asio 框架中的调度器，所有异步 IO 事件都是通过它来分发处理的（io 对象的构造函数中都需要传入一个 io_service 对象）。如果对 Boost.Asio 的整体框架还不熟悉，可以先看本站的
+                            线上出问题的时候，「性能优化」四个字往往意味着两个动作：找到瓶颈在哪，以及知道该动哪里。这个系列围绕这两个动作展开：先学会用观测工具看清系统，再理解 CPU、I/O、内存背后的指标含义，然后上手 perf、火焰图、gprof、Valgrin
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/06/go-03-go-nei-bu-shi-xian/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="Go 系列（三）：Go 内部实现·如何阅读" loading="lazy">
+                            
+                            <span class="card-title">Go 系列（三）：Go 内部实现·如何阅读</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            欢迎来到 Go 的世界，让我们开始探索吧！
+Go 是一种新的语言，一种并发的、带垃圾回收的、快速编译的语言。它具有以下特点：Go 是一种编译型语言，结合了解释型语言的游刃有余、动态类型语言的开发效率以及静态类型的安全性，它也打算成为现代的、
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-02-06
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fa fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2022/02/01/go-02-ke-yi-xue-xi-golang-kai-pian/" target="_blank">
+                        <div class="card-image">
+                            
+                            
+                            <img src="/medias/featureimages/bing-20261010.jpg" class="responsive-img" alt="Go 系列（二）：刻意学习 Golang 的开篇思考" loading="lazy">
+                            
+                            <span class="card-title">Go 系列（二）：刻意学习 Golang 的开篇思考</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                            Go 语言基础的语法特性基本已经学完了，这几天我一直在思考下一步的学习方向跟计划。有很多方向可以选择，比如：可以学习 Web 编程、网络编程，往应用方向学习等等。可是我思前想后还是觉得，应用固然很重要，但是扎实的基础对于一个学习者来说更为重
                             
                         </div>
                         <div class="publish-info">
@@ -450,8 +558,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -462,8 +570,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -473,34 +581,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/25/boost-asio-ji-ben-yuan-li/" target="_blank">
+                    <a href="/2022/01/27/go-01-guan-yu-go-yu-yan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="Boost.Asio 基本原理">
+                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="Go 系列（一）：关于 Go 语言" loading="lazy">
                             
-                            <span class="card-title">Boost.Asio 基本原理</span>
+                            <span class="card-title">Go 系列（一）：关于 Go 语言</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost.Asio 基本原理这一章涵盖了使用 Boost.Asio 时必须知道的一些事情。我们也将深入研究比同步编程更复杂、更有乐趣的异步编程。
-网络 API这一部分包含了当使用 Boost.Asio 编写网络应用程序时必须知道的事情。
-
+                            Go 语言发布之后，很多公司特别是云厂商开始用 Go 语言重构产品的基础架构，也有很多企业直接采用 Go 语言进行开发，最近热火朝天的 Docker 就是采用 Go 语言开发的。本文从语法、类型系统、编码风格、语言工具、编码工具和使用案例等
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-27
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -511,8 +617,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -522,33 +628,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/18/boost-asio-ru-men/" target="_blank">
+                    <a href="/2022/01/22/go-xi-lie-dao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="Boost.Asio 入门">
+                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Go 系列导读：从语言基础到 runtime 内核的完整路径" loading="lazy">
                             
-                            <span class="card-title">Boost.Asio 入门</span>
+                            <span class="card-title">Go 系列导读：从语言基础到 runtime 内核的完整路径</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本章先回答两个问题：什么是 Boost.Asio？怎么编译它？在了解的过程中我们会给出一些例子，你也会在发现 Boost.Asio 不仅仅是一个网络库的同时，接触到它最核心的类——io_service。
-什么是Boost.Asio简单来说，
+                            这个系列把 Go 语言的知识整理成了一条由浅入深的完整路径：从「关于 Go 语言」的全景认知开始，经过基本类型、slice、map、interface 等核心结构的内部实现，进入 CSP 并发模型与 channel/goroutine 的使
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-18
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -559,8 +664,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -570,32 +675,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/11/boost-asio-wang-luo-bian-cheng/" target="_blank">
+                    <a href="/2022/01/17/protobuf-05-wei-he-gao-xing-neng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="Boost.Asio C++ 网络编程：实战精要">
+                            <img src="/medias/featureimages/bing-20261012.jpg" class="responsive-img" alt="Protobuf 系列（五）：Protobuf 为何高性能" loading="lazy">
                             
-                            <span class="card-title">Boost.Asio C++ 网络编程：实战精要</span>
+                            <span class="card-title">Protobuf 系列（五）：Protobuf 为何高性能</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本文是《Boost.Asio C++ Network Programming》中文翻译的导览篇，整理了原书的前言与全书目录：读完就能知道这本书讲了什么、阅读前需要准备什么。本站同系列的《Boost.Asio 概览》《Boost.Asio 入
+                            由于 Google 出品，我相信 Protocol Buffer 已经具备足够的吸引力。但「它性能好」不能只是一句口号——这篇文章从编码方式与数据存储方式两个层面，拆解 Protocol Buffer 高性能的原因。
+定义、作用与应用场景定
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                                    Protobuf
                                 </a>
                                 
                                 
@@ -606,8 +712,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Protobuf/" target="_blank">
+                            <span class="chip bg-color">Protobuf</span>
                         </a>
                         
                     </div>
@@ -617,32 +723,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/01/04/boost-asio-gai-lan/" target="_blank">
+                    <a href="/2022/01/12/protobuf-04-mutable-fang-fa/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Boost.Asio 概览：跨平台网络库与 Proactor 模式">
+                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="Protobuf 系列（四）：mutable_* 方法解析" loading="lazy">
                             
-                            <span class="card-title">Boost.Asio 概览：跨平台网络库与 Proactor 模式</span>
+                            <span class="card-title">Protobuf 系列（四）：mutable_* 方法解析</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost.Asio 是什么Boost.Asio 是一个跨平台的 C++ 网络库，支持 socket、定时器、SSL 等 I/O 对象。理解它之前，需要先弄清两个词：Reactor 和 Proactor——它们是两类 I/O 事件处理模型，
+                            用 protoc 生成 C++ 代码后，除了常见的 set_xxx()，还有一个使用频率很高但初学者容易困惑的方法族：mutable_xxx()。这篇文章讲清楚它的行为和使用场景。
+mutable_* 做了什么从该函数的实现上来看，muta
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-04
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                                    Protobuf
                                 </a>
                                 
                                 
@@ -653,8 +760,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Protobuf/" target="_blank">
+                            <span class="chip bg-color">Protobuf</span>
                         </a>
                         
                     </div>
@@ -664,32 +771,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/12/28/boost-xi-lie-dao-du/" target="_blank">
+                    <a href="/2022/01/07/protobuf-03-required-optional-repeated/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Boost 系列导读：Boost.Asio 从入门到多线程">
+                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="Protobuf 系列（三）：required、optional 与 repeated" loading="lazy">
                             
-                            <span class="card-title">Boost 系列导读：Boost.Asio 从入门到多线程</span>
+                            <span class="card-title">Protobuf 系列（三）：required、optional 与 repeated</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列围绕 Boost.Asio 展开：先用一篇概览建立设计思想，再沿着「入门 → 基本原理 → 核心类 → 实战 → 对比 → 多线程」的主线逐步深入，最后附带两篇 Boost 工具库的番外。全系列 10 篇，按发文时间顺序读即是推荐阅
+                            在 .proto 文件中定义消息字段时，每个字段前面都有一个修饰关键字：required、optional 或 repeated。这三个关键字决定了字段的必选性，也直接影响序列化后的字节流形态。这篇文章结合 protobuf 内部的处理方式
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Boost/" class="post-category" target="_blank">
-                                    Boost
+                                <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                                    Protobuf
                                 </a>
                                 
                                 
@@ -700,8 +807,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Boost/" target="_blank">
-                            <span class="chip bg-color">Boost</span>
+                        <a href="/tags/Protobuf/" target="_blank">
+                            <span class="chip bg-color">Protobuf</span>
                         </a>
                         
                     </div>
@@ -711,34 +818,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/12/21/tcpip-xian-shang-oom-an-li-fen-xi/" target="_blank">
+                    <a href="/2022/01/02/protobuf-02-shi-yong-he-yuan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="线上四台机器同一时间全部 OOM：一次排查实录">
+                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="Protobuf 系列（二）：Protobuf 的使用和原理" loading="lazy">
                             
-                            <span class="card-title">线上四台机器同一时间全部 OOM：一次排查实录</span>
+                            <span class="card-title">Protobuf 系列（二）：Protobuf 的使用和原理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            事发：四台机器同一时间全部 OOM昨天晚上突然短信收到 APM（即 Application Performance Management 的简称，我们内部自己搭建了这样一套系统来对应用的性能、可靠性进行线上的监控和预警）大量告警。
-
-画外音
+                            简介什么是 Google Protocol Buffer？假如您在网上搜索，应该会得到类似这样的文字介绍：
+Google Protocol Buffer（简称 Protobuf）是 Google 公司内部的混合语言数据标准，目前已经正在使用
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-01-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
-                                    TCP/IP
+                                <a href="/categories/Protobuf/" class="post-category" target="_blank">
+                                    Protobuf
                                 </a>
                                 
                                 
@@ -749,104 +855,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/TCP-IP/" target="_blank">
-                            <span class="chip bg-color">TCP/IP</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/12/14/tcpip-select-yuan-ma-jian-xi/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="select 函数源码简析">
-                            
-                            <span class="card-title">select 函数源码简析</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            阻塞式 I/O：“有美人兮，见之不忘，一日不见兮，思之如狂。”
-select：“所用皆鹰腾，破敌过箭疾”
-select() 允许一个程序监听多个文件描述符，等待一个或者多个文件描述符的 I/O 操作变成“就绪”状态（比如：可读）。对 sel
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-14
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
-                                    TCP/IP
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/TCP-IP/" target="_blank">
-                            <span class="chip bg-color">TCP/IP</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/12/07/tcpip-select-poll-epoll-qu-bie/" target="_blank">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="select、poll、epoll 的区别与对比">
-                            
-                            <span class="card-title">select、poll、epoll 的区别与对比</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                            select，poll，epoll 都是 IO 多路复用的机制。I/O 多路复用就是通过一种机制，可以监视多个描述符，一旦某个描述符就绪（一般是读就绪或者写就绪），能够通知程序进行相应的读写操作。但 select，poll，epoll 本质
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-12-07
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fa fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/TCP-IP/" class="post-category" target="_blank">
-                                    TCP/IP
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/TCP-IP/" target="_blank">
-                            <span class="chip bg-color">TCP/IP</span>
+                        <a href="/tags/Protobuf/" target="_blank">
+                            <span class="chip bg-color">Protobuf</span>
                         </a>
                         
                     </div>
@@ -855,12 +865,22 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -871,7 +891,7 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">17 / 28</div>
+            <div class="center-align b-text-gray">17 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -884,6 +904,10 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -892,29 +916,13 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -945,14 +953,12 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -962,7 +968,7 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -984,15 +990,7 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1001,8 +999,110 @@ select() 允许一个程序监听多个文件描述符，等待一个或者多�
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1032,12 +1132,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1046,8 +1146,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1064,8 +1162,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

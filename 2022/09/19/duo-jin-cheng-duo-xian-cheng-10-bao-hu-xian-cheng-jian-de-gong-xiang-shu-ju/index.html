@@ -1,0 +1,1620 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="多进程多线程系列（十一）：保护线程间的共享数据, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="多进程和多线程最本质的区别在于共享和隔离的程度不同。对于多进程方式来说，因为隔离程度高，所以程序员很少需要去担心进程空间的数据被破坏，但是并发任务之间共享数据就变得很困难了；对于多线程方式来说，因为隔离程度低，所以共享数据非常容易，但是，相">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>多进程多线程系列（十一）：保护线程间的共享数据 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20260925.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        多进程多线程系列（十一）：保护线程间的共享数据
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E7%86%8A%E8%80%B3%E5%9B%BD%E5%AE%B6%E7%BA%AA%E5%BF%B5%E5%8C%BA&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 熊耳国家纪念区附近的雪松台地和骡子角，犹他州，美国 (© Jeff Clay/Tandem Stills + Motion)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/多进程多线程/" target="_blank">
+                            <span class="chip bg-color">多进程多线程</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                            多进程多线程
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2022-09-19
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    9.3k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    34 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>多进程和多线程最本质的区别在于共享和隔离的程度不同。对于多进程方式来说，因为隔离程度高，所以程序员很少需要去担心进程空间的数据被破坏，但是并发任务之间共享数据就变得很困难了；对于多线程方式来说，因为隔离程度低，所以共享数据非常容易，但是，相应地，程序员需要更多地考虑如何在线程之间安全地共享数据。这就引出了所谓的「线程安全」问题。</p>
+<p>此篇，我们讨论如何在线程之间安全地共享数据。</p>
+<h2 id="在线程间共享数据的问题"><a href="#在线程间共享数据的问题" class="headerlink" title="在线程间共享数据的问题"></a>在线程间共享数据的问题</h2><h3 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h3><p>让我们先来看一个有味道的例子。</p>
+<p>假设你邀请朋友到家里来派对。这个派对有些特殊，需要各自准备好食材，而后烹饪成美味——大家比比手艺。朋友 A 准备做辣椒炒肉，而朋友 B 决定用韭菜炒蛋一展身手——他们都已经备好了菜等待下锅。</p>
+<p>不幸的是，你家只有一口锅，但是朋友 A 和 B 两不相让。他们在几乎同一时间，分别把自己手头备好的菜下了油锅。于是，厨房里传出了辣椒炒蛋的香味……</p>
+<p>在这个例子里，最终朋友 A 和朋友 B 合作了一盘「辣椒炒蛋」。虽然这不是他们预期的结果，但好歹没有引起灾难性的后果。不过，这种「好结果」并不是每次都能发生；更多的时候，可能会做出一堆奇奇怪怪的黑暗料理。</p>
+<p>这件事情和我们今天要讨论的问题很是相像，我们看看下面这张表。</p>
+<table>
+<thead>
+<tr>
+<th>美食派对</th>
+<th>线程间数据共享</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>厨房</td>
+<td>进程空间</td>
+</tr>
+<tr>
+<td>油锅</td>
+<td>可在线程间共享的数据</td>
+</tr>
+<tr>
+<td>朋友 A 和朋友 B</td>
+<td>两个线程</td>
+</tr>
+</tbody></table>
+<p>对于美食派对中的这个小插曲，显而易见地，作为主人需要定下一些规矩。对于这个问题，主人需要规定：别人使用完毕之前，其他人不能用锅子（当然也包括锅铲、煤气灶之类的）。在线程间共享数据也是如此。程序员在设计多线程并发程序时，需要协调好多个线程对数据的操作：应当在何时，如何操作数据，并与其它线程进行通信。</p>
+<h3 id="不变量"><a href="#不变量" class="headerlink" title="不变量"></a>不变量</h3><p>在具体讨论之前，我们先了解一下「不变量」这个概念。</p>
+<p>所谓不变量，指的是对于某个数据结构，当其合法可用时，总是成立的一个命题。在编程时引入不变量，可以帮助程序员正确地处理数据。为了更好地理解不变量，我们来看一下下面这个简单的例子。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">int</span> sum<span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">constexpr</span> size_t times<span class="token punctuation">{</span><span class="token number">100</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// invariant: `i` is the number of integer that we have added to `sum`.</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span>size_t i<span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">}</span><span class="token punctuation">;</span> i <span class="token operator">!=</span> times<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    sum <span class="token operator">+</span><span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment" spellcheck="true">// some use of `sum`</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这是一个非常简单的例子，此处仅用于说明不变量。</p>
+<p>在注释中，我已经注明了此处用到的不变量：<code>i</code> 是已经累加的次数。对于 <code>i</code> 来说，它在循环开始前、每次循环迭代之后、循环结束的瞬间，都应该是合法可用的。因此，作为不变量，应该在这三种情形下都成立。若不然，则说明循环写错了。</p>
+<p>经过这样的验证，我们应当很有信心地说：我的代码是正确的。</p>
+<blockquote>
+<p><strong>注 1</strong>：应当写明显没有错误的代码，比如这个例子。</p>
+<p><strong>注 2</strong>：在这个例子中，之所以将循环条件记为 <code>i != times</code> 而不是 <code>i &lt; times</code>，正是因为有不变量的存在。若是记作 <code>i &lt; times</code>，那么循环中止时，应有 <code>i &gt;= times</code>；对应到不变量上，就是「至今为止，已经累加了不小于 <code>times</code> 次」，而这与代码的意图是不一致的。故而，对 C++ 程序员来说，建议写作 <code>i != times</code> 而不是 <code>i &lt; times</code>。</p>
+<p><strong>注 3</strong>：此外，C++ 对 STL 容器引入了「迭代器」的概念。迭代器重载了 <code>==</code> 和 <code>!=</code> 等符号，但并不一定重载了 <code>&lt;</code> 号。事实上，对两个迭代器进行「大小比较」是没有意义的。为了保证一致性，从迭代器的角度说，也不建议 C++ 程序员将此类循环条件写作 <code>i &lt; times</code>。</p>
+</blockquote>
+<p>回过头，再来看一下这个简短的例子。我们不难发现，在执行完 <code>sum += i + 1</code> 的一瞬间，事实上不变量并不成立。比如，当 <code>i == 30</code> 时，我们执行完毕上述赋值表达式时，已经进行了 31 次累加。这告诉我们：在操作数据时，有可能会破坏不变量。这样一来，循环迭代后，对 <code>i</code> 的自增操作，就可以理解为是「维护不变量」了。这件事情告诉我们：不变量不成立，预示着数据不可用（通常表示数据操作进行到一半）；操作数据后，需要维护不变量。</p>
+<p>我们再来看一个稍微复杂一些的例子。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// invariant: suppose we have two nodes `A` and `B`,</span>
+<span class="token comment" spellcheck="true">// then if `A->next_ == B`, then we must have `B->prev_ == A`.</span>
+<span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> DataType<span class="token operator">></span>
+<span class="token keyword">class</span> <span class="token class-name">Node</span> <span class="token punctuation">{</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    Node<span class="token operator">*</span> prev_ <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+    Node<span class="token operator">*</span> next_ <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+    DataType data<span class="token punctuation">;</span>
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token comment" spellcheck="true">// ...</span>
+    <span class="token keyword">void</span> <span class="token function">Delete</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">auto</span> prev <span class="token operator">=</span> <span class="token keyword">this</span><span class="token operator">-</span><span class="token operator">></span>prev_<span class="token punctuation">;</span>
+        <span class="token keyword">auto</span> next <span class="token operator">=</span> <span class="token keyword">this</span><span class="token operator">-</span><span class="token operator">></span>next_<span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">nullptr</span> <span class="token operator">!=</span> prev<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            prev<span class="token operator">-</span><span class="token operator">></span>next_ <span class="token operator">=</span> next<span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 1.</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">nullptr</span> <span class="token operator">!=</span> next<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            next<span class="token operator">-</span><span class="token operator">></span>prev_ <span class="token operator">=</span> prev<span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 2.</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">this</span><span class="token operator">-</span><span class="token operator">></span><span class="token function">Destroy</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这是一个双链表中结点的简单示例。同样，我在代码注释中已经标明了不变量，即在双链表可用时，对两个合法结点来说，应当有 <code>A-&gt;next_-&gt;prev_ == A</code>。然而，在删除结点时（更新数据结构时），不变量会被破坏。比如，当 (1) 已经执行完毕，但 (2) 尚未执行时，上述不变量就是不成立的。</p>
+<p>假设现在有两个线程，在对同一个双链表进行操作。其中之一尝试从前向后遍历双链表；另一则在删除其中某一个结点。我们之前说，删除结点会临时破坏不变量，而不变量被破坏则表示数据结构是不可用的。那么正在执行删除操作的线程，就可能导致正在遍历的线程出错甚至崩溃。</p>
+<table>
+<thead>
+<tr>
+<th>线程 1</th>
+<th>线程 2</th>
+<th>注释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>if (nullptr != curr-&gt;next())</code></td>
+<td></td>
+<td>此时检查成功</td>
+</tr>
+<tr>
+<td></td>
+<td><code>prev-&gt;next_ = next</code></td>
+<td>next 有可能是 nullptr</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>注意此时不变量被破坏了</td>
+</tr>
+<tr>
+<td><code>work = curr-&gt;next()</code></td>
+<td></td>
+<td>现在 work 可能是 nullptr</td>
+</tr>
+<tr>
+<td><code>data = work-&gt;data()</code></td>
+<td></td>
+<td>解引用 nullptr，段错误</td>
+</tr>
+</tbody></table>
+<p>上表展现了两个线程同时操作一个双链表时，可能出现的情况。在这种情况下，线程 1 可能因为解引用空指针，而引发段错误，导致整个进程崩溃。</p>
+<h3 id="竞争状态"><a href="#竞争状态" class="headerlink" title="竞争状态"></a>竞争状态</h3><p>我们再看一个有小情绪的例子。</p>
+<p>对于国人来说，「春运」总是很头疼的问题。在春运期间，火车票总是不够的。基本上，任何一次买票行为，其结果（能不能买到火车票），都取决于你下手的时机——是否足够快。对于你来说，同样是「点击鼠标确认」这个动作，其结果实际上是不确定的。具体是何种结果，取决于你的行为与其他人行为的相对顺序。</p>
+<p>在计算机世界中，我们把结果取决于多个线程执行指令的相对顺序的情形，称为「竞争状态」。若是竞争状态发生在多个线程对同一个数据结构的修改上，则称其为「数据竞争」。因为竞争状态的结果是不确定的，所以数据竞争可能导致未定义行为（Undefined Behavior，缩写 UB，读作「有病」）。</p>
+<p>结合不变量的概念，不难理解。如果一个行为可能在其中间状态破坏不变量，则由此行为引发的竞争状态，可能导致灾难后果。而若要破坏不变量，通常来说意味着该操作需要更新多个变量，而这些更新操作无法在单个指令完成——因而有被打断的可能。由数据竞争导致的问题通常难以排查。这是因为，尽管这些操作可能被打断，但并不是每次都会打断。通常来说，只有当系统负载很高，CPU 需要频繁地切换上下文时，数据竞争的可能性才会增大。因此，排查由数据竞争导致的问题，一般来说是非常困难的。</p>
+<h3 id="避免恶性数据竞争"><a href="#避免恶性数据竞争" class="headerlink" title="避免恶性数据竞争"></a>避免恶性数据竞争</h3><p>既然数据竞争通常可能会招致 UB，那么我们就要想办法避免它。通常来说，避免恶性数据竞争有几个思路：</p>
+<ol>
+<li>干脆不在线程间共享数据，让每个线程只操作属于自己的数据；</li>
+<li>将共享的数据当作不可变数据（比如用 <code>const</code> 修饰）来对待，只读不写；</li>
+<li>将对共享数据的操作串行化：把所有操作放入一个队列，由专门的机制依次处理，使得任意时刻只有一个操作在生效。</li>
+</ol>
+<p>对于第三种方案，以之前购买火车票的例子来说，可以实现为：当你点击确认按钮后，购票网站将你的请求发送给服务器，服务器将请求加入一个队列，并返回一个状态。例如：「当车次剩余车票 1000 张，在您之前有 800 个尚未处理的请求」。这样一来，通常来说，购票行为的结果就是确定的了。</p>
+<p>然而，C++ 标准库并没有实现上述第三种方案。故此，此处我们不做更深入的讨论。</p>
+<h2 id="使用互斥量保护数据"><a href="#使用互斥量保护数据" class="headerlink" title="使用互斥量保护数据"></a>使用互斥量保护数据</h2><p>保护数据的最基本方法是使用所谓的「互斥量」（mutual exclusion, mutex）。</p>
+<p>互斥量的基本逻辑是这样的：线程在访问共享数据之前，先尝试锁住互斥量；如果互斥量已被其他线程持有，则阻塞等待；访问结束后，再将互斥量解锁，让其他等待的线程有机会获取锁。</p>
+<p>听起来是个挺美好的事情，若能实现，那么数据竞争就能被解决。然而，所谓「没有银弹」，并不是说引入互斥量就能完美解决所有问题。</p>
+<h3 id="在-C-中使用互斥量"><a href="#在-C-中使用互斥量" class="headerlink" title="在 C++ 中使用互斥量"></a>在 C++ 中使用互斥量</h3><p>在 C++ 中，标准库提供的互斥量是 <code>std::mutex</code>，它被定义在 <code>mutex</code> 这个头文件中。</p>
+<p>互斥量是「锁」的一种。锁也是一种资源，因此为了保证资源被正确释放（正确使用互斥量的条件之一），我们最好是用 RAII 技术将其包装起来。C++ 标准库直接提供了这样的封装，名为 <code>std::lock_guard</code>，它也定义在 <code>mutex</code> 这个头文件当中。</p>
+<p>我们来看一个简单的例子。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;list></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;mutex></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;algorithm></span></span>
+
+<span class="token keyword">typedef</span> std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> guarded_mutex<span class="token punctuation">;</span>
+
+std<span class="token operator">::</span>list<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">></span> data_list<span class="token punctuation">;</span>               <span class="token comment" spellcheck="true">// 1.</span>
+std<span class="token operator">::</span>mutex data_mutex<span class="token punctuation">;</span>                  <span class="token comment" spellcheck="true">// 2.</span>
+
+<span class="token keyword">void</span> <span class="token function">add_to_list</span><span class="token punctuation">(</span><span class="token keyword">int</span> new_value<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    guarded_mutex guard<span class="token punctuation">{</span>data_mutex<span class="token punctuation">}</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 3.</span>
+    data_list<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>new_value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">bool</span> <span class="token function">list_contains</span><span class="token punctuation">(</span><span class="token keyword">int</span> value_to_find<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    guarded_mutex guard<span class="token punctuation">{</span>data_mutex<span class="token punctuation">}</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 4.</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>data_list<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!=</span> std<span class="token operator">::</span><span class="token function">find</span><span class="token punctuation">(</span>data_list<span class="token punctuation">.</span><span class="token function">begin</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> data_list<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> value_to_find<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>例中，(1) 和 (2) 分别定义了全局变量。此处，我们意图用 (2) 定义的全局互斥量，保护对 (1) 定义的链表的访问。(3) 和 (4) 通过 RAII 容器 <code>std::lock_guard</code> 在构造时，对传入的互斥量 <code>data_mutex</code> 上锁，并在 <code>guard</code> 销毁时自动解锁。</p>
+<p>在这个例子中，若是 <code>add_to_list</code> 和 <code>list_contains</code> 分别在不同线程中执行，则他们都会尝试锁上 <code>data_mutex</code> 这个互斥量。显而易见，同一时刻，只能有一个函数能成功锁上它；于是该函数正常执行，而另外一个函数则会陷入等待。这样一来，<code>data_list</code> 更新期间，不变量被破坏的中间状态，就只有修改它的线程能看到。而对于其他线程来说，<code>data_list</code> 要么没有被修改，要么已经修改完成，因而总是可用的。</p>
+<p>在这个简单的例子里，被保护的数据和互斥量都是全局变量。显而易见，这是不好的。首先，使用全局变量，意味着任何函数都有可能修改它。其次，<code>data_list</code> 和 <code>data_mutex</code> 的定义虽然在代码上连在一起，但它们之间并没有其他的联系。因此，很可能出现程序员使用 <code>data_mutex</code> 来保护其他数据；或者使用其他互斥量来保护 <code>data_list</code> 的现象。这样一来，保护就不完整了。因此，在实际使用中，通常我们会选择将 <code>data_list</code> 和 <code>data_mutex</code> 封装在同一个类当中。</p>
+<h3 id="限制被保护数据的使用范围"><a href="#限制被保护数据的使用范围" class="headerlink" title="限制被保护数据的使用范围"></a>限制被保护数据的使用范围</h3><p>上一节，我们了解了如何使用互斥量保护数据。此外，谈到了「正确使用」的要求之一：锁上互斥量之后必须解锁（否则其他线程永远无法上锁，就可能陷入无休止的等待）。这一节讨论正确使用的另一个要求：必须限制被保护数据的使用范围。简单来说，就是不要将被保护数据的指针或引用通过返回值、函数参数的方式，传到无法控制的范围内。这个约定，是基于一个简单的假设：你无法保证在你无法控制的范围内，其他程序员是否按照约定使用互斥量保护这份数据。</p>
+<p>我们看一个不好的例子。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> DataType<span class="token operator">></span>
+<span class="token keyword">class</span> <span class="token class-name">Container</span> <span class="token punctuation">{</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    <span class="token keyword">typedef</span> std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> guarded_mutex<span class="token punctuation">;</span>
+    std<span class="token operator">::</span>mutex mtx_<span class="token punctuation">;</span>                    <span class="token comment" spellcheck="true">// 1.</span>
+    DataType<span class="token operator">*</span> data_<span class="token punctuation">;</span>                    <span class="token comment" spellcheck="true">// 2.</span>
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token comment" spellcheck="true">// ...</span>
+    <span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> FuncType<span class="token operator">></span>
+    <span class="token keyword">void</span> <span class="token function">process_data</span><span class="token punctuation">(</span>FuncType func<span class="token punctuation">)</span> <span class="token punctuation">{</span>  <span class="token comment" spellcheck="true">// 3.</span>
+        guarded_mutex <span class="token function">l</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token operator">-</span><span class="token operator">></span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">func</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token operator">-</span><span class="token operator">></span>data_<span class="token punctuation">)</span><span class="token punctuation">;</span>              <span class="token comment" spellcheck="true">// 4.</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+std<span class="token operator">::</span>list<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">></span><span class="token operator">*</span> unprotected<span class="token punctuation">;</span>
+
+<span class="token keyword">void</span> <span class="token function">malicious_function</span><span class="token punctuation">(</span>std<span class="token operator">::</span>list<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">></span><span class="token operator">*</span> protected_data<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    unprotected <span class="token operator">=</span> protected_data<span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// 5.</span>
+    <span class="token keyword">return</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+Container<span class="token operator">&lt;</span>std<span class="token operator">::</span>list<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">>></span> ctn<span class="token punctuation">;</span>
+
+<span class="token keyword">void</span> <span class="token function">foo</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    ctn<span class="token punctuation">.</span><span class="token function">process_data</span><span class="token punctuation">(</span>malicious_function<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    unprotected<span class="token operator">-</span><span class="token operator">></span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>               <span class="token comment" spellcheck="true">// 6.</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在这个例子当中，<code>Container</code> 使用 (1) <code>mtx_</code> 保护 (2) <code>data_</code>。但需要注意的是，(3) 接收的函数 <code>func</code> 是一个外部函数。由于在写 <code>Container</code> 这段代码时，你无法预知以后的用户会传递何种 <code>func</code> 进来。所以对于 <code>Container</code> 的作者来说，<code>func</code> 是不可控的。但是，(4) 将内部被保护的数据的指针，作为参数传递给了 <code>func</code>。接下来的事情就变得糟糕了。首先我们定义了一个恶意函数 <code>malicious_function</code>，在其中 (5) 将传递进来的指针赋值给了一个没有任何保护的全局指针变量 <code>unprotected</code>。而最后，在没有任何保护的情况下，(6) 清空了整个链表。这个操作是非常危险的。</p>
+<p>因此，在使用互斥量保护数据的时候，需要注意：</p>
+<ul>
+<li>切勿将受保护数据的指针或引用带出锁的范围之外，无论是作为函数返回值，还是作为函数参数；</li>
+<li>谨慎在持锁状态下调用外部（不可控的）函数去处理受保护的数据。</li>
+</ul>
+<h3 id="死锁及其解法"><a href="#死锁及其解法" class="headerlink" title="死锁及其解法"></a>死锁及其解法</h3><p>回到我们最开始有味道的例子。</p>
+<p>假设现在你给锅、铲都加上了互斥量。这样一来，你希望朋友 A 和朋友 B 不会在同一时间共用锅铲，避免未定义的行为。然而，新的问题又来了。</p>
+<table>
+<thead>
+<tr>
+<th>朋友 A</th>
+<th>朋友 B</th>
+<th>注释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>给锅铲上锁</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>给锅子上锁</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>开始使用锅子</td>
+<td></td>
+</tr>
+<tr>
+<td>开始使用锅铲</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>尝试获取锅子的锁</td>
+<td></td>
+<td>朋友 A 开始等待</td>
+</tr>
+<tr>
+<td></td>
+<td>尝试获取锅铲的锁</td>
+<td>朋友 B 开始等待</td>
+</tr>
+</tbody></table>
+<p>现在，因为有锁的保护，所以朋友 A 和朋友 B 不会再同时使用锅或铲了，避免了「辣椒炒蛋」的闹剧。但是，现在朋友 A 和朋友 B 来到你的面前，向你哭诉：「我的心在等待，永远在等待」。</p>
+<p>朋友 A 期待使用锅子，然而因为锅子对应的锁被朋友 B 锁上，所以朋友 A 不得不等待朋友 B 使用完毕之后才行；另一方面，朋友 B 需要使用锅铲，对应的锁却被朋友 A 锁上了。这样一来，由于朋友 A 和朋友 B 互相等待，但各自又什么都做不了。于是两人只能大眼瞪小眼，永远「耗下去」。</p>
+<p>在并发编程领域中，我们把这种现象称之为「死锁」。对于由「锁」引起的「死锁」，它有几个特点，也就是产生死锁的四个必要条件：</p>
+<ol>
+<li>互斥：资源在同一时刻只能被一个线程持有；</li>
+<li>请求与保持：线程在请求新的资源的同时，持有已经获得的资源不放；</li>
+<li>不可剥夺：资源只能由持有它的线程主动释放，不能被强行剥夺；</li>
+<li>循环等待：多个线程之间形成头尾相接的循环等待关系。</li>
+</ol>
+<p>为了解决死锁问题，前辈们曾经提出了很多方案。其中最基本的一个方案是说：在操作需要获取多把锁时，总是以固定的顺序获取这些锁。比如，在我们的例子里，如果要求必须先获取锅铲对应的锁，再去获取锅子对应的锁；那么由于锅铲对应的锁被朋友 A 首先持有，那么朋友 B 就只能等待 A 做好菜之后，才能一展身手。这样一来，死锁的问题就解决了。</p>
+<p>然而，这样的建议并不能解决所有问题。所谓「固定顺序」的前提是我们能够以某种方式定义出稳定的顺序关系。然而，有时候我们无法在代码中定义这样的顺序。比如，假设有两个对象，它们是同一个类的两个实例。现在，我们希望在某个线程里，交换二者的内容。显而易见，我们应该要用对应的锁分别保护两个对象，避免被并发的其他线程破坏。然而，在此二者之间，你很难定义具体的顺序。索性，C++ 标准库提供了 <code>std::lock()</code> 函数，用于同时锁住多个互斥量，并且没有死锁的风险。</p>
+<p>以下示例展示了如何用 <code>std::lock()</code> 函数同时锁住两个互斥量。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> DataType<span class="token operator">></span>
+<span class="token keyword">void</span> <span class="token function">swap</span><span class="token punctuation">(</span>DataType<span class="token operator">&amp;</span> lhs<span class="token punctuation">,</span> DataType<span class="token operator">&amp;</span> rhs<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> DataType<span class="token operator">></span>
+<span class="token keyword">class</span> <span class="token class-name">Container</span> <span class="token punctuation">{</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    <span class="token keyword">typedef</span> std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> guarded_mutex<span class="token punctuation">;</span>
+    std<span class="token operator">::</span>mutex mtx_<span class="token punctuation">;</span>
+    DataType data_<span class="token punctuation">;</span>
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token keyword">friend</span> <span class="token keyword">void</span> <span class="token function">swap</span><span class="token punctuation">(</span>Container<span class="token operator">&lt;</span>DataType<span class="token operator">></span><span class="token operator">&amp;</span> lhs<span class="token punctuation">,</span> Container<span class="token operator">&lt;</span>DataType<span class="token operator">></span><span class="token operator">&amp;</span> rhs<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">&amp;</span>lhs <span class="token operator">==</span> <span class="token operator">&amp;</span>rhs<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>                   <span class="token comment" spellcheck="true">// 1.</span>
+        std<span class="token operator">::</span><span class="token function">lock</span><span class="token punctuation">(</span>lhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">,</span> rhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment" spellcheck="true">// 2.</span>
+        guarded_mutex <span class="token function">g_lhs</span><span class="token punctuation">(</span>lhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">,</span> std<span class="token operator">::</span>adopt_lock<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 3.</span>
+        guarded_mutex <span class="token function">g_rhs</span><span class="token punctuation">(</span>rhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">,</span> std<span class="token operator">::</span>adopt_lock<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 4.</span>
+        <span class="token function">swap</span><span class="token punctuation">(</span>lhs<span class="token punctuation">.</span>data_<span class="token punctuation">,</span> rhs<span class="token punctuation">.</span>data_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>例子中，首先我们在 (1) 处判断传入的两个容器是否不同。这是因为，对同一个 <code>std::mutex</code> 在线程中反复上锁是未定义行为。而后我们在 (2) 处使用 <code>std::lock()</code> 函数，同时锁住 <code>lhs</code> 和 <code>rhs</code> 的互斥量。之后，我们在 (3) 和 (4) 处使用 RAII 容器接管已经上锁的互斥量。注意，这里传入的 <code>std::adopt_lock</code> 表示该互斥量已经上锁，<code>std::lock_guard</code> 只需要接管互斥量的所有权即可，不需要再次上锁。在此之后，我们就可以安心地调用 <code>swap</code> 函数交换两个 <code>DataType</code> 中的内容了。</p>
+<h4 id="当-std-lock-解决不了死锁的时候"><a href="#当-std-lock-解决不了死锁的时候" class="headerlink" title="当 std::lock 解决不了死锁的时候"></a>当 std::lock 解决不了死锁的时候</h4><p>对于死锁，<code>std::lock</code> 函数能够保证一次性锁住多把锁，从而在一定程度上解决了问题。之所以说它只是在一定程度上解决问题，是因为还有很多情况，是无法使用 <code>std::lock</code> 的。比如，有一些情况必须要在不同的位置，分别锁上不同的锁。这时候，<code>std::lock</code> 就不适用了。此外，死锁问题并不仅仅是发生在和互斥量相关的情形中，此时使用 <code>std::lock</code> 也解决不了问题——因为根本不存在锁的问题。</p>
+<p>对于 <code>std::lock</code> 解决不了的死锁情况，想要写出不会死锁的代码，就需要靠一些规矩来保证了。对于这些规矩，我们简单罗列如下。</p>
+<h2 id="奇行种，以及一些其他问题"><a href="#奇行种，以及一些其他问题" class="headerlink" title="奇行种，以及一些其他问题"></a>奇行种，以及一些其他问题</h2><h3 id="层次锁"><a href="#层次锁" class="headerlink" title="层次锁"></a>层次锁</h3><p>首先我们看一个名为层次锁的奇行种。</p>
+<p>层次锁是为了保证上锁顺序而设计出来的奇怪物种。当一个线程尝试对一个层次锁上锁时，需要检查当前已经上锁的锁的层次，从而保证当前尝试上锁的层次低于已经上锁的层次。以下是对层次锁的一个简单实现。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">class</span> <span class="token class-name">hierarchial_mutex</span> <span class="token punctuation">{</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    <span class="token keyword">typedef</span> size_t level<span class="token punctuation">;</span>
+    <span class="token keyword">typedef</span> std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> guarded_mutex<span class="token punctuation">;</span>
+    <span class="token keyword">static</span> <span class="token keyword">constexpr</span>
+    level max_level <span class="token operator">=</span> std<span class="token operator">::</span>numeric_limits<span class="token operator">&lt;</span>std<span class="token operator">::</span>size_t<span class="token operator">></span><span class="token operator">::</span><span class="token function">max</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    std<span class="token operator">::</span>mutex mtx_<span class="token punctuation">;</span>
+    <span class="token keyword">const</span> level mtx_level_  <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    level prev_mtx_level_   <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword">static</span> <span class="token keyword">thread_local</span>
+    level thread_mtx_level<span class="token punctuation">;</span>
+
+    <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">check_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">not</span><span class="token punctuation">(</span>mtx_level_ <span class="token operator">&lt;</span> thread_mtx_level<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">throw</span> std<span class="token operator">::</span><span class="token function">logic_error</span><span class="token punctuation">(</span><span class="token string">"mutex hierarchy violated!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">update_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        prev_mtx_level_  <span class="token operator">=</span> thread_mtx_level<span class="token punctuation">;</span>
+        thread_mtx_level <span class="token operator">=</span> mtx_level_<span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">inline</span> <span class="token keyword">void</span> <span class="token function">recover_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        thread_mtx_level <span class="token operator">=</span> prev_mtx_level_<span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">hierarchial_mutex</span><span class="token punctuation">(</span><span class="token keyword">const</span> hierarchial_mutex<span class="token operator">&amp;</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token keyword">delete</span><span class="token punctuation">;</span>
+    hierarchial_mutex<span class="token operator">&amp;</span> <span class="token keyword">operator</span><span class="token operator">=</span><span class="token punctuation">(</span><span class="token keyword">const</span> hierarchial_mutex<span class="token operator">&amp;</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token keyword">delete</span><span class="token punctuation">;</span>
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token function">hierarchial_mutex</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span>
+        mtx_level_<span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">}</span><span class="token punctuation">,</span> prev_mtx_level_<span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">}</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+    <span class="token function">hierarchial_mutex</span><span class="token punctuation">(</span><span class="token keyword">const</span> level<span class="token operator">&amp;</span> value<span class="token punctuation">)</span> <span class="token operator">:</span>
+        mtx_level_<span class="token punctuation">{</span>value<span class="token punctuation">}</span><span class="token punctuation">,</span> prev_mtx_level_<span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">}</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+    <span class="token keyword">void</span> <span class="token function">lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">check_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        mtx_<span class="token punctuation">.</span><span class="token function">lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">update_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">void</span> <span class="token function">unlock</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">recover_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        mtx_<span class="token punctuation">.</span><span class="token function">unlock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">bool</span> <span class="token function">try_lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">check_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">not</span><span class="token punctuation">(</span>mtx_<span class="token punctuation">.</span><span class="token function">try_lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+            <span class="token function">update_level</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">thread_local</span> hierarchial_mutex<span class="token operator">::</span>level
+hierarchial_mutex<span class="token operator">::</span>thread_mtx_level<span class="token punctuation">{</span>hierarchial_mutex<span class="token operator">::</span>max_level<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>在接口上，<code>hierarchial_mutex</code> 基本上完整地实现了 <code>std::mutex</code> 的接口。不同的是，首先，每个 <code>hierarchial_mutex</code> 都有一个自己的等级 <code>mtx_level_</code>；在 <code>lock()</code>, <code>unlock()</code> 和 <code>try_lock()</code> 时，<code>hierarchial_mutex</code> 需要对 <code>thread_mtx_level</code> 以及 <code>prev_mtx_level_</code> 进行维护。其中，<code>thread_mtx_level</code> 是 <code>static thread_local</code> 的，这意味着，同一个线程的不同 <code>hierarchial_mutex</code> 共用一个 <code>thread_mtx_level</code>，而不同线程之间则是不同的 <code>thread_mtx_level</code>。</p>
+<h3 id="允许额外上锁的-RAII-容器：std-unique-lock"><a href="#允许额外上锁的-RAII-容器：std-unique-lock" class="headerlink" title="允许额外上锁的 RAII 容器：std::unique_lock"></a>允许额外上锁的 RAII 容器：std::unique_lock</h3><p>前文提到了 RAII 容器 <code>std::lock_guard</code>。它会在构造时对传入的互斥量上锁（如果没有 <code>std::adopt_lock</code> 标志的话），并在销毁时解锁。然而，<code>std::lock_guard</code> 实例没有 <code>lock()</code>, <code>unlock()</code> 以及 <code>try_lock()</code> 函数，因此一旦锁上，就必须等待实例销毁才能解锁互斥量。若是在锁住互斥量的过程中，有一些不必上锁但特别耗时的外部 I/O 操作，那么 <code>std::lock_guard</code> 的这一特性就会降低并发效率。</p>
+<p><code>std::unique_lock</code> 和 <code>std::lock_guard</code> 一样，都是对互斥量的 RAII 容器。不同的是，<code>std::unique_lock</code> 提供了 <code>lock()</code>, <code>unlock()</code> 和 <code>try_lock()</code> 函数，能够通过 RAII 容器锁住/解锁内部的互斥量。除此之外，<code>std::unique_lock</code> 还能保证在销毁时正确解锁内部的互斥量。</p>
+<p>之前的 swap 示例，若使用 <code>std::unique_lock</code> 则应是如下光景。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> DataType<span class="token operator">></span>
+<span class="token keyword">void</span> <span class="token function">swap</span><span class="token punctuation">(</span>DataType<span class="token operator">&amp;</span> lhs<span class="token punctuation">,</span> DataType<span class="token operator">&amp;</span> rhs<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> DataType<span class="token operator">></span>
+<span class="token keyword">class</span> <span class="token class-name">Container</span> <span class="token punctuation">{</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    <span class="token keyword">typedef</span> std<span class="token operator">::</span>unique_lock<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> guarded_mutex<span class="token punctuation">;</span>
+    std<span class="token operator">::</span>mutex mtx_<span class="token punctuation">;</span>
+    DataType data_<span class="token punctuation">;</span>
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token keyword">friend</span> <span class="token keyword">void</span> <span class="token function">swap</span><span class="token punctuation">(</span>Container<span class="token operator">&lt;</span>DataType<span class="token operator">></span><span class="token operator">&amp;</span> lhs<span class="token punctuation">,</span> Container<span class="token operator">&lt;</span>DataType<span class="token operator">></span><span class="token operator">&amp;</span> rhs<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">&amp;</span>lhs <span class="token operator">==</span> <span class="token operator">&amp;</span>rhs<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        guarded_mutex <span class="token function">g_lhs</span><span class="token punctuation">(</span>lhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">,</span> std<span class="token operator">::</span>defer_lock<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 1.</span>
+        guarded_mutex <span class="token function">g_rhs</span><span class="token punctuation">(</span>rhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">,</span> std<span class="token operator">::</span>defer_lock<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 2.</span>
+        std<span class="token operator">::</span><span class="token function">lock</span><span class="token punctuation">(</span>lhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">,</span> rhs<span class="token punctuation">.</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">swap</span><span class="token punctuation">(</span>lhs<span class="token punctuation">.</span>data_<span class="token punctuation">,</span> rhs<span class="token punctuation">.</span>data_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>此处，我们在 (1) 和 (2) 中提供了对互斥量的封装，并声明 <code>std::defer_lock</code>，以在后面使用 <code>std::lock</code> 一次性锁住两个互斥量。当然，在这个例子中，<code>std::unique_lock</code> 相对 <code>std::lock_guard</code> 的优势并没有体现出来，仅只是一个示例。</p>
+<h3 id="锁的粒度"><a href="#锁的粒度" class="headerlink" title="锁的粒度"></a>锁的粒度</h3><p>多线程提高执行效率的根源，在于多个线程可以同时执行不同的指令。然而，锁的存在会破坏这一特性。当多个线程同时尝试访问被互斥量保护的数据时，除了成功获取锁的线程，其它线程都被阻塞住，等待锁被释放。当然，为了线程安全，这种阻塞是不可避免的；然而，另一方面，过多的阻塞，必然降低并发效率，「吃掉」并发带来的性能提升。</p>
+<p>这样一来，使用合适的粒度，减少不必要的等待就显得很有必要了。一般来说，锁的粒度可以定义为：被锁保护的数据的量在时间上的累积。</p>
+<blockquote>
+<p>锁的粒度 = 被保护的数据量 × 因持有锁而阻塞其他线程的时间</p>
+</blockquote>
+<p>显而易见，如果一个锁保护的数据量很大，那么其它线程获取相应的锁的次数就会相应增加；另一方面，如果某个线程长时间持有锁，那么其他线程因此阻塞等待的时间就会很长。因此，在保证线程安全的情况下，我们应该尽可能降低锁的粒度。</p>
+<p>为了减小锁的粒度，一方面我们可以减少锁保护的数据量，另一方面则可以降低线程持有锁的时间。前者需要具体问题具体分析地进行精打细算；后者则相对容易分析。</p>
+<p>对于数据结构的操作，大体可以分为以下三个步骤：</p>
+<ol>
+<li>读取数据；</li>
+<li>处理数据；</li>
+<li>回写数据。</li>
+</ol>
+<p>通常来说，对数据进行处理，这件事情本身不会破坏数据结构的不变量，因而不用加锁；而读取和写入数据是需要用锁保护的。因此，如果粗暴地用锁将上述整个过程保护起来，而处理数据的时间很长（例如有网络 I/O），那么这样无疑效率是很低的。因此，我们可以考虑在处理数据的过程中，释放锁；而仅用锁保护对数据的读取和回写过程。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">void</span> <span class="token function">get_process_write</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    std<span class="token operator">::</span>unique_lock<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">lk</span><span class="token punctuation">(</span>a_mutex<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 1.</span>
+    Data chunk <span class="token operator">=</span> <span class="token function">get_data_chunk</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    lk<span class="token punctuation">.</span><span class="token function">unlock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                                <span class="token comment" spellcheck="true">// 2.</span>
+    Result res <span class="token operator">=</span> <span class="token function">process_data_chunk</span><span class="token punctuation">(</span>chunk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    lk<span class="token punctuation">.</span><span class="token function">lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                                  <span class="token comment" spellcheck="true">// 3.</span>
+    <span class="token function">write_back</span><span class="token punctuation">(</span>chunk<span class="token punctuation">,</span> res<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>代码简单展现了应用 <code>std::unique_lock</code> 管理互斥量 (1) 的过程。在读操作完成之后，解锁互斥量 (2)，而在写操作之前，再次锁住互斥量 (3)。这样一来，在 <code>process_data_chunk</code> 的过程中，当前线程并不持有锁，因而降低了锁的粒度。</p>
+<h3 id="读写锁：std-shared-mutex-和-std-shared-lock"><a href="#读写锁：std-shared-mutex-和-std-shared-lock" class="headerlink" title="读写锁：std::shared_mutex 和 std::shared_lock"></a>读写锁：std::shared_mutex 和 std::shared_lock</h3><p>在进一步探讨锁的粒度之前，我们回顾一下在介绍竞争状态的时候，我们讲到，线程安全需要解决的本质问题，是保证不变量被破坏的中间状态，数据结构仅只对修改它的那个线程可见。从此出发，我们不难理解以下两个推论：</p>
+<ol>
+<li>多个线程同时「读」共享数据是安全的：读操作不会修改数据，自然不会破坏不变量；</li>
+<li>只要有线程在「写」，不论其他线程是在读还是在写，都必须用锁保护起来：否则不变量被破坏的中间状态就可能被其他线程观察到。</li>
+</ol>
+<p>这样一来，不难发现，对于「读」和「写」两类操作，数据结构所需的「保护」，其程度是不一样的。</p>
+<p>对一个频繁进行写操作的数据结构来说，按照读写操作，区分保护程度意义不大。这是因为，区分两种程度的保护，必然带来额外的开销。而若是某个数据结构的读操作的频率远远大于写操作，那么进行这样的区分，从而降低锁的粒度，收益就很可观了。</p>
+<p>为此，我们引入 <code>std::shared_mutex</code> 的概念。除了和一般的 <code>std::mutex</code> 一样提供 <code>lock()</code>, <code>try_lock()</code> 和 <code>unlock()</code> 之外，<code>std::shared_mutex</code> 还提供了 <code>lock_shared()</code>, <code>try_lock_shared()</code> 和 <code>unlock_shared()</code> 三个操作。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>自由</th>
+<th>被共享锁住</th>
+<th>被独占锁住</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lock()</code></td>
+<td>以独占方式锁住</td>
+<td>阻塞</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><code>lock_shared()</code></td>
+<td>以共享方式锁住</td>
+<td>以共享方式锁住</td>
+<td>阻塞</td>
+</tr>
+</tbody></table>
+<p><code>std::shared_mutex</code> 直到 C++17 才被引入。若你的编译器不支持 C++17，请升级你的编译器，或者使用 <code>boost::shared_mutex</code> 代替。</p>
+<p>于是，我们可以使用 <code>std::shared_mutex</code> 保护频繁读取而甚少写入的数据结构，并在读取时使用 <code>lock_shared()</code> 锁住互斥量，而在写入时使用 <code>lock()</code> 锁住互斥量。</p>
+<p>与 <code>std::unique_lock</code> 对应，标准库也提供了 <code>std::shared_lock</code> 容器。它会在构造时，尝试以 <code>lock_shared()</code> 锁住传入的共享互斥量，并在销毁时，确保以 <code>unlock_shared()</code> 的方式释放共享互斥量。同时，<code>std::shared_lock</code> 也提供了 <code>lock()</code> 和 <code>unlock()</code> 接口，用于以共享的方式锁住或者解锁构造时关联的共享互斥量。</p>
+<p><code>std::shared_lock</code> 直到 C++14 才被引入。若你的编译器不支持 C++14，请升级你的编译器，或者使用 <code>boost::shared_lock</code> 代替。</p>
+<p>读写锁的一个典型应用场景是线程共享的数据缓存。对于缓存来说，存在于缓存内的条目（entry）通常会被频繁读取，而写操作则相对来说低频很多。比如，DNS 服务器上的缓存就是这样的情况。DNS 解析记录一般来说是非常稳定的——频繁更换解析结果的域名总是少数。这里以 DNS 缓存作为读写锁的简单示例。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;unordered_map></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;string></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;mutex></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;shared_mutex></span></span>
+
+<span class="token keyword">class</span> <span class="token class-name">DNSEntry</span><span class="token punctuation">;</span>
+
+<span class="token keyword">class</span> <span class="token class-name">DNSCache</span> <span class="token punctuation">{</span>
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token keyword">typedef</span> std<span class="token operator">::</span>unordered_map<span class="token operator">&lt;</span>std<span class="token operator">::</span>string<span class="token punctuation">,</span> DNSEntry<span class="token operator">></span> RecMap<span class="token punctuation">;</span>
+
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    RecMap entries_<span class="token punctuation">;</span>
+    <span class="token keyword">mutable</span> std<span class="token operator">::</span>shared_mutex entry_mutex_<span class="token punctuation">;</span>                     <span class="token comment" spellcheck="true">// 1.</span>
+
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    DNSEntry <span class="token function">find_entry</span><span class="token punctuation">(</span><span class="token keyword">const</span> std<span class="token operator">::</span>string<span class="token operator">&amp;</span> domain<span class="token punctuation">)</span> <span class="token keyword">const</span> <span class="token punctuation">{</span>
+        std<span class="token operator">::</span>shared_lock<span class="token operator">&lt;</span>std<span class="token operator">::</span>shared_mutex<span class="token operator">></span> <span class="token function">slk</span><span class="token punctuation">(</span>entry_mutex_<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 2.</span>
+        <span class="token keyword">const</span> RecMap<span class="token operator">::</span>const_iterator target <span class="token operator">=</span> entries_<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>domain<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">const</span> <span class="token keyword">bool</span> found <span class="token operator">=</span> <span class="token punctuation">(</span>target <span class="token operator">!=</span> entries_<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> found <span class="token operator">?</span> target<span class="token operator">-</span><span class="token operator">></span>second <span class="token operator">:</span> <span class="token function">DNSEntry</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">void</span> <span class="token function">update_one_entry</span><span class="token punctuation">(</span><span class="token keyword">const</span> std<span class="token operator">::</span>string<span class="token operator">&amp;</span> domain<span class="token punctuation">,</span> <span class="token keyword">const</span> DNSEntry<span class="token operator">&amp;</span> entry<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        std<span class="token operator">::</span>unique_lock<span class="token operator">&lt;</span>std<span class="token operator">::</span>shared_mutex<span class="token operator">></span> <span class="token function">ulk</span><span class="token punctuation">(</span>entry_mutex_<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 3.</span>
+        entries_<span class="token punctuation">[</span>domain<span class="token punctuation">]</span> <span class="token operator">=</span> entry<span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>此处 (1) 为保护 <code>RecMap</code> 引入了一个共享互斥量，它是 <code>mutable</code> 的，因而允许在 <code>const</code> 成员函数中做修改。(2) 通过 <code>std::shared_lock</code> 容器，以共享的方式锁住互斥量，保证读操作的稳定；(3) 则通过 <code>std::unique_lock</code> 容器，以独占的方式锁住互斥量，保证写操作的安全。</p>
+<h3 id="保护数据的初始化过程"><a href="#保护数据的初始化过程" class="headerlink" title="保护数据的初始化过程"></a>保护数据的初始化过程</h3><p>我们介绍过一个常见的 <code>GetInstance</code> 函数。通常，这种用法适用于构造过程开销很大，而使用过程本身是线程安全的情况（比如连接数据库的过程）。在线程中使用 <code>GetInstance</code> 函数获取数据的指针，而不是在进程启动时构造数据，可以加快程序的启动速度，减少总体的等待时间。为了避免额外的获取锁的操作，首先使用了两次指针检查的方式。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">volatile</span> T<span class="token operator">*</span> pInst <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+
+T<span class="token operator">*</span> <span class="token function">GetInstance</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">nullptr</span> <span class="token operator">==</span> pInst<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">nullptr</span> <span class="token operator">==</span> pInst<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            pInst <span class="token operator">=</span> <span class="token keyword">new</span> T<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token function">unlock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> pInst<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>然而，由于 CPU 的动态调度，这样的代码可能引发严重的问题。于是，就有了基于操作系统架构的解决方案。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">define</span> barrier() __asm__ volatile("mfence")</span>
+<span class="token keyword">volatile</span> T<span class="token operator">*</span> pInst <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+
+T<span class="token operator">*</span> <span class="token function">GetInstance</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">nullptr</span> <span class="token operator">==</span> pInst<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">lock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">nullptr</span> <span class="token operator">==</span> pInst<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            T<span class="token operator">*</span> temp <span class="token operator">=</span> <span class="token keyword">new</span> T<span class="token punctuation">;</span>
+            <span class="token function">barrier</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            pInst   <span class="token operator">=</span> temp<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token function">unlock</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> pInst<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>然而，<code>mfence</code> 是 i386 架构特有的指令。因此，这份代码在别的架构上无法正确执行。为了保证通用性，C++11 引入了 <code>std::once_flag</code> 和 <code>std::call_once</code> 解决这类问题。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;mutex></span></span>
+
+<span class="token keyword">volatile</span> T<span class="token operator">*</span> pInst <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+std<span class="token operator">::</span>once_flag flag_T<span class="token punctuation">;</span>                          <span class="token comment" spellcheck="true">// 1.</span>
+
+<span class="token keyword">void</span> <span class="token function">ConstructInstance</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>                      <span class="token comment" spellcheck="true">// 2.</span>
+    pInst <span class="token operator">=</span> <span class="token keyword">new</span> T<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+T<span class="token operator">*</span> <span class="token function">GetInstance</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    std<span class="token operator">::</span><span class="token function">call_once</span><span class="token punctuation">(</span>flag_T<span class="token punctuation">,</span> ConstructInstance<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 3.</span>
+    <span class="token keyword">return</span> pInst<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>此处，(1) 初始化了一个对于类型 <code>T</code> 的哨兵变量，用于标记 <code>T</code> 类型的实例是否已经初始化。(2) 则是对实例初始化的封装。在 (3) 处，我们使用 <code>std::call_once</code> 确保 <code>ConstructInstance</code> 有且只有一次调用，从而返回正确的实例对象的指针。</p>
+<h2 id="锁解决不了的竞争状态"><a href="#锁解决不了的竞争状态" class="headerlink" title="锁解决不了的竞争状态"></a>锁解决不了的竞争状态</h2><h3 id="接口固有的竞争状态"><a href="#接口固有的竞争状态" class="headerlink" title="接口固有的竞争状态"></a>接口固有的竞争状态</h3><p>使用锁保护数据，通过阻塞其它线程的方式，可以避免一些竞争状态。因此，在一些数据结构中，使用锁可以保证数据结构对外的几个接口互相之间是线程安全的。然而，这并不意味着在外部调用这些接口就一定是线程安全的。事实上，这些接口本身可能存在固有的竞争状态，因而在其内部使用锁保护数据不能完全解决问题。</p>
+<p>举例来说，对于一个标准的栈，除去其构造函数和交换函数 <code>swap()</code>，还有五个接口：<code>empty()</code>, <code>size()</code>, <code>top()</code>, <code>push()</code> 和 <code>pop()</code>。</p>
+<p>这五个接口中，隐含了两类固有的竞争状态。</p>
+<p>第一类：通过 <code>empty()</code> 或 <code>size()</code> 判断栈状态，而后对栈做其他操作。这是竞争状态的原因在于，在多线程环境中，<code>empty()</code> 和 <code>size()</code> 的返回值是不可信的。比如，在 A 线程调用 <code>empty()</code> 并返回 <code>false</code> 之后，B 线程可能紧接着清空了整个栈，而后 A 线程基于上述 <code>false</code> 判断调用 <code>top()</code> 函数就会产生「不可描述」的、不符合预期的结果。</p>
+<p>第二类：首先通过 <code>top()</code> 获取栈顶元素，而后通过 <code>pop()</code> 弹栈该元素。之所以这也是竞争状态，是因为在 <code>top()</code> 和 <code>pop()</code> 之间，其它线程可能进行额外的 <code>push()</code> 或者 <code>pop()</code> 操作，于是当前线程弹出的元素不一定是通过 <code>top()</code> 获取的那个元素。</p>
+<p>不难发现，因为这两类固有的竞争状态，不论栈的内部如何实现，外部使用栈时，都可能有线程不安全的情况。</p>
+<h3 id="top-和-pop-分离的原因"><a href="#top-和-pop-分离的原因" class="headerlink" title="top() 和 pop() 分离的原因"></a>top() 和 pop() 分离的原因</h3><p>上述两类固有的竞争状态源自栈的接口设计。对于第一类竞争状态来说，如此设计似乎情有可原。但是，为什么要将 <code>top()</code> 和 <code>pop()</code> 分离开呢？</p>
+<p>简单来说，<code>top()</code> 将栈顶元素返回给调用者的过程意味着存在一次元素的拷贝。如果栈顶元素体积很大，比如是一个非常长的 <code>std::vector&lt;int&gt;</code>，那么在拷贝的过程中，可能因为内存资源紧张，而抛出 <code>std::bad_alloc</code> 异常。对于现有的实现来说，即使抛出异常，栈内的元素还是完整的。但若是将 <code>pop()</code> 实现在弹栈之后将被弹栈的栈顶元素返回给调用者，则上述异常可能发生在栈已经被修改之后。若是前一种情况（即当前的实现），调用者在收到异常时，可以尝试进行一些处理；但是，在后一种情况下，即使调用者尝试做了一些内存清理工作，栈中的目标元素也已经被销毁了。</p>
+<h3 id="修改接口，实现线程安全"><a href="#修改接口，实现线程安全" class="headerlink" title="修改接口，实现线程安全"></a>修改接口，实现线程安全</h3><p>以下是一个线程安全的栈的简单实现，分析后附。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;exception></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;memory></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;mutex></span></span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;stack></span></span>
+
+<span class="token keyword">struct</span> empty_stack <span class="token operator">:</span> <span class="token keyword">public</span> std<span class="token operator">::</span>exception <span class="token punctuation">{</span>                    <span class="token comment" spellcheck="true">// 1.</span>
+    <span class="token keyword">const</span> <span class="token keyword">char</span><span class="token operator">*</span> <span class="token function">what</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">const</span> <span class="token keyword">throw</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">template</span><span class="token operator">&lt;</span><span class="token keyword">typename</span> T<span class="token operator">></span>
+<span class="token keyword">class</span> <span class="token class-name">threadsafe_stack</span> <span class="token punctuation">{</span>
+ <span class="token keyword">private</span><span class="token operator">:</span>
+    std<span class="token operator">::</span>stack<span class="token operator">&lt;</span>T<span class="token operator">></span> stack_<span class="token punctuation">;</span>                                       <span class="token comment" spellcheck="true">// 2.</span>
+    <span class="token keyword">mutable</span> std<span class="token operator">::</span>mutex mtx_<span class="token punctuation">;</span>                                    <span class="token comment" spellcheck="true">// 3.</span>
+
+ <span class="token keyword">public</span><span class="token operator">:</span>
+    <span class="token function">threadsafe_stack</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+    <span class="token keyword">explicit</span> <span class="token function">threadsafe_stack</span><span class="token punctuation">(</span><span class="token keyword">const</span> threadsafe_stack<span class="token operator">&amp;</span> source<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">slk</span><span class="token punctuation">(</span>source<span class="token punctuation">.</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        stack_ <span class="token operator">=</span> source<span class="token punctuation">.</span>stack_<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    threadsafe_stack<span class="token operator">&amp;</span> <span class="token keyword">operator</span><span class="token operator">=</span><span class="token punctuation">(</span><span class="token keyword">const</span> threadsafe_stack<span class="token operator">&amp;</span> source<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">slk</span><span class="token punctuation">(</span>source<span class="token punctuation">.</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        stack_ <span class="token operator">=</span> source<span class="token punctuation">.</span>stack_<span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token operator">*</span><span class="token keyword">this</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">bool</span> <span class="token function">empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">const</span> <span class="token punctuation">{</span>                                        <span class="token comment" spellcheck="true">// 4.</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">slk</span><span class="token punctuation">(</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> stack_<span class="token punctuation">.</span><span class="token function">empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    size_t <span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">const</span> <span class="token punctuation">{</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">slk</span><span class="token punctuation">(</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> stack_<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">void</span> <span class="token function">push</span><span class="token punctuation">(</span>T element<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">ulk</span><span class="token punctuation">(</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        stack_<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>element<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    std<span class="token operator">::</span>shared_ptr<span class="token operator">&lt;</span>T<span class="token operator">></span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>                                  <span class="token comment" spellcheck="true">// 5.</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">ulk</span><span class="token punctuation">(</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>stack_<span class="token punctuation">.</span><span class="token function">empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">throw</span> <span class="token function">empty_stack</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        std<span class="token operator">::</span>shared_ptr<span class="token operator">&lt;</span>T<span class="token operator">></span> res<span class="token punctuation">{</span>std<span class="token operator">::</span>make_shared<span class="token operator">&lt;</span>T<span class="token operator">></span><span class="token punctuation">(</span>stack_<span class="token punctuation">.</span><span class="token function">top</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+        stack_<span class="token punctuation">.</span><span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> res<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">void</span> <span class="token function">pop</span><span class="token punctuation">(</span>T<span class="token operator">&amp;</span> ref_holder<span class="token punctuation">)</span> <span class="token punctuation">{</span>                                   <span class="token comment" spellcheck="true">// 6.</span>
+        std<span class="token operator">::</span>lock_guard<span class="token operator">&lt;</span>std<span class="token operator">::</span>mutex<span class="token operator">></span> <span class="token function">ulk</span><span class="token punctuation">(</span>mtx_<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>stack_<span class="token punctuation">.</span><span class="token function">empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">throw</span> <span class="token function">empty_stack</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        ref_holder <span class="token operator">=</span> stack_<span class="token punctuation">.</span><span class="token function">top</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        stack_<span class="token punctuation">.</span><span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>此处我们实现了名为 <code>threadsafe_stack</code> 的模板类。其中，显而易见，我们的线程安全栈的实现是基于标准库中的栈的 (2)，并且为了实现线程安全，我们使用了一个互斥量来保护栈对象 (3)。此外，尽管存在一些只读的公开成员函数 (4)；但是，考虑到实际使用中，大量的栈操作都是写操作，因此 (3) 没有使用读写锁。</p>
+<p>为了解决第一类固有竞争状态，我们首先在 (1) 处定义了空栈异常——我们让对空栈进行的 <code>pop()</code> 操作 (5, 6) 抛出空栈异常。如此，在调用处使用 <code>try ... catch ...</code> 语句块，就能实现预期的行为，同时避免接口竞争。</p>
+<p>为了避免第二类固有竞争状态，我们取消了 <code>top()</code> 函数，而将它的功能合并入 <code>pop()</code> 函数。同时，为了避免在抛出 <code>std::bad_alloc</code> 时元素已弹栈导致的数据丢失的问题，我们在内部栈对象弹栈之前，尝试将目标元素拷贝 (5) 或赋值 (6) 到其它地方。最后，我们返回拷贝的结果的指针 (5) 或引用 (6) 传给调用者。如此，就避免了第二类竞争。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>「线程安全」是一个烫手山芋，不存在放之四海而皆准的解决方案（所谓「没有银弹」）。因此，为了写出线程安全的代码，我们必须在理解问题之起因的基础上，具体问题具体分析。</p>
+<p>为此，此篇从「不变量」开始，引出在线程中共享数据的「竞争状态」——线程安全问题的根源。而后就如何解决问题展开了一系列的讨论。首先，我们介绍了如何使用标准库提供的「锁」来保护共享数据结构，并介绍了和锁相关的一些话题（如死锁问题、锁的粒度等）。而后，我们通过实现线程安全的栈，讨论了锁无法解决问题时，应当怎么办。</p>
+<p>此篇无法穷尽所有和线程安全、锁、死锁相关的话题和技术。但是，建立在理解的基础上，读者应该能对线程安全有直观的认识。我想这应该是有益的。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><ul>
+<li>上一篇：<a href="/2022/09/14/duo-jin-cheng-duo-xian-cheng-09-gen-ju-ri-zhi-gu-suan-xian-shang-qps/">多进程多线程系列（十）：根据日志估算线上 QPS</a></li>
+<li><a href="/2022/07/31/duo-jin-cheng-duo-xian-cheng-xi-lie-dao-du/">多进程多线程系列导读</a></li>
+<li>下一篇：<a href="/2022/09/24/duo-jin-cheng-duo-xian-cheng-11-shan-yong-suo-ji-zhi-zhi-suo-jing-zheng/">多进程多线程系列（十二）：善用锁机制·锁竞争优化</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《多进程多线程系列（十一）：保护线程间的共享数据》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2022/09/19/duo-jin-cheng-duo-xian-cheng-10-bao-hu-xian-cheng-jian-de-gong-xiang-shu-ju/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2022/09/20/gpu-09-cuda-zhi-bei-cpp-yu-yan-tuo-zhan/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20260925.jpg" class="responsive-img" alt="GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展">
+                        
+                        <span class="card-title">GPU 系列（九）：CUDA C++ 编程指北（五）·C++ 语言扩展</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            这是 CUDA 指北系列的第五章，介绍 CUDA 对 C++ 的语言扩展：函数执行空间指定符、变量内存空间指定符、内建向量类型、内建变量，以及内存屏障函数与同步函数。
+首先明确几个概念。
+函数执行空间指定符（Function Executi
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-20
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/GPU/" class="post-category" target="_blank">
+                                    GPU
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/GPU/" target="_blank">
+                        <span class="chip bg-color">GPU</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2022/09/14/duo-jin-cheng-duo-xian-cheng-09-gen-ju-ri-zhi-gu-suan-xian-shang-qps/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="多进程多线程系列（十）：根据日志估算线上 QPS">
+                        
+                        <span class="card-title">多进程多线程系列（十）：根据日志估算线上 QPS</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            怎么知道线上服务的 QPS 是多少、怎么测出来的？有人第一反应是用 ab 之类的压力测试工具压一把。其实还有一个最简单的办法：看你机器日志里某一秒的记录有多少条。本文就来讲讲如何根据日志估算线上 QPS。
+近期群里恰好聊到这个话题：
+
+QP
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-09-14
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/多进程多线程/" class="post-category" target="_blank">
+                                    多进程多线程
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/多进程多线程/" target="_blank">
+                        <span class="chip bg-color">多进程多线程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

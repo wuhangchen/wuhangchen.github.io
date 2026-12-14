@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -264,12 +271,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -286,21 +293,21 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     <div class="post-statis col l4 hide-on-med-and-down" data-aos="zoom-in-right">
                         
 <div class="statis">
-    <span class="count"><a href="/" target="_blank">331</a></span>
+    <span class="count"><a href="/" target="_blank">472</a></span>
     <span class="name">文章</span>
 </div>
 
 
 
 <div class="statis">
-    <span class="count"><a href="/categories" target="_blank">18</a></span>
+    <span class="count"><a href="/categories" target="_blank">27</a></span>
     <span class="name">分类</span>
 </div>
 
 
 
 <div class="statis">
-    <span class="count"><a href="/tags" target="_blank">18</a></span>
+    <span class="count"><a href="/tags" target="_blank">27</a></span>
     <span class="name">标签</span>
 </div>
 
@@ -315,21 +322,21 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                                 <div class="post-statis hide-on-large-only" data-aos="zoom-in-right">
                                     
 <div class="statis">
-    <span class="count"><a href="/" target="_blank">331</a></span>
+    <span class="count"><a href="/" target="_blank">472</a></span>
     <span class="name">文章</span>
 </div>
 
 
 
 <div class="statis">
-    <span class="count"><a href="/categories" target="_blank">18</a></span>
+    <span class="count"><a href="/categories" target="_blank">27</a></span>
     <span class="name">分类</span>
 </div>
 
 
 
 <div class="statis">
-    <span class="count"><a href="/tags" target="_blank">18</a></span>
+    <span class="count"><a href="/tags" target="_blank">27</a></span>
     <span class="name">标签</span>
 </div>
 
@@ -444,7 +451,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         },
         xAxis: {
             type: 'category',
-            data: ["2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"]
+            data: ["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"]
         },
         yAxis: {
             type: 'value',
@@ -454,7 +461,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 name: '文章篇数',
                 type: 'line',
                 color: ['#6772e5'],
-                data: [0,0,1,8,6,6,0,0,0,0,0,0,0],
+                data: [1,8,6,8,4,2,0,0,0,0,0,0,0],
                 markPoint: {
                     symbolSize: 45,
                     color: ['#fa755a','#3ecf8e','#82d3f4'],
@@ -496,7 +503,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 type: 'pie',
                 radius: '50%',
                 color: ['#6772e5', '#ff9e0f', '#fa755a', '#3ecf8e', '#82d3f4', '#ab47bc', '#525f7f', '#f51c47', '#26A69A'],
-                data: [{"name":"Boost","value":11},{"name":"C++","value":33},{"name":"CMake","value":23},{"name":"Docker","value":56},{"name":"GDB","value":14},{"name":"Jetson","value":5},{"name":"LLM","value":8},{"name":"Linux","value":38},{"name":"gRPC","value":13},{"name":"bRPC","value":32},{"name":"Shell","value":20},{"name":"TCP/IP","value":24},{"name":"llama.cpp","value":4},{"name":"高通QNN","value":4},{"name":"thinking","value":1},{"name":"Autosar","value":2},{"name":"Protobuf","value":6},{"name":"Go","value":38}],
+                data: [{"name":"Autosar","value":2},{"name":"Boost","value":11},{"name":"C++","value":33},{"name":"CMake","value":23},{"name":"Docker","value":56},{"name":"GDB","value":14},{"name":"GPU","value":10},{"name":"Git","value":7},{"name":"Go","value":38},{"name":"Jetson","value":5},{"name":"LLM","value":8},{"name":"Linux","value":38},{"name":"MTK APU","value":13},{"name":"Protobuf","value":6},{"name":"gRPC","value":13},{"name":"bRPC","value":32},{"name":"Shell","value":20},{"name":"TCP/IP","value":24},{"name":"Vim","value":15},{"name":"llama.cpp","value":4},{"name":"thinking","value":1},{"name":"多进程多线程","value":27},{"name":"性能优化","value":25},{"name":"操作系统","value":3},{"name":"数据库","value":33},{"name":"端侧小模型","value":8},{"name":"高通QNN","value":4}],
                 itemStyle: {
                     emphasis: {
                         shadowBlur: 10,
@@ -520,7 +527,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         xAxis: [
             {
                 type: 'category',
-                data: ["Docker","Linux","Go","C++","bRPC","TCP/IP","CMake","Shell","GDB","gRPC"]
+                data: ["Docker","Go","Linux","C++","数据库","bRPC","多进程多线程","性能优化","TCP/IP","CMake"]
             }
         ],
         yAxis: [
@@ -533,7 +540,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 type: 'bar',
                 color: ['#82d3f4'],
                 barWidth : 18,
-                data: [56,38,38,33,32,24,23,20,14,13],
+                data: [56,38,38,33,33,32,27,25,24,23],
                 markPoint: {
                     symbolSize: 45,
                     data: [{
@@ -639,6 +646,12 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         <div class="tag-chips center-align">
             
             
+            <a href="/tags/Autosar/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Autosar</span>
+            </a>
+            
+            
+            
             <a href="/tags/Boost/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">Boost</span>
             </a>
@@ -661,6 +674,20 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             
             
+            <a href="/tags/GPU/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">GPU</span>
+            </a>
+            
+            
+            
+            <a href="/tags/Git/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Git</span>
+            </a>
+            
+            
+            
+            
+            
             <a href="/tags/Jetson/" target="_blank">
                 <span class="chip center-align waves-effect waves-light chip-default">Jetson</span>
             </a>
@@ -672,6 +699,18 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             </a>
             
             
+            
+            
+            
+            <a href="/tags/MTK-APU/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">MTK APU</span>
+            </a>
+            
+            
+            
+            <a href="/tags/Protobuf/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Protobuf</span>
+            </a>
             
             
             
@@ -699,14 +738,14 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             
             
-            <a href="/tags/llama-cpp/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">llama.cpp</span>
+            <a href="/tags/Vim/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">Vim</span>
             </a>
             
             
             
-            <a href="/tags/高通QNN/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">高通QNN</span>
+            <a href="/tags/llama-cpp/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">llama.cpp</span>
             </a>
             
             
@@ -717,17 +756,39 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             
             
-            <a href="/tags/Autosar/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Autosar</span>
+            <a href="/tags/多进程多线程/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">多进程多线程</span>
             </a>
             
             
             
-            <a href="/tags/Protobuf/" target="_blank">
-                <span class="chip center-align waves-effect waves-light chip-default">Protobuf</span>
+            <a href="/tags/性能优化/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">性能优化</span>
             </a>
             
             
+            
+            <a href="/tags/操作系统/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">操作系统</span>
+            </a>
+            
+            
+            
+            <a href="/tags/数据库/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">数据库</span>
+            </a>
+            
+            
+            
+            <a href="/tags/端侧小模型/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">端侧小模型</span>
+            </a>
+            
+            
+            
+            <a href="/tags/高通QNN/" target="_blank">
+                <span class="chip center-align waves-effect waves-light chip-default">高通QNN</span>
+            </a>
             
             
         </div>
@@ -750,29 +811,13 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -803,14 +848,12 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -820,7 +863,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -842,15 +885,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -859,8 +894,110 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -890,12 +1027,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -904,8 +1041,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -922,8 +1057,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

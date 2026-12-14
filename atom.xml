@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://wuhangchen.github.io/"/>
-  <updated>2026-09-28T02:49:38.624Z</updated>
+  <updated>2026-11-09T10:05:12.801Z</updated>
   <id>https://wuhangchen.github.io/</id>
   
   <author>
@@ -17,11 +17,220 @@
   <generator uri="http://hexo.io/">Hexo</generator>
   
   <entry>
+    <title>端侧小模型后端实战（六）：TensorRT 在 Jetson 上的引擎构建</title>
+    <link href="https://wuhangchen.github.io/2026/05/08/duan-ce-xiao-mo-xing-tensorrt-hou-duan/"/>
+    <id>https://wuhangchen.github.io/2026/05/08/duan-ce-xiao-mo-xing-tensorrt-hou-duan/</id>
+    <published>2026-05-08T04:00:00.000Z</published>
+    <updated>2026-11-09T10:05:12.801Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;Jetson 上的推理优化有个绕不开的前提：TensorRT 的引擎文件不是「转换一次、到处拷贝」的通用产物。它绑定具体的 GPU 型号、CUDA 版本、TensorRT 版本，在同一块板子上能跑的
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型后端实战（五）：ONNX Runtime 的跨平台兜底</title>
+    <link href="https://wuhangchen.github.io/2026/05/01/duan-ce-xiao-mo-xing-onnxruntime-hou-duan/"/>
+    <id>https://wuhangchen.github.io/2026/05/01/duan-ce-xiao-mo-xing-onnxruntime-hou-duan/</id>
+    <published>2026-05-01T04:00:00.000Z</published>
+    <updated>2026-11-09T10:04:59.896Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;做端侧推理的工程同学大概都经历过这样的场景：模型在 PC 上跑得好好的，一上板子就要换一套 SDK、换一种模型格式、换一份推理代码，原本三天能收敛的验证，硬生生拖成两周。更麻烦的是，当某个厂商的 NPU
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权</title>
+    <link href="https://wuhangchen.github.io/2026/04/24/duan-ce-xiao-mo-xing-mnn-hou-duan/"/>
+    <id>https://wuhangchen.github.io/2026/04/24/duan-ce-xiao-mo-xing-mnn-hou-duan/</id>
+    <published>2026-04-24T04:00:00.000Z</published>
+    <updated>2026-11-09T10:04:53.724Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;端侧小模型里有一类需求很别扭：模型本身不大，几 MB 而已，但部署环境很不确定。同一套人脸检测、手势识别、人体检测模型，算法同学在 x86 上调试，工程同学要把它编进 Android
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型后端实战（三）：ACL 在海思 SVP 上的内存与缓存</title>
+    <link href="https://wuhangchen.github.io/2026/04/17/duan-ce-xiao-mo-xing-acl-hou-duan/"/>
+    <id>https://wuhangchen.github.io/2026/04/17/duan-ce-xiao-mo-xing-acl-hou-duan/</id>
+    <published>2026-04-17T04:00:00.000Z</published>
+    <updated>2026-11-09T10:05:23.507Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;在摄像头这条产品线上，硬件换代比模型迭代快得多。一台 IPC 定型之后，检测网络可能两年不动，主控却已经从上一代方案换成了
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型后端实战（二）：HiAI 在麒麟 NPU 上的集成</title>
+    <link href="https://wuhangchen.github.io/2026/04/10/duan-ce-xiao-mo-xing-hiai-hou-duan/"/>
+    <id>https://wuhangchen.github.io/2026/04/10/duan-ce-xiao-mo-xing-hiai-hou-duan/</id>
+    <published>2026-04-10T04:00:00.000Z</published>
+    <updated>2026-11-09T10:04:52.996Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;华为这条线在端侧推理里有点特殊。HiAI 是华为自家的推理通道，绑定麒麟 SoC 的 NPU，文档和示例更新得慢，接口命名还停留在早期 Java demo 的年代；但在存量的华为手机和平板上，它几乎是唯一能稳定调用 NPU
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型后端实战（一）：QNN 的模型转换、加载与推理</title>
+    <link href="https://wuhangchen.github.io/2026/04/03/duan-ce-xiao-mo-xing-qnn-hou-duan/"/>
+    <id>https://wuhangchen.github.io/2026/04/03/duan-ce-xiao-mo-xing-qnn-hou-duan/</id>
+    <published>2026-04-03T04:00:00.000Z</published>
+    <updated>2026-11-10T01:04:56.972Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;端侧小模型真正的麻烦，很少在模型自己身上。车载座舱里的端侧视觉任务，跑的都是几 MB 的轻量网络：人体检测（例如 DEIM）、手掌检测、手部关键点检测、手势识别，结构谈不上新，训练一轮能用很久。麻烦在于它们要同时落在骁龙车机和手机上，SoC
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型六种推理后端的统一封装实战</title>
+    <link href="https://wuhangchen.github.io/2026/03/27/duan-ce-tui-li-liu-chong-hou-duan-tong-yi-feng-zhuang/"/>
+    <id>https://wuhangchen.github.io/2026/03/27/duan-ce-tui-li-liu-chong-hou-duan-tong-yi-feng-zhuang/</id>
+    <published>2026-03-27T04:00:00.000Z</published>
+    <updated>2026-11-10T01:04:58.823Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;&lt;strong&gt;⚡ 编译期切换 · 六种 NPU · 同一条生命周期&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;端侧推理这个话题，一聊就容易聊成大模型。但真正量大面广的，是那些几 MB 的小模型：人体检测、手掌检测、手部关键点检测、手势识别、人脸检测。它们跑在车机、手机、IPC
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧小模型系列导读：六种推理后端的实战路线图</title>
+    <link href="https://wuhangchen.github.io/2026/03/27/duan-ce-xiao-mo-xing-xi-lie-dao-du/"/>
+    <id>https://wuhangchen.github.io/2026/03/27/duan-ce-xiao-mo-xing-xi-lie-dao-du/</id>
+    <published>2026-03-27T04:00:00.000Z</published>
+    <updated>2026-11-10T01:04:57.335Z</updated>
+    
+    <summary type="html">
+    
+      
+      
+        
+        
+          &lt;p&gt;端侧推理的工程量，大半不在模型上。同一个模型，换成高通的芯片要走 QNN，换成麒麟要走 HiAI，换成海思的摄像头方案要走 SVP ACL；算法同学在 PC 上用 ONNX Runtime 验证，工程同学在 Jetson 上用 TensorRT 压延迟，还有人希望
+        
+      
+    
+    </summary>
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/categories/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+    
+      <category term="端侧小模型" scheme="https://wuhangchen.github.io/tags/%E7%AB%AF%E4%BE%A7%E5%B0%8F%E6%A8%A1%E5%9E%8B/"/>
+    
+  </entry>
+  
+  <entry>
     <title>端侧大模型性能调优在高通芯片上实战</title>
     <link href="https://wuhangchen.github.io/2026/03/22/gao-tong-qnn-xing-neng-diao-you-shi-zhan/"/>
     <id>https://wuhangchen.github.io/2026/03/22/gao-tong-qnn-xing-neng-diao-you-shi-zhan/</id>
     <published>2026-03-22T04:00:00.000Z</published>
-    <updated>2026-09-28T02:49:38.624Z</updated>
+    <updated>2026-11-09T08:07:46.198Z</updated>
     
     <summary type="html">
     
@@ -320,7 +529,7 @@
     <link href="https://wuhangchen.github.io/2026/02/05/llm-nei-cun-dai-kuan/"/>
     <id>https://wuhangchen.github.io/2026/02/05/llm-nei-cun-dai-kuan/</id>
     <published>2026-02-05T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:34.975Z</updated>
+    <updated>2026-11-10T01:28:07.132Z</updated>
     
     <summary type="html">
     
@@ -328,7 +537,7 @@
       
         
         
-          &lt;p&gt;在 AI 大模型席卷一切的今天，我们都期待手机成为真正的”口袋里的AI大脑”。但你有没有感觉，手机上的 AI
+          &lt;p&gt;在 AI 大模型席卷一切的今天，我们都期待手机成为真正的”口袋里的 AI 大脑”。但你有没有感觉，手机上的 AI 助手总是慢半拍？无论是想让它快速总结一篇长文，还是在图片编辑时使用”AI
         
       
     
@@ -338,220 +547,6 @@
     
     
       <category term="LLM" scheme="https://wuhangchen.github.io/tags/LLM/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>LLM 推理系列（四）：模型量化——原理与范式</title>
-    <link href="https://wuhangchen.github.io/2026/01/31/llm-mo-xing-liang-hua/"/>
-    <id>https://wuhangchen.github.io/2026/01/31/llm-mo-xing-liang-hua/</id>
-    <published>2026-01-31T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:34.756Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;h2 id=&quot;一、引言&quot;&gt;&lt;a href=&quot;#一、引言&quot; class=&quot;headerlink&quot; title=&quot;一、引言&quot;&gt;&lt;/a&gt;一、引言&lt;/h2&gt;&lt;p&gt;你有一张 RTX 4090，24GB 显存。你下载了
-        
-      
-    
-    </summary>
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/categories/LLM/"/>
-    
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/tags/LLM/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>LLM 推理系列（三）：KV Cache 原理与显存占用</title>
-    <link href="https://wuhangchen.github.io/2026/01/26/llm-kv-cache/"/>
-    <id>https://wuhangchen.github.io/2026/01/26/llm-kv-cache/</id>
-    <published>2026-01-26T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:24.717Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;p&gt;先快速过一遍前向传播：token 先查表变成向量，然后逐层经过 Transformer Block，每层里用 Q、K、V 三个向量做自注意力，最后从词表分布里挑出下一个 token。&lt;/p&gt;
-&lt;p&gt;我们也知道了生成是自回归（Autoregressive）的，也就是一个
-        
-      
-    
-    </summary>
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/categories/LLM/"/>
-    
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/tags/LLM/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>LLM 推理系列（二）：运行大型语言模型需要多少 GPU 内存？</title>
-    <link href="https://wuhangchen.github.io/2026/01/21/llm-gpu-nei-cun-gu-suan/"/>
-    <id>https://wuhangchen.github.io/2026/01/21/llm-gpu-nei-cun-gu-suan/</id>
-    <published>2026-01-21T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:24.547Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;p&gt;几乎在所有的大型语言模型（LLM）面试中，都有一个经常被问到的问题：”服务一个大型语言模型需要多少GPU内存？”&lt;/p&gt;
-&lt;p&gt;这个问题并非随意提出——它是检验你对这些强大模型在生产环境中部署和可扩展性理解程度的关键指标。在使用像 GPT、LLaMA
-        
-      
-    
-    </summary>
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/categories/LLM/"/>
-    
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/tags/LLM/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>LLM 推理系列（一）：讲清 FP64、FP32、TF32、BF16、FP16、FP8、INT8、INT4、NVFP4</title>
-    <link href="https://wuhangchen.github.io/2026/01/16/llm-shu-zhi-jing-du-xiang-jie/"/>
-    <id>https://wuhangchen.github.io/2026/01/16/llm-shu-zhi-jing-du-xiang-jie/</id>
-    <published>2026-01-16T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:24.370Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;p&gt;看 AI 芯片、GPU、模型训练和推理时，经常会看到这些词：&lt;strong&gt;FP64、FP32、TF32、BF16、FP16、FP8、INT8、INT4、NVFP4&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;它们本质上都在回答一个问题：&lt;strong&gt;计算机到底用多少 bit
-        
-      
-    
-    </summary>
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/categories/LLM/"/>
-    
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/tags/LLM/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>llama.cpp RPC 局域网分布式推理验证</title>
-    <link href="https://wuhangchen.github.io/2026/01/11/llama.cpp-rpc-fen-bu-shi-tui-li/"/>
-    <id>https://wuhangchen.github.io/2026/01/11/llama.cpp-rpc-fen-bu-shi-tui-li/</id>
-    <published>2026-01-11T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:24.196Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;h2 id=&quot;一、RPC-分布式推理的核心原理&quot;&gt;&lt;a href=&quot;#一、RPC-分布式推理的核心原理&quot; class=&quot;headerlink&quot; title=&quot;一、RPC 分布式推理的核心原理&quot;&gt;&lt;/a&gt;一、RPC 分布式推理的核心原理&lt;/h2&gt;&lt;p&gt;llama.cpp 的
-        
-      
-    
-    </summary>
-    
-      <category term="llama.cpp" scheme="https://wuhangchen.github.io/categories/llama-cpp/"/>
-    
-    
-      <category term="llama.cpp" scheme="https://wuhangchen.github.io/tags/llama-cpp/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>LLM 推理系列导读：从数值格式到投机解码</title>
-    <link href="https://wuhangchen.github.io/2026/01/09/llm-xi-lie-dao-du/"/>
-    <id>https://wuhangchen.github.io/2026/01/09/llm-xi-lie-dao-du/</id>
-    <published>2026-01-09T04:00:00.000Z</published>
-    <updated>2026-09-28T07:56:47.242Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;p&gt;大模型推理优化是一个层层递进的话题：先搞懂数在硬件上长什么样，再算清模型要占多少内存，然后理解 KV Cache 这个核心机制，接着学会用量化压缩它，最后把带宽、容量这些端侧约束和投机解码这类算法加速串起来。7 篇文章按发文时间顺序读即是推荐阅读顺序。&lt;/p&gt;
-&lt;h2
-        
-      
-    
-    </summary>
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/categories/LLM/"/>
-    
-    
-      <category term="LLM" scheme="https://wuhangchen.github.io/tags/LLM/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>llama.cpp 源码解析（二）：GGUF 格式与模型加载——从磁盘文件到内存张量</title>
-    <link href="https://wuhangchen.github.io/2026/01/06/llama.cpp-gguf-ge-shi-yu-mo-xing-jia-zai/"/>
-    <id>https://wuhangchen.github.io/2026/01/06/llama.cpp-gguf-ge-shi-yu-mo-xing-jia-zai/</id>
-    <published>2026-01-06T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:23.985Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;p&gt;这是 llama.cpp 源码系列的第二篇。上一篇我们拆解了推理引擎 GGML，理解了张量、Arena、延迟执行、Galloc、KV Cache、线程模型的完整骨架。&lt;/p&gt;
-&lt;p&gt;但还有一个问题没回答：&lt;strong&gt;模型文件本身是怎么设计的？&lt;/strong&gt;
-        
-      
-    
-    </summary>
-    
-      <category term="llama.cpp" scheme="https://wuhangchen.github.io/categories/llama-cpp/"/>
-    
-    
-      <category term="llama.cpp" scheme="https://wuhangchen.github.io/tags/llama-cpp/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>llama.cpp 源码解析（一）：GGML——大模型推理引擎是如何设计的</title>
-    <link href="https://wuhangchen.github.io/2026/01/01/llama.cpp-ggml-yuan-ma-jie-xi/"/>
-    <id>https://wuhangchen.github.io/2026/01/01/llama.cpp-ggml-yuan-ma-jie-xi/</id>
-    <published>2026-01-01T04:00:00.000Z</published>
-    <updated>2026-09-22T06:46:23.716Z</updated>
-    
-    <summary type="html">
-    
-      
-      
-        
-        
-          &lt;p&gt;几周前我开始看 llama.cpp 的源码。想看看”为什么我这台本地的笔记本也能跑得动 7B 甚至 14B 模型”，结果发现——这个项目太有意思了。所以我准备尝试写篇系列文章（又开新坑😂）。&lt;/p&gt;
-&lt;p&gt;从推理引擎开始，如果你也想知道 llama.cpp 的推理引擎
-        
-      
-    
-    </summary>
-    
-      <category term="llama.cpp" scheme="https://wuhangchen.github.io/categories/llama-cpp/"/>
-    
-    
-      <category term="llama.cpp" scheme="https://wuhangchen.github.io/tags/llama-cpp/"/>
     
   </entry>
   

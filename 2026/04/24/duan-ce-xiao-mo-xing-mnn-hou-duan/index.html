@@ -1,0 +1,1462 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head><meta name="generator" content="Hexo 3.9.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权, C++ Linux PRC Go Docker">
+    <meta name="baidu-site-verification" content="fmlEuI34ir">
+    <meta name="google-site-verification" content="yCy2azpds5XSuGZvis6OuA-XIGF5GuGpYRAaGfD6o48">
+    <meta name="360-site-verification" content="b7c11a830ef90fd1464ad6206bb7b6e7">
+    <meta name="description" content="端侧小模型里有一类需求很别扭：模型本身不大，几 MB 而已，但部署环境很不确定。同一套人脸检测、手势识别、人体检测模型，算法同学在 x86 上调试，工程同学要把它编进 Android 手机和车机。如果为每个平台各维护一份模型、各写一套加载代">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权 | 吴杭沉的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <style type="text/css">
+        
+    </style>
+
+    <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
+    <script>
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
+    </script>
+
+    
+        <script>
+            (function(){
+                var bp = document.createElement('script');
+                var curProtocol = window.location.protocol.split(':')[0];
+                if (curProtocol === 'https') {
+                    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+                }
+                else {
+                    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+                }
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(bp, s);
+            })();
+        </script>
+    
+
+    <script>
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    </script>
+
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
+<link rel="stylesheet" href="/css/prism-line-numbers.css" type="text/css"></head>
+
+<body>
+
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">吴杭沉的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fa fa-navicon"></i></a>
+<ul class="right">
+    
+    <li class="hide-on-med-and-down">
+        <a href="/" class="waves-effect waves-light">
+            
+            <i class="fa fa-home"></i>
+            
+            <span>首页</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/tags" class="waves-effect waves-light">
+            
+            <i class="fa fa-tags"></i>
+            
+            <span>标签</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/categories" class="waves-effect waves-light">
+            
+            <i class="fa fa-bookmark"></i>
+            
+            <span>分类</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/archives" class="waves-effect waves-light">
+            
+            <i class="fa fa-archive"></i>
+            
+            <span>归档</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/about" class="waves-effect waves-light">
+            
+            <i class="fa fa-user-circle-o"></i>
+            
+            <span>关于</span>
+        </a>
+    </li>
+    
+    <li class="hide-on-med-and-down">
+        <a href="/contact" class="waves-effect waves-light">
+            
+            <i class="fa fa-comments"></i>
+            
+            <span>留言板</span>
+        </a>
+    </li>
+    
+    <li>
+        <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+            <i id="searchIcon" class="fa fa-search" title="搜索"></i>
+        </a>
+    </li>
+</ul>
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">吴杭沉的博客</div>
+        <div class="logo-desc">
+            
+            善良比聪明更重要
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li>
+            <a href="/" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-home"></i>
+                
+                首页
+            </a>
+        </li>
+        
+        <li>
+            <a href="/tags" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-tags"></i>
+                
+                标签
+            </a>
+        </li>
+        
+        <li>
+            <a href="/categories" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-bookmark"></i>
+                
+                分类
+            </a>
+        </li>
+        
+        <li>
+            <a href="/archives" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-archive"></i>
+                
+                归档
+            </a>
+        </li>
+        
+        <li>
+            <a href="/about" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-user-circle-o"></i>
+                
+                关于
+            </a>
+        </li>
+        
+        <li>
+            <a href="/contact" class="waves-effect waves-light">
+                
+                <i class="fa fa-fw fa-comments"></i>
+                
+                留言板
+            </a>
+        </li>
+        
+        
+    </ul>
+</div>
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请输入访问本文章的密码')).toString(CryptoJS.enc.Hex)) {
+                alert('密码错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/bing-20260920.jpg')">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <div class="description center-align post-title">
+                        端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bing-copyright">
+        <a href="https://www.bing.com/search?q=%E6%B5%B7%E7%8D%AD%E8%AE%A4%E7%9F%A5%E5%91%A8&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+        图源:必应每日壁纸 &middot; 正在梳理皮毛的海獭，蒙特雷湾，加利福尼亚州，美国 (© Suzi Eszterhas/Minden Pictures)
+        </a>
+    </div>
+    
+</div>
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        padding-left: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #toc-content .is-active-link::before {
+        background-color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                        <a href="/tags/端侧小模型/" target="_blank">
+                            <span class="chip bg-color">端侧小模型</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fa fa-bookmark fa-fw icon-category"></i>
+                        
+                        <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                            端侧小模型
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                <div class="post-date info-break-policy">
+                    <i class="fa fa-calendar-minus-o fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-04-24
+                </div>
+
+                <div class="post-author info-break-policy">
+                    <i class="fa fa-user-o fa-fw"></i>作者:&nbsp;&nbsp;
+                    
+                    吴杭沉
+                    
+                </div>
+
+                
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-file-word-o fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    5.8k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="fa fa-clock-o fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    22 分
+                </div>
+                
+                
+
+                
+                <div id="busuanzi_container_page_pv" class="info-break-policy" style='display:none'>
+                    <i class="fa fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                    <span id="busuanzi_value_page_pv"></span>
+                </div>
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>端侧小模型里有一类需求很别扭：模型本身不大，几 MB 而已，但部署环境很不确定。同一套人脸检测、手势识别、人体检测模型，算法同学在 x86 上调试，工程同学要把它编进 Android 手机和车机。如果为每个平台各维护一份模型、各写一套加载代码，维护成本会比模型本身高得多。</p>
+<p><strong>⚡ 一个 <code>.mnn</code> · 两端复用 · host 与 device 是两套内存</strong></p>
+<p>MNN 正是卡在这个位置上的方案：运行时体积小、跨平台，同一份 <code>.mnn</code> 文件在 Android ARM64 和 x86_64 上都能直接加载，于是「x86 上调试、Android 上部署」这条路径才成立。代价是它自带一层张量抽象——<strong>host tensor 和 device tensor 是两块不同的内存</strong>，搬错了不会立刻崩溃，但结果一定是错的。这篇拆的是跨平台推理 SDK 里 MNN 后端的 <code>SimpleInference</code>：转换怎么做、精度怎么选、张量归谁管。</p>
+<h2 id="🧭-基础情况：最轻的一条路"><a href="#🧭-基础情况：最轻的一条路" class="headerlink" title="🧭 基础情况：最轻的一条路"></a>🧭 基础情况：最轻的一条路</h2><h3 id="第一步-·-目标硬件与两端复用的动机"><a href="#第一步-·-目标硬件与两端复用的动机" class="headerlink" title="第一步 · 目标硬件与两端复用的动机"></a>第一步 · 目标硬件与两端复用的动机</h3><p>这个后端面向两类平台：</p>
+<ul>
+<li><strong>Android ARM64</strong>：<code>arm64-v8a</code>，交叉编译参数 <code>ANDROID_ABI=&quot;arm64-v8a&quot;</code>、<code>ANDROID_NATIVE_API_LEVEL=android-21</code>，由 <code>build_mnn_arm.sh</code> 负责；</li>
+<li><strong>x86_64</strong>：本地开发与回归验证，由 <code>build_mnn_x86_64.sh</code> 负责。</li>
+</ul>
+<p>两边用的是同一份模型、同一份引擎代码，区别只在链接的库目录。<strong>这不是「顺便支持 x86」，而是把 x86 当成一等公民</strong>——端侧模型的问题往往在 PC 上更容易复现，能本地跑通再上机，调试效率差一个量级。</p>
+<p>典型场景是人脸检测、手势识别这类轻量 CNN 在手机或车机上的实时推理。它也可以作为 CPU 侧的兜底路径：GPU 不可用、或者模型太小不值得上 GPU 时，MNN 的 CPU 后端是够用的。</p>
+<p><strong>这里的「轻量」不只指模型小，也指集成成本低。</strong> 不需要厂商的离线编译工具，不需要为每颗芯片准备一份专用模型，也不需要上机才能验证——一条 <code>MNNConvert</code>、一个 <code>libMNN.so</code>，剩下的都是常规的 C++ 调用。对于「算法已经定了、只差一个能跑起来的运行时」的项目，这条路径的性价比最高。</p>
+<h3 id="第二步-·-SDK-版本与运行时体积"><a href="#第二步-·-SDK-版本与运行时体积" class="headerlink" title="第二步 · SDK 版本与运行时体积"></a>第二步 · SDK 版本与运行时体积</h3><p>和大多数端侧工程一样，这套代码里<strong>没有用宏或配置项声明 MNN 的版本号</strong>。要确认版本，只能看随仓库进来的头文件和预编译库，而不是看某个 <code>#define MNN_VERSION</code>。</p>
+<p>MNN 的 SDK 由几个核心头文件构成：</p>
+<ul>
+<li><code>Interpreter.hpp</code>：声明 <code>Interpreter</code>，负责建模 session、跑推理；</li>
+<li><code>Tensor.hpp</code>：声明 <code>Tensor</code>，输入/输出张量；</li>
+<li><code>MNNDefine.h</code>：基础定义与宏；</li>
+<li><code>MNNForwardType.h</code>：前向类型与精度枚举，例如 <code>MNN_FORWARD_AUTO</code>、<code>PrecisionMode</code>；</li>
+<li><code>ErrorCode.hpp</code>：错误码，例如 <code>NO_ERROR</code>。</li>
+</ul>
+<p>引擎代码只直接依赖前三个：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;MNN/Interpreter.hpp></span>  </span><span class="token comment" spellcheck="true">// Interpreter：模型解释器，建 session、跑推理</span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;MNN/MNNDefine.h></span>      </span><span class="token comment" spellcheck="true">// 基础定义/宏</span>
+<span class="token macro property">#<span class="token directive keyword">include</span> <span class="token string">&lt;MNN/Tensor.hpp></span>       </span><span class="token comment" spellcheck="true">// Tensor：输入/输出张量</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>预编译库按平台分目录：<code>android-aarch64</code> 下是 <code>libMNN.so</code> / <code>libMNN_CL.so</code> / <code>libMNN_Express.so</code>，<code>linux-x86_64</code> 下是 <code>libMNN.so</code> / <code>libMNN_Express.so</code>。</p>
+<p><strong>这套方案最实在的一个数字是 <code>libMNN.so</code> 约 2.4 MB。</strong> 对手机 App 来说这个体积可以直接接受，不需要为了省几百 KB 去做裁剪；<code>libMNN_CL.so</code> 带 OpenCL 后端，只在需要 GPU 时链接。<strong>体积小是它能同时铺 Android 和 x86 的前提</strong>，也是这条路径和「为一颗 NPU 单独做离线编译」最大的区别。</p>
+<p>还有一个常被忽略的工程价值：模型文件是<strong>设备无关</strong>的。同一个 <code>model.mnn</code>，在 x86 上加载得到的 <code>inputShapes</code>、张量布局、输出顺序，和 Android 上完全一致。这意味着你在 PC 上写的那套预处理、后处理代码可以原样搬过去，不用为两端各写一份适配。<strong>跨平台复用省下的不是加载代码，而是整条数据链路的调试成本。</strong></p>
+<h3 id="第三步-·-模型格式与编译开关"><a href="#第三步-·-模型格式与编译开关" class="headerlink" title="第三步 · 模型格式与编译开关"></a>第三步 · 模型格式与编译开关</h3><p>MNN 只认自己的 <strong><code>.mnn</code></strong> 格式，不能直接加载 ONNX / TF / Caffe，必须先转一次。转换在第 2 章展开。</p>
+<p>编译侧是一个很干脆的开关：</p>
+<pre class="line-numbers language-cmake"><code class="language-cmake">option(USE_MNN &quot;Use MNN inference backend&quot; OFF)<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>打开后注入 <code>-DUSE_MNN</code>，把 <code>MnnEngine.cpp</code> 加进 <code>BACKEND_SOURCES</code>，再以 <code>IMPORTED</code> 方式引入 <code>libMNN.so</code> 与 <code>libMNN_Express.so</code>，include 路径指向 MNN 头文件目录。库目录由平台名 <code>PLATFORM_NAME</code> 决定，取值为 <code>linux-x86_64</code> 或 <code>android-aarch64</code>。标准是 <strong>C++17</strong>。</p>
+<p>构建脚本只有两个：</p>
+<table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>目标平台</th>
+<th>关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>build_mnn_arm.sh</code></td>
+<td>Android ARM64</td>
+<td><code>-DARM=ON -DUSE_MNN=ON -DX86=OFF</code>，工具链 <code>$ANDROID_NDK/.../android.toolchain.cmake</code></td>
+</tr>
+<tr>
+<td><code>build_mnn_x86_64.sh</code></td>
+<td>x86_64</td>
+<td><code>-DX86=ON -DUSE_MNN=ON -DARM=OFF</code></td>
+</tr>
+</tbody></table>
+<p>Android 构建前必须先导出 <code>ANDROID_NDK</code> 环境变量，这是唯一一个构建期的外部依赖。</p>
+<h3 id="第四步-·-引擎接口一览"><a href="#第四步-·-引擎接口一览" class="headerlink" title="第四步 · 引擎接口一览"></a>第四步 · 引擎接口一览</h3><p>MNN 后端对外只有一个引擎类 <code>SimpleInference</code>，方法少得有点反常：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>initialize(modelPath, mname)</code></td>
+<td>记录模型名，并委托 <code>loadModel</code> 完成初始化</td>
+</tr>
+<tr>
+<td><code>loadModel(modelPath)</code></td>
+<td>从 <code>.mnn</code> 建 <code>Interpreter</code> + <code>Session</code>，枚举并绑定输入/输出张量</td>
+</tr>
+<tr>
+<td><code>runInference(inputData, output_dim)</code></td>
+<td>单输入单输出的 float 推理，返回 <code>std::vector&lt;float&gt;</code></td>
+</tr>
+<tr>
+<td><code>cleanup()</code></td>
+<td>逆序释放 <code>Session</code> / <code>Interpreter</code>，清空元数据</td>
+</tr>
+</tbody></table>
+<p>成员变量也不多：<code>session</code>、<code>inputTensor</code> / <code>outputTensor</code>、<code>inputNames</code> / <code>outputNames</code> / <code>inputShapes</code> / <code>outputShapes</code>、<code>modelName</code>，以及 <code>config</code>（<code>ScheduleConfig</code>）和 <code>backendConfig</code>（<code>BackendConfig</code>）。</p>
+<h2 id="🔄-模型转换：一条-MNNConvert-命令"><a href="#🔄-模型转换：一条-MNNConvert-命令" class="headerlink" title="🔄 模型转换：一条 MNNConvert 命令"></a>🔄 模型转换：一条 <code>MNNConvert</code> 命令</h2><p>转换链完全在仓库之外。工程里没有 MNN 的转换脚本，也没有量化脚本，只有加载代码。</p>
+<h3 id="第一步-·-导出-ONNX"><a href="#第一步-·-导出-ONNX" class="headerlink" title="第一步 · 导出 ONNX"></a>第一步 · 导出 ONNX</h3><p>MNN 官方推荐 ONNX 作为中间格式。PyTorch 侧：</p>
+<pre class="line-numbers language-python"><code class="language-python"><span class="token keyword">import</span> torch
+
+model<span class="token punctuation">.</span>eval<span class="token punctuation">(</span><span class="token punctuation">)</span>
+dummy <span class="token operator">=</span> torch<span class="token punctuation">.</span>randn<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">224</span><span class="token punctuation">,</span> <span class="token number">224</span><span class="token punctuation">)</span>
+torch<span class="token punctuation">.</span>onnx<span class="token punctuation">.</span>export<span class="token punctuation">(</span>model<span class="token punctuation">,</span> dummy<span class="token punctuation">,</span> <span class="token string">"model.onnx"</span><span class="token punctuation">,</span>
+                  input_names<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"input"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> output_names<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"output"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                  opset_version<span class="token operator">=</span><span class="token number">11</span><span class="token punctuation">)</span>   <span class="token comment" spellcheck="true"># 建议用较稳定的 opset，如 11/13</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>TensorFlow 2 用 <code>tf2onnx</code>；Caffe 则可以跳过 ONNX，被 <code>MNNConvert</code> 直接读。</p>
+<p>导出时<strong>务必显式指定 <code>input_names</code> 和 <code>output_names</code></strong>。这两个名字会被写进 <code>.mnn</code>，运行时 <code>getSessionInputAll</code> / <code>getSessionOutputAll</code> 返回的 map 键就是它们。不指定的话，MNN 会给一串自动生成的编号，日志里看不出哪个是输入、哪个是输出，排查时非常难受。</p>
+<h3 id="第二步-·-ONNX-TF-Caffe-→-mnn"><a href="#第二步-·-ONNX-TF-Caffe-→-mnn" class="headerlink" title="第二步 · ONNX / TF / Caffe → .mnn"></a>第二步 · ONNX / TF / Caffe → <code>.mnn</code></h3><p>转换工具是 MNN 官方仓库里的 <code>MNNConvert</code>，C++ 实现，需要按官方文档自行编译，产物是一个可执行文件：</p>
+<pre class="line-numbers language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># ONNX 转 MNN</span>
+./MNNConvert -f ONNX --modelFile model.onnx --MNNModel model.mnn --bizCode biz
+
+<span class="token comment" spellcheck="true"># TensorFlow 转 MNN（-f TF，需要冻结的 .pb）</span>
+./MNNConvert -f TF --modelFile model.pb --MNNModel model.mnn --bizCode biz
+
+<span class="token comment" spellcheck="true"># Caffe 转 MNN（-f CAFFE，.prototxt + .caffemodel）</span>
+./MNNConvert -f CAFFE --modelFile model.prototxt --prototxt model.prototxt \
+             --MNNModel model.mnn --bizCode biz<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>四个参数里，<code>-f</code> 指定源框架，<code>--modelFile</code> 是输入，<code>--MNNModel</code> 是输出，<code>--bizCode</code> 是业务标识，会写进模型元信息里。也可用官方 Python 脚本 <code>MNNConvert.py</code> 或 <code>mnnconvert</code> 接口，本质一样。</p>
+<h3 id="第三步-·-产物落到哪"><a href="#第三步-·-产物落到哪" class="headerlink" title="第三步 · 产物落到哪"></a>第三步 · 产物落到哪</h3><p>转换完成后把 <code>model.mnn</code> 放进对应任务的模型目录，配置里指向这个路径即可。<strong>模型路径是唯一的绑定关系</strong>，没有额外的描述文件，也没有算子插件目录——这一点比那些需要一整套自定义算子库的运行时省心得多。</p>
+<p>转换阶段有两个容易踩的点，值得提前说清楚：</p>
+<ul>
+<li><strong>opset 别追新</strong>。ONNX 的 opset 版本越高，<code>MNNConvert</code> 越可能遇到不认识的算子。建议用 11，必要时到 13，再往上要先验证一遍转换是否成功。</li>
+<li><strong>转换成功不等于推理正确</strong>。<code>MNNConvert</code> 只保证结构能被解析，不保证数值一致。换模型后应该用同一组输入，在 x86 上把 <code>.mnn</code> 和原始 ONNX 的输出各跑一遍做数值比对，这一步比任何日志都有用。</li>
+</ul>
+<h2 id="🎚️-量化：precision-是个枚举，不是开关"><a href="#🎚️-量化：precision-是个枚举，不是开关" class="headerlink" title="🎚️ 量化：precision 是个枚举，不是开关"></a>🎚️ 量化：<code>precision</code> 是个枚举，不是开关</h2><p>MNN 运行时支持 FP32 / FP16 / INT8，控制入口是 <code>BackendConfig.precision</code>，类型定义在 <code>MNNForwardType.h</code> 的 <code>PrecisionMode</code>：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">enum</span> PrecisionMode <span class="token punctuation">{</span>
+    Precision_Normal <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    Precision_High<span class="token punctuation">,</span>
+    Precision_Low<span class="token punctuation">,</span>
+    Precision_Low_BF16
+<span class="token punctuation">}</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>枚举</th>
+<th>含义</th>
+<th>使用建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Precision_Normal</code></td>
+<td>FP32，精度最高、最稳</td>
+<td>默认，调试与验收基线</td>
+</tr>
+<tr>
+<td><code>Precision_Low</code></td>
+<td>低精度（FP16），支持 FP16 的硬件上更快</td>
+<td>确认精度不掉之后再切</td>
+</tr>
+<tr>
+<td><code>Precision_High</code></td>
+<td>高精度</td>
+<td>精度敏感场景</td>
+</tr>
+<tr>
+<td><code>Precision_Low_BF16</code></td>
+<td>低精度 BF16 变体</td>
+<td>硬件支持 BF16 时考虑</td>
+</tr>
+</tbody></table>
+<p>INT8 则属于另一条路：<strong>离线 PTQ</strong>。用官方的 <code>MNNQuant</code> / <code>quantized.out</code> 对 <code>.mnn</code> 做权重量化，通常需要一批校准集来统计激活分布。FP16 不需要校准，它只是精度切换。</p>
+<p><strong>但当前引擎把精度写死成了 FP32</strong>：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp">backendConfig<span class="token punctuation">.</span>precision <span class="token operator">=</span> BackendConfig<span class="token operator">::</span>Precision_Normal<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// FP32</span>
+backendConfig<span class="token punctuation">.</span>power     <span class="token operator">=</span> BackendConfig<span class="token operator">::</span>Power_Normal<span class="token punctuation">;</span>
+config<span class="token punctuation">.</span>backendConfig    <span class="token operator">=</span> <span class="token operator">&amp;</span>backendConfig<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p>推理入口的签名也说明了同一件事：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token comment" spellcheck="true">// 输入/输出都是 float</span>
+<span class="token keyword">virtual</span> std<span class="token operator">::</span>vector<span class="token operator">&lt;</span><span class="token keyword">float</span><span class="token operator">></span> <span class="token function">runInference</span><span class="token punctuation">(</span>std<span class="token operator">::</span>vector<span class="token operator">&lt;</span><span class="token keyword">float</span><span class="token operator">></span> inputData<span class="token punctuation">,</span> <span class="token keyword">int</span> output_dim <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// host 张量按 float 读写</span>
+<span class="token keyword">auto</span> inputPtr <span class="token operator">=</span> hostInputTensor<span class="token operator">-</span><span class="token operator">></span>host<span class="token operator">&lt;</span><span class="token keyword">float</span><span class="token operator">></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">memcpy</span><span class="token punctuation">(</span>inputPtr<span class="token punctuation">,</span> inputData<span class="token punctuation">.</span><span class="token function">data</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> inputData<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token keyword">sizeof</span><span class="token punctuation">(</span><span class="token keyword">float</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><strong>结论：这套引擎只支持 float32 输入/输出</strong>，全程 <code>host&lt;float&gt;()</code> 存取，没有 UINT8/FP16 的输入转换，也没有 INT8 模型的接入逻辑。想上 FP16/INT8 加速，要改两处：<code>backendConfig.precision</code>，以及 <code>runInference</code> 里对 <code>host&lt;int8_t&gt;()</code> / <code>host&lt;__fp16&gt;()</code> 的适配。</p>
+<p>这里有个容易误解的点：<strong><code>Precision_Low</code> 不是「把模型压小」，而是「换一种计算精度」</strong>。它不改文件大小，只影响运行时算子用什么精度的 kernel。真正的体积压缩在转换阶段的 INT8 量化里，两件事不要混。</p>
+<p>还有一条边界要说清楚：即使你换了 INT8 模型，<code>runInference</code> 里的 <code>host&lt;float&gt;()</code> 仍然按 float 解释输出。模型输出若被量化为 int8，读出来的数值就是错的。<strong>精度切换和类型适配必须成对做</strong>，只改 <code>backendConfig.precision</code> 不改读写代码，是最常见的半成品改动。</p>
+<h2 id="🚪-初始化：薄薄一层，配置在构造函数"><a href="#🚪-初始化：薄薄一层，配置在构造函数" class="headerlink" title="🚪 初始化：薄薄一层，配置在构造函数"></a>🚪 初始化：薄薄一层，配置在构造函数</h2><p><code>initialize</code> 几乎不做事：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">bool</span> SimpleInference<span class="token operator">::</span><span class="token function">initialize</span><span class="token punctuation">(</span><span class="token keyword">const</span> std<span class="token operator">::</span>string<span class="token operator">&amp;</span> modelPath<span class="token punctuation">,</span> <span class="token keyword">const</span> std<span class="token operator">::</span>string<span class="token operator">&amp;</span> mname<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">LOGI</span><span class="token punctuation">(</span><span class="token string">"Initializing MNN inference engine..."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    modelName <span class="token operator">=</span> mname<span class="token punctuation">;</span>                     <span class="token comment" spellcheck="true">// 只保存模型名（业务标识）</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">loadModel</span><span class="token punctuation">(</span>modelPath<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>           <span class="token comment" spellcheck="true">// 真正的初始化全在 loadModel</span>
+        <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Failed to load MNN model"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">LOGI</span><span class="token punctuation">(</span><span class="token string">"MNN inference engine initialized successfully"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><strong>MNN 没有进程级的全局初始化</strong>，这一点让它的生命周期比那些需要 <code>init</code> / <code>finalize</code> 的运行时简单得多。每个 <code>SimpleInference</code> 实例就是一套独立的 <code>Interpreter</code>，互不影响，也不用引用计数。</p>
+<p>运行时配置在构造函数里一次性完成：</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token function">SimpleInference</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token function">session</span><span class="token punctuation">(</span><span class="token keyword">nullptr</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">inputTensor</span><span class="token punctuation">(</span><span class="token keyword">nullptr</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">outputTensor</span><span class="token punctuation">(</span><span class="token keyword">nullptr</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    config<span class="token punctuation">.</span>type       <span class="token operator">=</span> MNN_FORWARD_AUTO<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 后端自动选择</span>
+    config<span class="token punctuation">.</span>numThread  <span class="token operator">=</span> <span class="token number">16</span><span class="token punctuation">;</span>                 <span class="token comment" spellcheck="true">// CPU 推理线程数</span>
+
+    backendConfig<span class="token punctuation">.</span>precision <span class="token operator">=</span> BackendConfig<span class="token operator">::</span>Precision_Normal<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// FP32</span>
+    backendConfig<span class="token punctuation">.</span>power     <span class="token operator">=</span> BackendConfig<span class="token operator">::</span>Power_Normal<span class="token punctuation">;</span>
+    config<span class="token punctuation">.</span>backendConfig    <span class="token operator">=</span> <span class="token operator">&amp;</span>backendConfig<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 挂到 ScheduleConfig 上</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>三个配置项值得说明：</p>
+<ul>
+<li><code>MNN_FORWARD_AUTO</code>（枚举值 4）：让 MNN 按设备和算子支持情况自动挑后端（CPU / OpenCL / Vulkan），不用手工绑定。想强制走 CPU，把它改成 <code>MNN_FORWARD_CPU</code> 即可；</li>
+<li><code>numThread = 16</code>：CPU 后端的线程数。这个值偏激进，适合多核车机；手机上如果和其他任务抢核，通常要往下调；</li>
+<li><code>backendConfig</code> 是<strong>成员变量</strong>，<code>config.backendConfig = &amp;backendConfig</code> 存的是地址，所以这个指针必须活得比 <code>config</code> 久。写成局部变量就是典型的悬空指针。</li>
+</ul>
+<p>关于 <code>MNN_FORWARD_AUTO</code> 再补一句：它的语义是<strong>按设备与算子支持情况自动选择</strong>，不是简单地「优先 GPU」。也就是说同一个模型里，可能一部分算子落在 GPU、一部分回退到 CPU，中间自动插入数据搬运。这在精度上没问题，但在排查性能时会让耗时分布变得不直观——<strong>怀疑后端选错时，先显式指定 <code>MNN_FORWARD_CPU</code> 复现一遍，再切回 AUTO 对比</strong>，比盯着总耗时猜要快。</p>
+<h2 id="📦-加载：Interpreter-→-Session-→-Tensor-三级结构"><a href="#📦-加载：Interpreter-→-Session-→-Tensor-三级结构" class="headerlink" title="📦 加载：Interpreter → Session → Tensor 三级结构"></a>📦 加载：Interpreter → Session → Tensor 三级结构</h2><p><code>loadModel</code> 是整个后端最核心的一段，流程是：文件检查 → 建 <code>Interpreter</code> → 建 <code>Session</code> → 枚举输入/输出张量 → 取默认张量。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">bool</span> SimpleInference<span class="token operator">::</span><span class="token function">loadModel</span><span class="token punctuation">(</span><span class="token keyword">const</span> std<span class="token operator">::</span>string<span class="token operator">&amp;</span> modelPath<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">LOGD</span><span class="token punctuation">(</span><span class="token string">"Loading MNN model from: %s"</span><span class="token punctuation">,</span> modelPath<span class="token punctuation">.</span><span class="token function">c_str</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">try</span> <span class="token punctuation">{</span>
+        <span class="token comment" spellcheck="true">// 1) 文件存在性检查</span>
+        ifstream <span class="token function">file</span><span class="token punctuation">(</span>modelPath<span class="token punctuation">,</span> ios<span class="token operator">::</span>binary<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>file<span class="token punctuation">.</span><span class="token function">good</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"[ERROR] Cannot open MNN model file: %s\n"</span><span class="token punctuation">,</span> modelPath<span class="token punctuation">.</span><span class="token function">c_str</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        file<span class="token punctuation">.</span><span class="token function">close</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment" spellcheck="true">// 2) 创建 Interpreter：内部持有整张图</span>
+        interpreter<span class="token punctuation">.</span><span class="token function">reset</span><span class="token punctuation">(</span>Interpreter<span class="token operator">::</span><span class="token function">createFromFile</span><span class="token punctuation">(</span>modelPath<span class="token punctuation">.</span><span class="token function">c_str</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>interpreter<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Failed to create MNN interpreter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment" spellcheck="true">// 3) 创建 Session：真正的图执行上下文</span>
+        session <span class="token operator">=</span> interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">createSession</span><span class="token punctuation">(</span>config<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>session<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Failed to create MNN session"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment" spellcheck="true">// 4) 枚举全部输入：&lt;名字, Tensor*> 的 map</span>
+        <span class="token keyword">auto</span> inputTensorNames <span class="token operator">=</span> interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">getSessionInputAll</span><span class="token punctuation">(</span>session<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        inputNames<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        inputShapes<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">auto</span><span class="token operator">&amp;</span> item <span class="token operator">:</span> inputTensorNames<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            inputNames<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>item<span class="token punctuation">.</span>first<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            Tensor<span class="token operator">*</span> tensor <span class="token operator">=</span> item<span class="token punctuation">.</span>second<span class="token punctuation">;</span>
+            <span class="token keyword">auto</span> shape <span class="token operator">=</span> tensor<span class="token operator">-</span><span class="token operator">></span><span class="token function">shape</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// 例如 [1,3,224,224]</span>
+            inputShapes<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>std<span class="token operator">::</span>vector<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">></span><span class="token punctuation">(</span>shape<span class="token punctuation">.</span><span class="token function">begin</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> shape<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment" spellcheck="true">// 5) 输出同理</span>
+        <span class="token keyword">auto</span> outputTensorNames <span class="token operator">=</span> interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">getSessionOutputAll</span><span class="token punctuation">(</span>session<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+        <span class="token comment" spellcheck="true">// 6) 只取第一个输入/输出</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>inputNames<span class="token punctuation">.</span><span class="token function">empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            inputTensor <span class="token operator">=</span> interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">getSessionInput</span><span class="token punctuation">(</span>session<span class="token punctuation">,</span> inputNames<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">c_str</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>inputTensor<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Failed to get input tensor"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>outputNames<span class="token punctuation">.</span><span class="token function">empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            outputTensor <span class="token operator">=</span> interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">getSessionOutput</span><span class="token punctuation">(</span>session<span class="token punctuation">,</span> outputNames<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">c_str</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>outputTensor<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Failed to get output tensor"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token function">LOGI</span><span class="token punctuation">(</span><span class="token string">"MNN model loaded successfully"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token keyword">const</span> std<span class="token operator">::</span>exception<span class="token operator">&amp;</span> e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Standard exception: %s"</span><span class="token punctuation">,</span> e<span class="token punctuation">.</span><span class="token function">what</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>三者的关系可以用一句话概括：<strong><code>Interpreter</code> 是模型，<code>Session</code> 是这次运行的上下文，<code>Tensor</code> 是数据</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>由谁创建</th>
+<th>归谁管</th>
+<th>释放方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Interpreter</code></td>
+<td><code>createFromFile</code>，存进 <code>shared_ptr</code></td>
+<td>引擎成员</td>
+<td><code>interpreter.reset()</code></td>
+</tr>
+<tr>
+<td><code>Session</code></td>
+<td><code>interpreter-&gt;createSession(config)</code></td>
+<td>由 <code>Interpreter</code> 创建</td>
+<td><code>releaseSession(session)</code></td>
+</tr>
+<tr>
+<td>device <code>Tensor</code></td>
+<td><code>getSessionInput/Output</code> 返回</td>
+<td><strong>MNN 内部</strong>，不归调用方</td>
+<td>不释放，只置空指针</td>
+</tr>
+<tr>
+<td>host <code>Tensor</code></td>
+<td><code>runInference</code> 里 <code>new</code></td>
+<td><strong>调用方</strong></td>
+<td>手动 <code>delete</code></td>
+</tr>
+</tbody></table>
+<p>这张表是理解后面所有坑点的钥匙。<strong>同一个程序里存在两套所有权规则</strong>，混淆它们就是泄漏或者 double free。</p>
+<p>另外那几个元数据容器也不是装饰：<code>inputNames</code> / <code>outputNames</code> 决定了后面按名字取张量，<code>inputShapes</code> / <code>outputShapes</code> 则被 <code>runInference</code> 用来做长度校验。<strong>它们是在加载时一次性快照下来的</strong>，所以模型一旦重新加载，这些容器必须先 <code>clear</code> 再重建——现有代码确实这么做了，改的时候别把这几个 <code>clear</code> 删掉。</p>
+<p><code>Interpreter::createFromFile</code> 直接从文件反序列化出整张图，<code>createSession</code> 再绑定 <code>config</code> 得到执行上下文。整个过程包在 <code>try/catch</code> 里，文件损坏、版本不匹配这类问题都会被捕获并返回 <code>false</code>，不会把异常抛到业务层。</p>
+<p>注意这两级对象的释放方式并不一样：<code>interpreter</code> 是 <code>shared_ptr</code>，<code>reset</code> 就够；<code>session</code> 是裸指针，必须显式 <code>releaseSession</code>。<strong>一个自动、一个手动，这正是后面清理逻辑必须逆序的根源。</strong></p>
+<p><strong>局限写在第 6 步</strong>：只取了 <code>inputNames[0]</code> 和 <code>outputNames[0]</code>，即假定模型是单输入单输出。多输入模型虽然会被枚举进 <code>inputNames</code>，但 <code>inputTensor</code> 只绑定第一个，<code>runInference</code> 也只操作这一个，其余输入根本不会被填数据。<strong>遇到多输入模型，不是效果差一点，而是直接跑不出正确结果。</strong></p>
+<h2 id="🚀-推理：host-与-device-之间搬两次"><a href="#🚀-推理：host-与-device-之间搬两次" class="headerlink" title="🚀 推理：host 与 device 之间搬两次"></a>🚀 推理：host 与 device 之间搬两次</h2><p><code>runInference</code> 是数据搬移最密集的地方，可以拆成输入准备、执行、输出读取三段。核心在于 MNN 区分 <strong>device tensor（图内张量，内存布局由后端决定）</strong> 与 <strong>host tensor（CPU 侧，默认 NCHW）</strong>，两者必须通过 <code>copyFromHostTensor</code> / <code>copyToHostTensor</code> 显式交换。</p>
+<h3 id="第一步-·-严格校验输入长度"><a href="#第一步-·-严格校验输入长度" class="headerlink" title="第一步 · 严格校验输入长度"></a>第一步 · 严格校验输入长度</h3><pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">int</span> expectedInputSize <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> dim <span class="token operator">:</span> inputShapes<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>dim <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> expectedInputSize <span class="token operator">*</span><span class="token operator">=</span> dim<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 跳过 -1 等动态维</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>inputData<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token keyword">static_cast</span><span class="token operator">&lt;</span>size_t<span class="token operator">></span><span class="token punctuation">(</span>expectedInputSize<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"Input size mismatch: expected %d, got %zu"</span><span class="token punctuation">,</span> expectedInputSize<span class="token punctuation">,</span> inputData<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>期望长度由加载时记录的 <code>inputShapes[0]</code> 连乘得到。长度对不上就直接返回空结果，这是<strong>在最前面把错误挡住</strong>——如果放任长度不对的数据往下走，<code>memcpy</code> 会越界写，后果比返回空值严重得多。</p>
+<p>这里用的是严格相等，而不是「够不够」。少了会越界读，多了说明预处理把维度算错了，两种都是 bug，没有「宽容一点」的余地。<strong>宁可这一帧返回空，也不要让错位的数据污染后续所有结果。</strong></p>
+<h3 id="第二步-·-建-host-张量并拷入数据"><a href="#第二步-·-建-host-张量并拷入数据" class="headerlink" title="第二步 · 建 host 张量并拷入数据"></a>第二步 · 建 host 张量并拷入数据</h3><pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">auto</span> hostInputTensor <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token function">Tensor</span><span class="token punctuation">(</span>inputTensor<span class="token punctuation">,</span> Tensor<span class="token operator">::</span>CAFFE<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// NCHW 布局</span>
+
+<span class="token keyword">auto</span> inputPtr <span class="token operator">=</span> hostInputTensor<span class="token operator">-</span><span class="token operator">></span>host<span class="token operator">&lt;</span><span class="token keyword">float</span><span class="token operator">></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">memcpy</span><span class="token punctuation">(</span>inputPtr<span class="token punctuation">,</span> inputData<span class="token punctuation">.</span><span class="token function">data</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> inputData<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token keyword">sizeof</span><span class="token punctuation">(</span><span class="token keyword">float</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+inputTensor<span class="token operator">-</span><span class="token operator">></span><span class="token function">copyFromHostTensor</span><span class="token punctuation">(</span>hostInputTensor<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// host → device</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>几个关键点：</p>
+<ul>
+<li><code>new Tensor(inputTensor, Tensor::CAFFE)</code> 以 <code>inputTensor</code> 的 shape/type 为模板，在 <strong>CPU 侧</strong>分配一块 NCHW 内存；</li>
+<li><code>Tensor::CAFFE</code> 表示 NCHW，对应 <code>Tensor::TENSORFLOW</code> 的 NHWC。<strong>布局选错不会报错，只会让结果看起来「有点对但不对」</strong>，这类问题最难查；</li>
+<li><code>copyFromHostTensor</code> 把 host 数据搬进图内 device tensor，内部处理布局与精度转换；</li>
+<li>输入被假定为<strong>已排好的 float 数组</strong>，这里不做 resize、归一化。预处理必须在调用前完成。</li>
+</ul>
+<p>关于布局，多说一句：<code>Tensor::CAFFE</code> 这个常量写死在代码里，意味着调用方必须按 NCHW 顺序组织数据。如果你的预处理是 OpenCV 的 <code>cv::Mat</code>，它默认就是 HWC，直接 <code>memcpy</code> 进去会得到一个「通道顺序错了但形状对」的张量——<strong>推理照常返回，结果全错</strong>。这种问题在分类模型上表现为置信度平平，在关键点模型上表现为点全挤在一起，很容易被误判成模型精度不够。</p>
+<h3 id="第三步-·-执行"><a href="#第三步-·-执行" class="headerlink" title="第三步 · 执行"></a>第三步 · 执行</h3><pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">auto</span> errorCode <span class="token operator">=</span> interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">runSession</span><span class="token punctuation">(</span>session<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>errorCode <span class="token operator">!=</span> NO_ERROR<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">LOGE</span><span class="token punctuation">(</span><span class="token string">"MNN inference failed with error code: %d"</span><span class="token punctuation">,</span> errorCode<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">delete</span> hostInputTensor<span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><code>runSession</code> 是<strong>同步</strong>的，返回 <code>ErrorCode</code>，<code>NO_ERROR</code> 定义为 0。失败时先 <code>delete hostInputTensor</code> 再返回——这一步很关键，见第 8 章。</p>
+<p>这里还有一个值得注意的实现细节：<strong>host 张量是每帧 <code>new</code>、用完 <code>delete</code> 的</strong>。对小模型来说，这笔开销可以接受；但在高帧率场景下，每帧两次堆分配两次释放，本身就会带来抖动。真要优化，可以把两个 host 张量提成成员变量，按 shape 复用——不过那会引入新的生命周期问题，<strong>在没有实测到瓶颈之前不建议动</strong>。</p>
+<h3 id="第四步-·-回读输出"><a href="#第四步-·-回读输出" class="headerlink" title="第四步 · 回读输出"></a>第四步 · 回读输出</h3><pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">auto</span> hostOutputTensor <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token function">Tensor</span><span class="token punctuation">(</span>outputTensor<span class="token punctuation">,</span> Tensor<span class="token operator">::</span>CAFFE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+outputTensor<span class="token operator">-</span><span class="token operator">></span><span class="token function">copyToHostTensor</span><span class="token punctuation">(</span>hostOutputTensor<span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// device → host</span>
+
+<span class="token keyword">auto</span> outputPtr <span class="token operator">=</span> hostOutputTensor<span class="token operator">-</span><span class="token operator">></span>host<span class="token operator">&lt;</span><span class="token keyword">float</span><span class="token operator">></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>outputPtr<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">delete</span> hostInputTensor<span class="token punctuation">;</span> <span class="token keyword">delete</span> hostOutputTensor<span class="token punctuation">;</span> <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+size_t outputSize <span class="token operator">=</span> hostOutputTensor<span class="token operator">-</span><span class="token operator">></span><span class="token function">elementSize</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 元素总数，不是字节数</span>
+std<span class="token operator">::</span>vector<span class="token operator">&lt;</span><span class="token keyword">float</span><span class="token operator">></span> <span class="token function">output</span><span class="token punctuation">(</span>outputPtr<span class="token punctuation">,</span> outputPtr <span class="token operator">+</span> outputSize<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">delete</span> hostInputTensor<span class="token punctuation">;</span>
+<span class="token keyword">delete</span> hostOutputTensor<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><code>elementSize()</code> 返回的是元素个数，不是字节数，所以可以直接用作 <code>std::vector&lt;float&gt;</code> 的长度，不用再除 <code>sizeof(float)</code>。这两者的区别在别的后端里经常写错，MNN 这里恰好不用换算。</p>
+<p>输出的大小是<strong>运行时才知道的</strong>，因为 <code>outputTensor</code> 的 shape 由模型决定，代码里没有硬编码。这也是为什么取输出必须走 <code>copyToHostTensor</code>：先在 device 侧算完，再整体搬到 host，最后按 <code>elementSize()</code> 一次性拷进 vector。<strong>如果模型有多个输出，这里只会拿到第一个</strong>——<code>outputTensor</code> 在加载阶段就绑定了 <code>outputNames[0]</code>，剩下的输出即使算出来了也读不到。</p>
+<h3 id="补充-·-动态-shape-与线程安全"><a href="#补充-·-动态-shape-与线程安全" class="headerlink" title="补充 · 动态 shape 与线程安全"></a>补充 · 动态 shape 与线程安全</h3><ul>
+<li><strong>不支持动态 shape</strong>。输入长度按加载时记录的 <code>inputShapes[0]</code> 严格校验，模型输入一变就报 <code>Input size mismatch</code>。MNN 本身提供 <code>resizeSession</code> / <code>resizeTensor</code>，本工程没用。</li>
+<li><strong>非线程安全</strong>。<code>session</code> / <code>inputTensor</code> / <code>outputTensor</code> 都是实例成员，多线程要各建各的 <code>SimpleInference</code>，<code>Session</code> 也不能跨线程复用。</li>
+</ul>
+<h2 id="🧹-清理：谁分配的谁释放"><a href="#🧹-清理：谁分配的谁释放" class="headerlink" title="🧹 清理：谁分配的谁释放"></a>🧹 清理：谁分配的谁释放</h2><p>清理顺序是：先 <code>releaseSession</code>，再 <code>reset</code> interpreter，最后置空指针、清空元数据。</p>
+<pre class="line-numbers language-cpp"><code class="language-cpp"><span class="token keyword">void</span> SimpleInference<span class="token operator">::</span><span class="token function">cleanup</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">LOGI</span><span class="token punctuation">(</span><span class="token string">"Cleaning up MNN resources..."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment" spellcheck="true">// 1) 先释放 session（它依赖 interpreter）</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>session <span class="token operator">&amp;&amp;</span> interpreter<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        interpreter<span class="token operator">-</span><span class="token operator">></span><span class="token function">releaseSession</span><span class="token punctuation">(</span>session<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        session <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment" spellcheck="true">// 2) 再释放 interpreter（shared_ptr reset）</span>
+    interpreter<span class="token punctuation">.</span><span class="token function">reset</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment" spellcheck="true">// 3) 只置空，不能 delete</span>
+    inputTensor <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+    outputTensor <span class="token operator">=</span> <span class="token keyword">nullptr</span><span class="token punctuation">;</span>
+
+    <span class="token comment" spellcheck="true">// 4) 清空元数据</span>
+    inputNames<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    outputNames<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    inputShapes<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    outputShapes<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>要点只有三条，但每条都对应一个真实的崩溃现场：</p>
+<ul>
+<li><strong>必须逆序</strong>。<code>session</code> 由 <code>interpreter</code> 创建，先 <code>releaseSession</code> 再 <code>reset</code>，反过来就是悬空指针。</li>
+<li><strong>device tensor 不能 <code>delete</code></strong>。<code>getSessionInput/Output</code> 返回的是 MNN 内部管理的指针，<code>delete</code> 它等于替别人释放内存，后面必然 double free。</li>
+<li><strong>没有全局 <code>finalize</code></strong>。<code>Interpreter</code> 是 <code>shared_ptr</code>，<code>reset()</code> 触发引用计数减一，最后一个引用消失时自动析构。这也是 MNN 生命周期简单的原因。</li>
+</ul>
+<p>析构函数同样转调 <code>cleanup</code>，异常路径也能兜住。</p>
+<p>这段代码短到几乎不像「资源管理」，但它正确的前提是<strong>调用方遵守约定</strong>：不要在 <code>cleanup</code> 之后再调 <code>runInference</code>，不要持有 <code>inputTensor</code> 指针跨过 <code>cleanup</code>。MNN 不需要全局收尾，也意味着没有「进程级状态没清干净」这类问题，代价是每个实例各管各的，实例销毁顺序错了照样出错。</p>
+<h2 id="⚠️-坑点：六条，按杀伤力排"><a href="#⚠️-坑点：六条，按杀伤力排" class="headerlink" title="⚠️ 坑点：六条，按杀伤力排"></a>⚠️ 坑点：六条，按杀伤力排</h2><ol>
+<li><strong>host 张量在异常分支漏 <code>delete</code></strong>。<code>hostInputTensor</code> / <code>hostOutputTensor</code> 是 <code>new</code> 出来的裸指针，每个提前 <code>return {}</code> 的分支都要手动释放。现有代码里已经有多处重复的 <code>delete</code>，再加一条错误分支极容易漏。<strong>建议换成 <code>std::unique_ptr&lt;Tensor&gt;</code>，让 RAII 接管。</strong></li>
+<li><strong>把 device tensor 当 host 张量删</strong>。<code>inputTensor</code> / <code>outputTensor</code> 归 MNN 管，<code>cleanup</code> 里只能置空。一旦 <code>delete</code>，崩溃点往往在很远的地方，排查成本极高。</li>
+<li><strong>只支持单输入单输出 + float32</strong>。代码取 <code>inputNames[0]</code> / <code>outputNames[0]</code>，且全程 <code>host&lt;float&gt;()</code>。多输入、多输出、UINT8/FP16 输入、INT8 量化模型都没有适配。</li>
+<li><strong>不支持动态 shape</strong>。输入长度严格校验，shape 一变就失败。想做动态 batch，得先自己接 <code>resizeSession</code>。</li>
+<li><strong>线程安全</strong>。<code>session</code> 等是实例成员，多线程请各建各的实例，共用会直接踩内存。</li>
+<li><strong>条件编译</strong>。类定义受 <code>USE_MNN</code> 宏保护，只在启用该后端时编译；引擎类名就叫 <code>SimpleInference</code>，和文件名 <code>MnnEngine.cpp</code> 对不上，第一次找类时容易绕一圈。</li>
+</ol>
+<p>前两条是同一件事的两面：<strong>这套代码里有两套所有权，一套归 MNN，一套归调用方</strong>。写的时候脑子里要一直有个标记——这个指针是谁 new 的。想不清楚的时候，回看第 5 章那张表。</p>
+<p>剩下的四条更像是「能力边界」而不是 bug：单输入单输出、float32、静态 shape、非线程安全。它们不会在编译期拦你，也不会在运行时报错，只会在换模型、换场景的时候突然变成问题。<strong>接手这个后端时，先把这四条边界记住，比读一遍源码更有用。</strong></p>
+<h3 id="上手路径-·-从-x86-开始"><a href="#上手路径-·-从-x86-开始" class="headerlink" title="上手路径 · 从 x86 开始"></a>上手路径 · 从 x86 开始</h3><ol>
+<li><strong>先读构造函数和 <code>loadModel</code>。</strong> <code>Interpreter</code> → <code>Session</code> → <code>Tensor</code> 这三级结构是理解整个后端的唯一门槛。构造函数看清三件事：配置挂在哪个对象上、<code>MNN_FORWARD_AUTO</code> 的含义、<code>backendConfig</code> 的地址被谁持有；<code>loadModel</code> 看清哪些东西是 MNN 的、哪些是成员变量记录的元数据。</li>
+<li><strong>在本机跑通再交叉编译。</strong> 先跑 <code>build_mnn_x86_64.sh</code>，在 PC 上加载一个 <code>.mnn</code>，把输入输出打通。这一步能排掉模型转换、布局、长度校验的大部分问题，剩下的才是 Android 特有的 ABI、NDK、so 打包。<strong>跳过 x86 直接上机，等于同时调试三个变量。</strong></li>
+<li><strong>盯住 <code>runInference</code> 的数据流。</strong> 完整的搬移链路是 <code>new Tensor(..., CAFFE)</code> → <code>host&lt;float&gt;()</code> → <code>memcpy</code> → <code>copyFromHostTensor</code> → <code>runSession</code> → <code>copyToHostTensor</code> → <code>host&lt;float&gt;()</code>，其中只有两处跨了内存边界，其余都是指针操作。</li>
+<li><strong>准备模型时对齐引擎能力。</strong> 当前引擎只接受单输入单输出、FP32、静态 shape。特别是多输出模型——检测网络常常同时输出框和分数，这种模型在这套接口下只能拿到第一个输出，后处理会直接缺数据。</li>
+</ol>
+<h2 id="📚-相关阅读"><a href="#📚-相关阅读" class="headerlink" title="📚 相关阅读"></a>📚 相关阅读</h2><ul>
+<li><a href="/2026/03/27/duan-ce-xiao-mo-xing-xi-lie-dao-du/">端侧小模型系列导读：六种推理后端的实战路线图</a></li>
+<li><a href="/2026/04/17/duan-ce-xiao-mo-xing-acl-hou-duan/">端侧小模型后端实战（三）：ACL 在海思 SVP 上的内存与缓存</a></li>
+<li><a href="/2026/05/01/duan-ce-xiao-mo-xing-onnxruntime-hou-duan/">端侧小模型后端实战（五）：ONNX Runtime 的跨平台兜底</a></li>
+</ul>
+
+            </div>
+            <hr />
+
+            
+
+            <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+
+<div id="article-share">
+    
+    <div class="social-share" data-disabled="qzone" data-wechat-qrcode-helper="<p>微信里点“发现”->“扫一扫”二维码便可查看分享。</p>"></div>
+    
+</div>
+
+<script src="/libs/share/js/social-share.min.js"></script>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        <p class="reprint-tip">
+            <i class="fa fa-exclamation-triangle"></i>&nbsp;&nbsp;
+            <span>转载规则</span>
+        </p>
+        
+            <div class="center-align">
+                <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                    <img alt=""
+                         style="border-width:0"
+                         src="https://i.creativecommons.org/l/by/4.0/88x31.png"/>
+                </a>
+            </div>
+            <br/>
+            <span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text"
+                  property="dct:title" rel="dct:type">
+                    《端侧小模型后端实战（四）：MNN 的轻量部署与张量所有权》
+                </span> 由
+            <a xmlns:cc="http://creativecommons.org/ns#" href="/2026/04/24/duan-ce-xiao-mo-xing-mnn-hou-duan/" property="cc:attributionName"
+               rel="cc:attributionURL">
+                吴杭沉
+            </a> 采用
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.zh">
+                知识共享署名 4.0 国际许可协议
+            </a>进行许可。
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <div id="giscus-card" class="card giscus-card" data-aos="fade-up">
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    // 懒加载：滚动到评论区可见时才请求 giscus.app，
+    // 避免 giscus.app 不可达时阻塞页面加载
+    (function () {
+        var card = document.getElementById('giscus-card');
+        var holder = card ? card.querySelector('.giscus') : null;
+        if (!card || !holder) { return; }
+
+        var loaded = false;
+        function loadGiscus() {
+            if (loaded) { return; }
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', 'wuhangchen/wuhangchen.github.io');
+            s.setAttribute('data-repo-id', 'R_kgDOMPl9sA');
+            s.setAttribute('data-category', 'Announcements');
+            s.setAttribute('data-category-id', 'DIC_kwDOMPl9sM4DDr8I');
+            s.setAttribute('data-mapping', 'pathname');
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'bottom');
+            s.setAttribute('data-theme', 'preferred_color_scheme');
+            s.setAttribute('data-lang', 'zh-CN');
+            holder.appendChild(s);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            // 旧浏览器直接降级为页面加载完成后加载
+            window.addEventListener('load', loadGiscus);
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                loadGiscus();
+                io.disconnect();
+            }
+        });
+        io.observe(card);
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fa fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/05/01/duan-ce-xiao-mo-xing-onnxruntime-hou-duan/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="端侧小模型后端实战（五）：ONNX Runtime 的跨平台兜底">
+                        
+                        <span class="card-title">端侧小模型后端实战（五）：ONNX Runtime 的跨平台兜底</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            做端侧推理的工程同学大概都经历过这样的场景：模型在 PC 上跑得好好的，一上板子就要换一套 SDK、换一种模型格式、换一份推理代码，原本三天能收敛的验证，硬生生拖成两周。更麻烦的是，当某个厂商的 NPU 路径调不通时，团队连一个「能跑起来但
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="fa fa-clock-o fa-fw icon-date"></i>2026-05-01
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/端侧小模型/" target="_blank">
+                        <span class="chip bg-color">端侧小模型</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fa fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/04/17/duan-ce-xiao-mo-xing-acl-hou-duan/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/bing-20261013.jpg" class="responsive-img" alt="端侧小模型后端实战（三）：ACL 在海思 SVP 上的内存与缓存">
+                        
+                        <span class="card-title">端侧小模型后端实战（三）：ACL 在海思 SVP 上的内存与缓存</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            在摄像头这条产品线上，硬件换代比模型迭代快得多。一台 IPC 定型之后，检测网络可能两年不动，主控却已经从上一代方案换成了 Hi3403；车载座舱也一样，同一套状态识别模型要在不同批次的模组上跑。这类设备的共同点很一致：算力有限、内存紧张，
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2026-04-17
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fa fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/端侧小模型/" class="post-category" target="_blank">
+                                    端侧小模型
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/端侧小模型/" target="_blank">
+                        <span class="chip bg-color">端侧小模型</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+</div>
+
+
+<script>
+    $('#articleContent').on('copy', function (e) {
+        // IE8 or earlier browser is 'undefined'
+        if (typeof window.getSelection === 'undefined') return;
+
+        var selection = window.getSelection();
+        // if the selection is short let's not annoy our users.
+        if (('' + selection).length < Number.parseInt('120')) {
+            return;
+        }
+
+        // create a div outside of the visible area and fill it with the selected text.
+        var bodyElement = document.getElementsByTagName('body')[0];
+        var newdiv = document.createElement('div');
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+        bodyElement.appendChild(newdiv);
+        newdiv.appendChild(selection.getRangeAt(0).cloneContents());
+
+        // we need a <pre> tag workaround.
+        // otherwise the text inside "pre" loses all the line breaks!
+        if (selection.getRangeAt(0).commonAncestorContainer.nodeName === 'PRE') {
+            newdiv.innerHTML = "<pre>" + newdiv.innerHTML + "</pre>";
+        }
+
+        var url = document.location.href;
+        newdiv.innerHTML += '<br />'
+            + '来源: 吴杭沉的博客<br />'
+            + '作者: 吴杭沉<br />'
+            + '链接: <a href="' + url + '">' + url + '</a><br />'
+            + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
+
+        selection.selectAllChildren(newdiv);
+        window.setTimeout(function () { bodyElement.removeChild(newdiv); }, 200);
+    });
+</script>
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget">
+            <div class="toc-title"><i class="fa fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fa fa-list"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            // headingsOffset: -205,
+            headingSelector: 'h1, h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h1, h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).slideUp(500);
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).slideDown(500);
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+	            fixPostCardWidth('artDetail', 'giscus-card');
+        });
+        
+    });
+</script>
+    
+
+</main>
+
+
+    <footer class="page-footer bg-color">
+    <div class="container row center-align">
+        <div class="col s12 m8 l8 copy-right">
+            &copy; 2017-2024 Wuhangchen. 版权所有
+
+            
+            &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
+            <span class="white-color">914.7k</span>
+            
+
+            <br>
+            <span id="sitetime"></span>
+        </div>
+        <div class="col s12 m4 l4 social-link ">
+    <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fa fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:codewu1996@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fa fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fa fa-rss"></i>
+    </a>
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+<!-- 不蒜子计数初始值纠正 -->
+<script>
+    $(document).ready(function () {
+        var int = setInterval(fixCount, 50);
+        var fixTries = 0;
+        var pvcountOffset = 80000;
+        var uvcountOffset = 20000;
+
+        function fixCount() {
+            if (++fixTries > 200) {
+                clearInterval(int);
+                return;
+            }
+            if (document.getElementById("busuanzi_container_site_pv").style.display != "none") {
+                $("#busuanzi_value_site_pv").html(parseInt($("#busuanzi_value_site_pv").html()) + pvcountOffset);
+                clearInterval(int);
+            }
+            if ($("#busuanzi_container_site_pv").css("display") != "none") {
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
+                clearInterval(int);
+            }
+        }
+    });
+</script>
+
+<script language=javascript>
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+        var diff = t2 - t1;
+        var diffYears = Math.floor(diff / years);
+        var diffDays = Math.floor((diff / days) - diffYears * 365);
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
+        document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+    }
+    siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
+</script>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fa fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc("/" + "search.xml", 'searchInput', 'searchResult');
+});
+</script>
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fa fa-angle-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
+
+    <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+
+    
+
+    
+    <script>
+        // 本地调试（localhost/127.0.0.1）不加载不蒜子：
+        // 不蒜子按 Referer 计数，所有开发者本地环境的 localhost 计数是共用的，数值严重失真
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            var bsz = document.createElement('script');
+            bsz.src = '/libs/others/busuanzi.pure.mini.js';
+            bsz.async = true;
+            document.body.appendChild(bsz);
+        }
+    </script>
+    
+
+    <!-- 雪花特效 -->
+    
+
+</body>
+
+</html>

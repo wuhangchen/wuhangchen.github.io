@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,36 +287,54 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/11/14/c-zhi-yu-yi/" target="_blank">
+                    <a href="/2020/11/03/docker-19-chang-yong-ming-ling-su-cha/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="C++ 工程实践：值语义">
+                            <img src="/medias/featureimages/bing-20260918.jpg" class="responsive-img" alt="Docker 系列（十九）：45 条常用命令速查" loading="lazy">
                             
-                            <span class="card-title">C++ 工程实践：值语义</span>
+                            <span class="card-title">Docker 系列（十九）：45 条常用命令速查</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            什么是值语义值语义指的是对象的拷贝与原对象无关，就像拷贝 int 一样。C++ 的内置类型 bool、int、double、char 都是值语义，标准库里的 complex&lt;&gt;、pair&lt;&gt;、vector&lt;&g
+                            下面整理了 45 条常用的 Docker 命令，每条附上中文用途说明，方便快速查阅。
+
+
+
+命令
+用途
+
+
+
+docker attach container
+依附容器
+
+
+docker build
+构建镜像
+
+
+docker commit
+
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-11-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-11-03
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -320,8 +345,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -331,36 +356,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/10/31/c-dui-xiang-mo-xing/" target="_blank">
+                    <a href="/2020/10/29/docker-18-shan-chu-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="C++ 对象模型：内存布局详解">
+                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="Docker 系列（十八）：删除容器" loading="lazy">
                             
-                            <span class="card-title">C++ 对象模型：内存布局详解</span>
+                            <span class="card-title">Docker 系列（十八）：删除容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            前言这篇文章希望对 C++ 对象的内存布局、虚表指针、虚基类指针等有深入介绍。
-何为 C++ 对象模型引用《深度探索 C++ 对象模型》这本书中的话：有两个概念可以解释 C++ 对象模型：
-
-语言中直接支持面向对象程序设计的部分。
-对于各种
+                            可以使用 docker container rm 来删除一个处于终止状态的容器。例如：
+$ docker container rm trusting_newton
+trusting_newton
+删除运行中的容器如果要删除一个运行中的容器，
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-10-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-29
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -371,8 +395,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -382,35 +406,35 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/10/17/c-you-zhi-yin-yong/" target="_blank">
+                    <a href="/2020/10/24/docker-17-dao-ru-dao-chu-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="C++ 右值引用">
+                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="Docker 系列（十七）：导入导出容器" loading="lazy">
                             
-                            <span class="card-title">C++ 右值引用</span>
+                            <span class="card-title">Docker 系列（十七）：导入导出容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            概述右值引用的概念有些读者可能会感到陌生，其实它和 C++98/03 中的左值引用有些类似，例如，C++98/03 中的左值引用是这样的：
-int i = 0;
-int&amp; j = i;
-这里的 int&amp; 是对左值进行绑定，但
+                            容器既可以导出为快照文件保存到本地，也可以再把快照文件导入为镜像，方便备份和迁移。
+导出容器如果要导出本地某个容器，可以使用 docker export 命令。
+$ docker container ls -a
+CONTAINER ID  
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-10-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-24
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -421,8 +445,8 @@ int&amp; j = i;
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -432,34 +456,33 @@ int&amp; j = i;
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/10/03/c-yuan-zi-bian-liang/" target="_blank">
+                    <a href="/2020/10/19/docker-16-jin-ru-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260914.jpg" class="responsive-img" alt="整型变量赋值是原子操作吗？">
+                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="Docker 系列（十六）：进入容器" loading="lazy">
                             
-                            <span class="card-title">整型变量赋值是原子操作吗？</span>
+                            <span class="card-title">Docker 系列（十六）：进入容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            那么为什么整型变量的操作不是原子性的呢？常见的整型变量操作有如下几种情况：给整型变量赋值一个确定的值，如
-int a = 1;
-这条指令操作一般是原子的，因为对应着一条计算机指令，CPU 将立即数 1 搬运到变量 a 的内存地址中即可，汇编
+                            在使用 -d 参数时，容器启动后会进入后台。某些时候需要进入容器进行操作，包括使用 docker attach 命令或 docker exec 命令，推荐大家使用 docker exec 命令，原因会在下面说明。
+attach 命令dock
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-10-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-19
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -470,8 +493,8 @@ int a = 1;
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -481,34 +504,34 @@ int a = 1;
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/09/19/linux-dong-tai-ku-lian-jie/" target="_blank">
+                    <a href="/2020/10/14/docker-15-qi-dong-rong-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="undefined symbol 排查：ldd、nm、c++filt">
+                            <img src="/medias/featureimages/bing-20260930.jpg" class="responsive-img" alt="Docker 系列（十五）：启动容器" loading="lazy">
                             
-                            <span class="card-title">undefined symbol 排查：ldd、nm、c++filt</span>
+                            <span class="card-title">Docker 系列（十五）：启动容器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            最近发版本，灰度发布的时候，发现进程没起来，回包自然是异常的。立即进行版本回退，发现 OK。
-哪里出问题了呢？直接 ldd -r libtest.so 一下，就知道了，原来是缺符号。看看简化后的示例代码：
-#include &lt;iost
+                            启动容器有两种方式，一种是基于镜像新建一个容器并启动，另外一个是将在终止状态（stopped）的容器重新启动。
+因为 Docker 的容器实在太轻量级了，很多时候用户都是随时删除和新创建容器。
+新建并启动所需要的命令主要为 docker r
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-09-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -519,8 +542,8 @@ int a = 1;
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -530,32 +553,32 @@ int a = 1;
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/09/05/c-bian-yi/" target="_blank">
+                    <a href="/2020/10/09/docker-14-dockerfile-zhi-ling-su-cha/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260912.jpg" class="responsive-img" alt="C++ 静态库与动态库">
+                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Docker 系列（十四）：Dockerfile 指令速查" loading="lazy">
                             
-                            <span class="card-title">C++ 静态库与动态库</span>
+                            <span class="card-title">Docker 系列（十四）：Dockerfile 指令速查</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这篇文章的目的是介绍如何使用静态库、动态库，知道静态库与动态库的区别。这里不深入介绍静态库、动态库的底层格式，内存布局等，有兴趣的同学，推荐一本书《程序员的自我修养——链接、装载与库》。库是写好的现有的，成熟的，可以复用的代码。本质上来说库
+                            CMD 与 RUN 的区别在于：RUN 是在 build 成镜像时运行的，先于 CMD 和 ENTRYPOINT，且只在创建镜像时执行一次；CMD 则会在每次启动容器的时候运行。下面整理了 Dockerfile 中的常用指令，方便编写时快速
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-09-05
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-09
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -566,8 +589,8 @@ int a = 1;
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -577,38 +600,32 @@ int a = 1;
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/08/22/c-mian-shi-ti/" target="_blank">
+                    <a href="/2020/10/04/docker-13-gou-jian-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="C++ 基础面试题精选">
+                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="Docker 系列（十三）：构建镜像" loading="lazy">
                             
-                            <span class="card-title">C++ 基础面试题精选</span>
+                            <span class="card-title">Docker 系列（十三）：构建镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            
-char c = &#39;\72&#39;; 中的 \72 代表一个字符，72 是八进制数，代表 ASCII 码字符 :。
-10*a++ 中 a 先进行乘法运算再自增。
-const 和 static 的作用
-
-static 关键字：
-1
+                            从刚才的 docker commit 的学习中，我们可以了解到，镜像的定制实际上就是定制每一层所添加的配置、文件。如果我们可以把每一层修改、安装、构建、操作的命令都写入一个脚本，用这个脚本来构建、定制镜像，那么之前提及的无法重复的问题、镜像
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-08-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-10-04
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -619,8 +636,8 @@ static 关键字：
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -630,34 +647,34 @@ static 关键字：
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/08/08/c-liu-huan-chong-qu/" target="_blank">
+                    <a href="/2020/09/29/docker-12-shan-chu-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/3.jpg" class="responsive-img" alt="C++ 流缓冲区">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Docker 系列（十二）：删除镜像" loading="lazy">
                             
-                            <span class="card-title">C++ 流缓冲区</span>
+                            <span class="card-title">Docker 系列（十二）：删除镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            C++ 的 I/O 是通过标准库中输入输出流来实现的。标准库在 iostream 头文件当中，预定义了六个流对象，它们是：
-* istream &lt;- std::cin/std::wcin,对应标准输入的输入流；
-* ostream &
+                            如果要删除本地的镜像，可以使用 docker image rm 命令，其格式为：
+$ docker image rm [选项] &lt;镜像1> [&lt;镜像2> ...]
+用 ID、镜像名、摘要删除镜像其中，&lt;镜像&gt; 可以是
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-08-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-29
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -668,8 +685,8 @@ static 关键字：
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -679,35 +696,34 @@ static 关键字：
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/07/25/c-yu-yan-lian-jie/" target="_blank">
+                    <a href="/2020/09/24/docker-11-lie-chu-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="C++ 语言链接：extern "C"">
+                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="Docker 系列（十一）：列出镜像" loading="lazy">
                             
-                            <span class="card-title">C++ 语言链接：extern "C"</span>
+                            <span class="card-title">Docker 系列（十一）：列出镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            提供以不同程序语言编写的模块间的连接。
-extern 字符串字面量 { 声明序列(可选) }     (1)
-extern 字符串字面量 声明     (2)
-1) 将语言说明字符串字面量应用到声明于声明序列中的所有函数类型，具有外部连接的
+                            要想列出已经下载下来的镜像，可以使用 docker image ls 命令。
+$ docker image ls
+REPOSITORY           TAG                 IMAGE ID            CR
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-07-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-24
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -718,8 +734,8 @@ extern 字符串字面量 声明     (2)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -729,32 +745,34 @@ extern 字符串字面量 声明     (2)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/07/11/c-lambda-bu-huo/" target="_blank">
+                    <a href="/2020/09/19/docker-10-huo-qu-jing-xiang/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="Lambda 表达式的捕获列表">
+                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="Docker 系列（十）：获取镜像" loading="lazy">
                             
-                            <span class="card-title">Lambda 表达式的捕获列表</span>
+                            <span class="card-title">Docker 系列（十）：获取镜像</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            捕获值列表，是 Lambda 表达式的函数体中直接使用这些值的含义，捕获值列表能捕获的值是所有在此作用域可以访问的值，包括这个作用域里面的临时变量、类的可访问成员、全局变量。捕获值的方式分两种，一种是按值捕获，一种是按引用捕获。顾名思义，按
+                            之前提到过，Docker Hub 上有大量的高质量镜像可以用，这里我们就说一下怎么获取这些镜像。
+从 Docker 镜像仓库获取镜像的命令是 docker pull。其命令格式为：
+docker pull [选项] [Docker Regi
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-07-11
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-19
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -765,8 +783,8 @@ extern 字符串字面量 声明     (2)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -776,33 +794,35 @@ extern 字符串字面量 声明     (2)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/06/27/c-ref/" target="_blank">
+                    <a href="/2020/09/14/docker-09-ubuntu-an-zhuang-docker/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="std::ref 的作用">
+                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="Docker 系列（九）：在 Ubuntu 上安装 Docker" loading="lazy">
                             
-                            <span class="card-title">std::ref 的作用</span>
+                            <span class="card-title">Docker 系列（九）：在 Ubuntu 上安装 Docker</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            C++ 本身有引用 &amp;，为什么 C++11 又引入了 std::ref？主要是考虑函数式编程如 std::bind 在使用时，是对参数直接拷贝，而不是引用。如下例子：
-void f(int&amp; n1, int&amp; n2,
+                            本文整理在 Ubuntu 系统上安装 Docker CE 的完整步骤，包括准备工作、APT 安装、脚本自动安装、启动测试以及镜像加速配置。
+
+注意：切勿在没有配置 Docker APT 源的情况下直接使用 apt 命令安装 Docker。
+
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-06-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -813,8 +833,8 @@ void f(int&amp; n1, int&amp; n2,
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -824,32 +844,33 @@ void f(int&amp; n1, int&amp; n2,
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2019/06/13/c-const-mutable/" target="_blank">
+                    <a href="/2020/09/09/docker-08-fang-wen-cang-ku/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260912.jpg" class="responsive-img" alt="C++ const 与 mutable">
+                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="Docker 系列（八）：访问仓库" loading="lazy">
                             
-                            <span class="card-title">C++ const 与 mutable</span>
+                            <span class="card-title">Docker 系列（八）：访问仓库</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            const：常量，不变的 mutable：易变的。从意思上理解，可见 const 和 mutable 是一对反义词，它们都是 C++的关键字。const 成员函数不能修改调用它的对象。类的成员函数可以被声明为 const，这将使得函数的隐式
+                            仓库（Repository）是集中存放镜像的地方。
+一个容易混淆的概念是注册服务器（Registry）。实际上注册服务器是管理仓库的具体服务器，每个服务器上可以有多个仓库，而每个仓库下面有多个镜像。从这方面来说，仓库可以被认为是一个具体的项
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2019-06-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2020-09-09
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/Docker/" class="post-category" target="_blank">
+                                    Docker
                                 </a>
                                 
                                 
@@ -860,8 +881,8 @@ void f(int&amp; n1, int&amp; n2,
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/Docker/" target="_blank">
+                            <span class="chip bg-color">Docker</span>
                         </a>
                         
                     </div>
@@ -870,12 +891,22 @@ void f(int&amp; n1, int&amp; n2,
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -886,7 +917,7 @@ void f(int&amp; n1, int&amp; n2,
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">25 / 28</div>
+            <div class="center-align b-text-gray">25 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -899,6 +930,10 @@ void f(int&amp; n1, int&amp; n2,
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -907,29 +942,13 @@ void f(int&amp; n1, int&amp; n2,
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -960,14 +979,12 @@ void f(int&amp; n1, int&amp; n2,
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -977,7 +994,7 @@ void f(int&amp; n1, int&amp; n2,
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -999,15 +1016,7 @@ void f(int&amp; n1, int&amp; n2,
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1016,8 +1025,110 @@ void f(int&amp; n1, int&amp; n2,
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1047,12 +1158,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1061,8 +1172,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1079,8 +1188,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

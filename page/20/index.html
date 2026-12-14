@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,38 +287,38 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/05/31/gdb-attach-bu-bei-yun-xu/" target="_blank">
+                    <a href="/2021/08/30/rpc-23-brpc-server/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="GDB attach 报错 Operation not permitted 的解决">
+                            <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="RPC 系列（二十三）：brpc Server 全解" loading="lazy">
                             
-                            <span class="card-title">GDB attach 报错 Operation not permitted 的解决</span>
+                            <span class="card-title">RPC 系列（二十三）：brpc Server 全解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在进入gdb后，直接使用 attach ID，出现下面的情况：
-Could not attach to process.  If your uid matches the uid of the target
-process, check t
+                            下面以 Echo 为例说明 brpc Server 的定义与使用方法。
+填写 proto 文件请求、回复、服务的接口均定义在 proto 文件中。
+# 告诉protoc要生成C++ Service基类，如果是java或python，则应分别
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-08-30
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -322,8 +329,8 @@ process, check t
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -333,38 +340,33 @@ process, check t
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/05/19/gdb-diao-shi-yi-yun-xing-jin-cheng/" target="_blank">
+                    <a href="/2021/08/25/rpc-22-ding-shi-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="GDB attach 调试已运行的进程">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="RPC 系列（二十二）：brpc 的定时器" loading="lazy">
                             
-                            <span class="card-title">GDB attach 调试已运行的进程</span>
+                            <span class="card-title">RPC 系列（二十二）：brpc 的定时器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            例子#include &lt;stdio.h>
-#include &lt;pthread.h>
-void *thread_func(void *p_arg)
-{
-    while (1)
-    {
-        printf("%s\
+                            在几点几分做某件事是 RPC 框架的基本需求，这件事比看上去难。
+让我们先来看看系统提供了些什么：posix 系统能以 signal 方式告知 timer 触发，不过 signal 逼迫我们使用全局变量，写 async-signal-saf
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-08-25
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -375,8 +377,8 @@ void *thread_func(void *p_arg)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -386,39 +388,35 @@ void *thread_func(void *p_arg)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/05/07/gdb-zhi-yun-xing-yi-ge-xian-cheng/" target="_blank">
+                    <a href="/2021/08/20/rpc-21-io-yu-huan-chong/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261008.jpg" class="responsive-img" alt="GDB 锁定调度器：只让一个线程运行">
+                            <img src="/medias/featureimages/bing-20261005.jpg" class="responsive-img" alt="RPC 系列（二十一）：brpc 的 IO 与缓冲" loading="lazy">
                             
-                            <span class="card-title">GDB 锁定调度器：只让一个线程运行</span>
+                            <span class="card-title">RPC 系列（二十一）：brpc 的 IO 与缓冲</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            例子#include &lt;stdio.h>
-#include &lt;pthread.h>
-int a = 0;
-int b = 0;
-void *thread1_func(void *p_arg)
-{
-    while (1)
-  
+                            一般有三种操作 IO 的方式：
+
+blocking IO：发起 IO 操作后阻塞当前线程直到 IO 结束，标准的同步 IO，如默认行为的 posix read 和 write。
+non-blocking IO：发起 IO 操作后不阻塞，用户
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-05-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-08-20
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -429,8 +427,8 @@ void *thread1_func(void *p_arg)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -440,37 +438,34 @@ void *thread1_func(void *p_arg)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/04/25/gdb-diao-shi-duo-xian-cheng/" target="_blank">
+                    <a href="/2021/08/15/rpc-20-nei-cun-guan-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="GDB 调试多线程：从创建示例到逐线程调试">
+                            <img src="/medias/featureimages/bing-20260910.jpg" class="responsive-img" alt="RPC 系列（二十）：brpc 的内存管理" loading="lazy">
                             
-                            <span class="card-title">GDB 调试多线程：从创建示例到逐线程调试</span>
+                            <span class="card-title">RPC 系列（二十）：brpc 的内存管理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            1. 线程的查看首先创建两个线程：
-#include &lt;stdio.h>
-#include &lt;unistd.h>
-#include &lt;pthread.h>
-#include &lt;stdlib.h>
-#include &
+                            内存管理总是程序中的重要一环，在多线程时代，一个好的内存分配大都在如下两点间权衡：
+
+线程间竞争少。内存分配的粒度大都比较小，对性能敏感，如果不同的线程在大多数分配时会竞争同一份资源或同一把锁，性能将会非常糟糕，原因无外乎和 cache 一
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-08-15
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -481,8 +476,8 @@ void *thread1_func(void *p_arg)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -492,38 +487,32 @@ void *thread1_func(void *p_arg)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/04/13/gdb-cha-kan-xian-cheng-xin-xi/" target="_blank">
+                    <a href="/2021/08/10/rpc-19-yuan-zi-cao-zuo-zhi-ling/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260907.jpg" class="responsive-img" alt="GDB 查看线程信息">
+                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="RPC 系列（十九）：原子操作指令的选择" loading="lazy">
                             
-                            <span class="card-title">GDB 查看线程信息</span>
+                            <span class="card-title">RPC 系列（十九）：原子操作指令的选择</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            例子#include &lt;stdio.h>
-#include &lt;pthread.h>
-void *thread_func(void *p_arg)
-{
-    while (1)
-    {
-        printf("%s\
+                            我们都知道多核编程常用锁避免多个线程在修改同一个数据时产生 race condition。当锁成为性能瓶颈时，我们又总想试着绕开它，而不可避免地接触了原子指令。但在实践中，用原子指令写出正确的代码是一件非常困难的事，琢磨不透的 race c
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-08-10
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -534,8 +523,8 @@ void *thread_func(void *p_arg)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -545,33 +534,33 @@ void *thread_func(void *p_arg)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/04/01/gdb-bian-liang-cha-kan/" target="_blank">
+                    <a href="/2021/08/05/rpc-18-brpc-xian-cheng-ben-di-cun-chu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="GDB 变量查看：print、display 与 watch">
+                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="RPC 系列（十八）：brpc 的线程本地存储" loading="lazy">
                             
-                            <span class="card-title">GDB 变量查看：print、display 与 watch</span>
+                            <span class="card-title">RPC 系列（十八）：brpc 的线程本地存储</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            前言在启动调试以及设置断点之后，就到了我们非常关键的一步——查看变量。GDB 调试最大的目的之一就是走查代码，查看运行结果是否符合预期。既然如此，我们就不得不了解一些查看各种类型变量的方法，以帮助我们进一步定位问题。
-准备工作本文辅助说明程
+                            本文说明在 bthread 环境下直接使用 pthread-local 可能导致的问题，以及相应的规避方法。
+thread-local 问题调用阻塞的 bthread 函数后，所在的 pthread 很可能改变，这使 pthread_get
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-04-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-08-05
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -582,8 +571,8 @@ void *thread_func(void *p_arg)
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -593,35 +582,32 @@ void *thread_func(void *p_arg)
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/03/20/gdb-chang-yong-ming-ling-su-cha/" target="_blank">
+                    <a href="/2021/07/31/rpc-17-bthread-id/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="GDB 常用命令速查">
+                            <img src="/medias/featureimages/bing-20260909.jpg" class="responsive-img" alt="RPC 系列（十七）：bthread_id 详解" loading="lazy">
                             
-                            <span class="card-title">GDB 常用命令速查</span>
+                            <span class="card-title">RPC 系列（十七）：bthread_id 详解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            gdb 是一个在 UNIX 环境下的命令行调试工具。如果需要使用 gdb 调试程序，请在 gcc 时加上 -g 选项。下面的命令部分是简化版，比如使用 l 代替 list 等等。
-1. 基本命令1）进入GDB：
-# gdb test
-tes
+                            bthread_id 是一个特殊的同步结构，它可以互斥 RPC 过程中的不同环节，也可以在 O(1) 时间内找到 RPC 上下文（即 Controller）。注意，这里我们谈论的是 bthread_id_t，不是 bthread_t（bth
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-31
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -632,8 +618,8 @@ tes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -643,33 +629,36 @@ tes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/03/08/gdb-diao-shi-ji-chu/" target="_blank">
+                    <a href="/2021/07/26/rpc-16-he-shi-yong-bthread/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260916.jpg" class="responsive-img" alt="GDB 调试基础：启动、断点与单步执行">
+                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="RPC 系列（十六）：何时该用 bthread" loading="lazy">
                             
-                            <span class="card-title">GDB 调试基础：启动、断点与单步执行</span>
+                            <span class="card-title">RPC 系列（十六）：何时该用 bthread</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            gdb 是一个强大的命令行调试工具，下面的内容按照调试一个程序的完整流程展开：启动程序、设置断点、单步执行、查看状态，直到定位问题。
-在GDB中运行程序一、启动程序如果在启动 gdb 时没有指明程序，可以使用命令 file 或 exec-f
+                            brpc 提供了异步接口，所以一个常见的问题是：我应该用异步接口还是 bthread？
+
+提示：简短回答——延时不高时，你应该先用简单易懂的同步接口；不行的话用异步接口；只有在需要多核并行计算时才用 bthread。
+
+为什么不首选回调式的
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-03-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-26
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -680,8 +669,8 @@ tes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -691,32 +680,32 @@ tes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/02/24/gdb-cheng-xu-diao-shi-zhi-nan/" target="_blank">
+                    <a href="/2021/07/21/rpc-15-bthread/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="程序调试工具箱：GDB 入门与常用分析工具">
+                            <img src="/medias/featureimages/bing-20261012.jpg" class="responsive-img" alt="RPC 系列（十五）：bthread 是什么" loading="lazy">
                             
-                            <span class="card-title">程序调试工具箱：GDB 入门与常用分析工具</span>
+                            <span class="card-title">RPC 系列（十五）：bthread 是什么</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            GDB 是 GNU 发布的、运行在 UNIX/Linux 下的命令行调试器，也是 Linux 下 C/C++ 程序员必不可少的工具。它的命令很多，但日常调试只需掌握其中约十个。本文先从一个完整的调试过程讲起，再延伸介绍 pstack、str
+                            bthread 是 brpc 使用的 M:N 线程库，目的是在提高程序的并发度的同时，降低编码难度，并在核数日益增多的 CPU 上提供更好的 scalability 和 cache locality。「M:N」是指 M 个 bthread 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-24
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -727,8 +716,8 @@ tes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -738,33 +727,32 @@ tes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/02/12/gdb-ban-ben-xin-xi/" target="_blank">
+                    <a href="/2021/07/16/rpc-14-brpc-xian-cheng-yu-xie-cheng-zong-lan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="GDB 查看版本信息">
+                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="RPC 系列（十四）：brpc 的线程与协程" loading="lazy">
                             
-                            <span class="card-title">GDB 查看版本信息</span>
+                            <span class="card-title">RPC 系列（十四）：brpc 的线程与协程</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            技巧在向 GDB 官方或社区报告 bug、查阅文档确认当前版本是否支持某个特性时，都需要先弄清楚自己所使用的 GDB 版本。使用 gdb 时，如果想查看 gdb 版本信息，可以使用 show version 命令：
-(gdb) show v
+                            线程模型是服务端编程的根基。在进入 brpc 的线程设计之前，先梳理几类常见的服务端线程模型：thread-per-connection、单线程 reactor（event-loop）、N:1 线程库、多线程 reactor 与 M:N 线
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-16
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -775,8 +763,8 @@ tes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -786,33 +774,32 @@ tes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/02/06/gdb-xi-lie-dao-du/" target="_blank">
+                    <a href="/2021/07/11/rpc-13-brpc-quan-jing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="GDB 系列导读：从入门到多线程调试的完整路径">
+                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="RPC 系列（十三）：brpc 全景" loading="lazy">
                             
-                            <span class="card-title">GDB 系列导读：从入门到多线程调试的完整路径</span>
+                            <span class="card-title">RPC 系列（十三）：brpc 全景</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个系列把 GDB 相关的知识整理成了一条由浅入深的完整路径：从启动 gdb 的第一步开始，经过命令体系、数据查看，进入线程调试与 attach 场景，最后以死锁实战和多进程进阶收尾。全系列 13 篇，按发文时间顺序读即是推荐阅读顺序。
-第
+                            互联网上的机器大都通过 TCP/IP 协议相互访问，但 TCP/IP 只是往远端发送了一段二进制数据，为了建立服务还有很多问题需要抽象。RPC 可以解决这些问题，它把网络交互类比为「client 访问 server 上的函数」：client
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-02-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/GDB/" class="post-category" target="_blank">
-                                    GDB
+                                <a href="/categories/bRPC/" class="post-category" target="_blank">
+                                    bRPC
                                 </a>
                                 
                                 
@@ -823,8 +810,8 @@ tes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/GDB/" target="_blank">
-                            <span class="chip bg-color">GDB</span>
+                        <a href="/tags/bRPC/" target="_blank">
+                            <span class="chip bg-color">bRPC</span>
                         </a>
                         
                     </div>
@@ -834,32 +821,33 @@ tes
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2021/01/31/c-qbreakpad/" target="_blank">
+                    <a href="/2021/07/06/rpc-12-grpc-ke-hu-duan-fu-zai-jun-heng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261002.jpg" class="responsive-img" alt="qBreakpad 踩坑记：ARM 平台崩溃转储收集">
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="RPC 系列（十二）：gRPC 客户端负载均衡" loading="lazy">
                             
-                            <span class="card-title">qBreakpad 踩坑记：ARM 平台崩溃转储收集</span>
+                            <span class="card-title">RPC 系列（十二）：gRPC 客户端负载均衡</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在 ARM 嵌入式平台上，程序崩溃后往往只留下一句模糊的报错，日志里很难定位到崩溃现场。qBreakpad 是基于 google-breakpad 封装的 Qt 库，可以在程序崩溃时自动生成 dump 文件，方便事后用符号文件还原调用栈。本
+                            本篇将基于 etcd 服务发现，介绍如何实现 gRPC 客户端负载均衡。
+gRPC 负载均衡的三种方案gRPC 官方文档提供了关于 gRPC 负载均衡的方案（Load Balancing in gRPC），此方案是为 gRPC 设计的，下面
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-01-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2021-07-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/C/" class="post-category" target="_blank">
-                                    C++
+                                <a href="/categories/gRPC/" class="post-category" target="_blank">
+                                    gRPC
                                 </a>
                                 
                                 
@@ -870,8 +858,8 @@ tes
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/C/" target="_blank">
-                            <span class="chip bg-color">C++</span>
+                        <a href="/tags/gRPC/" target="_blank">
+                            <span class="chip bg-color">gRPC</span>
                         </a>
                         
                     </div>
@@ -880,12 +868,22 @@ tes
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -896,7 +894,7 @@ tes
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">20 / 28</div>
+            <div class="center-align b-text-gray">20 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -909,6 +907,10 @@ tes
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -917,29 +919,13 @@ tes
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -970,14 +956,12 @@ tes
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -987,7 +971,7 @@ tes
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -1009,15 +993,7 @@ tes
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1026,8 +1002,110 @@ tes
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1057,12 +1135,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1071,8 +1149,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1089,8 +1165,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

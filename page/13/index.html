@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,38 +287,37 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/01/10/docker-22-da-jian-si-you-cang-ku/" target="_blank">
+                    <a href="/2022/07/05/xing-neng-you-hua-22-libasan-nei-cun-jian-cha/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="Docker 系列（二十二）：搭建私有仓库">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="性能优化系列（二十二）：内存检查之 libasan" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（二十二）：搭建私有仓库</span>
+                            <span class="card-title">性能优化系列（二十二）：内存检查之 libasan</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            有时候使用 Docker Hub 这样的公共仓库可能不方便，用户可以创建一个本地仓库供私人使用。这里介绍如何使用官方的 registry 镜像搭建一个简单的私有仓库。
-启动私有仓库可以通过获取官方 registry 镜像来运行：
-$ doc
+                            使用 C/C++ 开发程序，对于大型复杂代码，容易出现内存异常问题，这可能导致非常多的意外情况。其中踩内存的现象千奇百怪，可能导致 coredump、死循环、异常分支等意外。要定位这种问题又十分麻烦，因为发现问题时已经错过了案发现场。
+li
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-10
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-05
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -322,8 +328,8 @@ $ doc
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -333,33 +339,33 @@ $ doc
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2023/01/03/docker-21-pi-liang-shan-chu-ting-zhi-de-rong-qi/" target="_blank">
+                    <a href="/2022/07/01/go-32-nei-cun-fen-pei-qi-yu-nei-cun-chi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Docker 系列（二十一）：批量删除已停止的容器">
+                            <img src="/medias/featureimages/bing-20261004.jpg" class="responsive-img" alt="Go 系列（三十二）：内存分配器与内存池" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（二十一）：批量删除已停止的容器</span>
+                            <span class="card-title">Go 系列（三十二）：内存分配器与内存池</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在日常使用 Docker 的过程中，随着容器的反复创建与退出，主机上会积累大量已经停止的容器，逐个执行 docker rm 删除十分繁琐。下面介绍两种批量删除 Docker 中已经停止的容器的方法：
-# 删除所有未运行的容器（已经运行的删除
+                            Go 的内存分配器采用了跟 tcmalloc 库相同的实现，是一个带内存池的分配器，底层直接调用操作系统的 mmap 等函数。
+概述作为一个内存池，回忆一下跟它相关的基本部分。首先，它会向操作系统申请大块内存，自己管理这部分内存。然后，它是
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2023-01-03
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -370,8 +376,8 @@ $ doc
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -381,34 +387,33 @@ $ doc
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/12/27/docker-20-ps-xian-shi-zhi-ding-lie/" target="_blank">
+                    <a href="/2022/06/28/xing-neng-you-hua-21-valgrind-nei-cun-xie-lou/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260921.jpg" class="responsive-img" alt="Docker 系列（二十）：docker ps 显示指定的列">
+                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="性能优化系列（二十一）：Valgrind 检测 C++ 内存泄漏" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（二十）：docker ps 显示指定的列</span>
+                            <span class="card-title">性能优化系列（二十一）：Valgrind 检测 C++ 内存泄漏</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            docker ps 默认会输出一整套列，如果只想查看自己关心的字段，可以通过 --format 参数自定义显示模板。
-自定义显示模板可以自己指定显示的模板，例如：
-$ docker ps --format "table {{.ID}}\t{
+                            Valgrind 可以用来检测程序是否有非法使用内存的问题，例如访问未初始化的内存、访问数组时越界、忘记释放动态内存等问题。在 Linux 下可以使用下面的命令安装 Valgrind：
+$ wget ftp://sourceware.org
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-27
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -419,8 +424,8 @@ $ docker ps --format "table {{.ID}}\t{
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -430,50 +435,33 @@ $ docker ps --format "table {{.ID}}\t{
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/12/20/docker-19-chang-yong-ming-ling-su-cha/" target="_blank">
+                    <a href="/2022/06/26/go-31-go-nei-cun-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="Docker 系列（十九）：45 条常用命令速查">
+                            <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Go 系列（三十一）：Go 内存模型" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十九）：45 条常用命令速查</span>
+                            <span class="card-title">Go 系列（三十一）：Go 内存模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            下面整理了 45 条常用的 Docker 命令，每条附上中文用途说明，方便快速查阅。
-
-
-
-命令
-用途
-
-
-
-docker attach container
-依附容器
-
-
-docker build
-构建镜像
-
-
-docker commit
-
+                            内存模型是非常重要的，理解了 Go 的内存模型就可以明白很多奇怪的竞态条件问题，《The Go Memory Model》这篇官方文档非常值得反复读上四五遍。
+这里并不是要翻译这篇文章，英文原文是精确的，但读起来却很晦涩，尤其是 happe
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-20
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-26
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -484,8 +472,8 @@ docker commit
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -495,35 +483,32 @@ docker commit
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/12/13/docker-18-shan-chu-rong-qi/" target="_blank">
+                    <a href="/2022/06/21/go-30-runtime-de-xi-tong-chu-shi-hua/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="Docker 系列（十八）：删除容器">
+                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="Go 系列（三十）：runtime 的系统初始化" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十八）：删除容器</span>
+                            <span class="card-title">Go 系列（三十）：runtime 的系统初始化</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            可以使用 docker container rm 来删除一个处于终止状态的容器。例如：
-$ docker container rm trusting_newton
-trusting_newton
-删除运行中的容器如果要删除一个运行中的容器，
+                            整个程序启动是从 _rt0_amd64_darwin 开始的，然后 JMP 到 main，接着到 _rt0_amd64。前面只有一点点汇编代码，做的事情就是通过参数 argc 和 argv 等，确定栈的位置，得到寄存器。下面将从 _rt0_
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-13
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -534,8 +519,8 @@ trusting_newton
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -545,35 +530,32 @@ trusting_newton
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/12/06/docker-17-dao-ru-dao-chu-rong-qi/" target="_blank">
+                    <a href="/2022/06/21/xing-neng-you-hua-20-valgrind-ru-men/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261003.jpg" class="responsive-img" alt="Docker 系列（十七）：导入导出容器">
+                            <img src="/medias/featureimages/bing-20260918.jpg" class="responsive-img" alt="性能优化系列（二十）：valgrind 入门" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十七）：导入导出容器</span>
+                            <span class="card-title">性能优化系列（二十）：valgrind 入门</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            容器既可以导出为快照文件保存到本地，也可以再把快照文件导入为镜像，方便备份和迁移。
-导出容器如果要导出本地某个容器，可以使用 docker export 命令。
-$ docker container ls -a
-CONTAINER ID  
+                            Valgrind 是运行在 Linux 上一套基于仿真技术的程序调试和分析工具，它包含一个内核——一个软件合成的 CPU，和一系列的小工具，每个工具都可以完成一项任务——调试、分析或测试等。Valgrind 可以检测内存泄漏和内存违例，还可
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-12-06
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-21
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -584,8 +566,8 @@ CONTAINER ID
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -595,33 +577,33 @@ CONTAINER ID
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/11/29/docker-16-jin-ru-rong-qi/" target="_blank">
+                    <a href="/2022/06/16/go-29-diao-du-qi-de-she-ji-yu-yan-hua/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260914.jpg" class="responsive-img" alt="Docker 系列（十六）：进入容器">
+                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="Go 系列（二十九）：调度器的设计与演化" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十六）：进入容器</span>
+                            <span class="card-title">Go 系列（二十九）：调度器的设计与演化</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            在使用 -d 参数时，容器启动后会进入后台。某些时候需要进入容器进行操作，包括使用 docker attach 命令或 docker exec 命令，推荐大家使用 docker exec 命令，原因会在下面说明。
-attach 命令dock
+                            其实讲一个东西，讲它是什么样是不足够的，如果能讲清楚它为什么会是这样子，则会举一反三。为了理解 goroutine 的本质，这里将从最基本的线程池讲起，谈谈 Go 调度设计背后的故事，讲清楚它为什么是这样子。
+线程池先看一些简单点的吧。一个
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-29
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-16
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -632,8 +614,8 @@ attach 命令dock
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -643,34 +625,33 @@ attach 命令dock
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/11/22/docker-15-qi-dong-rong-qi/" target="_blank">
+                    <a href="/2022/06/14/xing-neng-you-hua-19-duo-xian-cheng-xing-neng-fen-xi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="Docker 系列（十五）：启动容器">
+                            <img src="/medias/featureimages/bing-20261001.jpg" class="responsive-img" alt="性能优化系列（十九）：Linux 多线程应用性能分析" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十五）：启动容器</span>
+                            <span class="card-title">性能优化系列（十九）：Linux 多线程应用性能分析</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            启动容器有两种方式，一种是基于镜像新建一个容器并启动，另外一个是将在终止状态（stopped）的容器重新启动。
-因为 Docker 的容器实在太轻量级了，很多时候用户都是随时删除和新创建容器。
-新建并启动所需要的命令主要为 docker r
+                            如今 CPU 的核心数越来越多，可以轻易买到超过 50 个核心的 x86 服务器 CPU，一个中端台式机拥有 8 个执行线程也没什么好奇怪的。问题是我们怎样找到工作负载来”喂饱”那些相对饥饿的核。
+本文以一个多线程 benchmark 为例
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-22
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-14
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -681,8 +662,8 @@ attach 命令dock
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -692,32 +673,33 @@ attach 命令dock
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/11/15/docker-14-dockerfile-zhi-ling-su-cha/" target="_blank">
+                    <a href="/2022/06/11/go-28-qiang-zhan-shi-diao-du/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="Docker 系列（十四）：Dockerfile 指令速查">
+                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="Go 系列（二十八）：抢占式调度" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十四）：Dockerfile 指令速查</span>
+                            <span class="card-title">Go 系列（二十八）：抢占式调度</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            CMD 与 RUN 的区别在于：RUN 是在 build 成镜像时运行的，先于 CMD 和 ENTRYPOINT，且只在创建镜像时执行一次；CMD 则会在每次启动容器的时候运行。下面整理了 Dockerfile 中的常用指令，方便编写时快速
+                            goroutine 本来是设计为协程形式，但是随着调度器的实现越来越成熟，Go 在 1.2 版中开始引入比较初级的抢占式调度。
+从一个 bug 说起Go 在设计之初并没考虑将 goroutine 设计成抢占式的。用户负责让各个 gorout
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-15
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-11
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -728,8 +710,8 @@ attach 命令dock
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -739,32 +721,32 @@ attach 命令dock
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/11/08/docker-13-gou-jian-jing-xiang/" target="_blank">
+                    <a href="/2022/06/07/xing-neng-you-hua-18-gprof-shi-zhan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="Docker 系列（十三）：构建镜像">
+                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="性能优化系列（十八）：使用 gprof 对程序做性能分析" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十三）：构建镜像</span>
+                            <span class="card-title">性能优化系列（十八）：使用 gprof 对程序做性能分析</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            从刚才的 docker commit 的学习中，我们可以了解到，镜像的定制实际上就是定制每一层所添加的配置、文件。如果我们可以把每一层修改、安装、构建、操作的命令都写入一个脚本，用这个脚本来构建、定制镜像，那么之前提及的无法重复的问题、镜像
+                            gprof 是 GNU profile 工具，可以运行于 Linux、AIX、Sun 等操作系统，对 C、C++、Pascal、Fortran 程序进行性能分析，用于程序的性能优化以及程序瓶颈问题的查找和解决。本文结合示例介绍 gprof 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-08
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -775,8 +757,8 @@ attach 命令dock
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -786,34 +768,32 @@ attach 命令dock
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/11/01/docker-12-shan-chu-jing-xiang/" target="_blank">
+                    <a href="/2022/06/06/go-27-goroutine-de-sheng-lao-bing-si/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261009.jpg" class="responsive-img" alt="Docker 系列（十二）：删除镜像">
+                            <img src="/medias/featureimages/bing-20260923.jpg" class="responsive-img" alt="Go 系列（二十七）：goroutine 的生老病死" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十二）：删除镜像</span>
+                            <span class="card-title">Go 系列（二十七）：goroutine 的生老病死</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            如果要删除本地的镜像，可以使用 docker image rm 命令，其格式为：
-$ docker image rm [选项] &lt;镜像1> [&lt;镜像2> ...]
-用 ID、镜像名、摘要删除镜像其中，&lt;镜像&gt; 可以是
+                            本文将通过 goroutine 的创建、消亡、阻塞和恢复等过程，来观察 Go 语言的调度策略，这里就称之为生老病死吧。整个 Go 语言的调度系统是比较复杂的，为了避免结构体 M 和结构体 P 引入的其它干扰，这里主要将注意力集中到结构体 G
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-11-01
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-06
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -824,8 +804,8 @@ $ docker image rm [选项] &lt;镜像1> [&lt;镜像2> ...]
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -835,34 +815,32 @@ $ docker image rm [选项] &lt;镜像1> [&lt;镜像2> ...]
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/10/25/docker-11-lie-chu-jing-xiang/" target="_blank">
+                    <a href="/2022/06/01/go-26-diao-du-qi-de-he-xin-shu-ju-jie-gou/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="Docker 系列（十一）：列出镜像">
+                            <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="Go 系列（二十六）：调度器的核心数据结构" loading="lazy">
                             
-                            <span class="card-title">Docker 系列（十一）：列出镜像</span>
+                            <span class="card-title">Go 系列（二十六）：调度器的核心数据结构</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            要想列出已经下载下来的镜像，可以使用 docker image ls 命令。
-$ docker image ls
-REPOSITORY           TAG                 IMAGE ID            CR
+                            Go 的调度的实现，涉及到几个重要的数据结构。运行时库用这几个数据结构来实现 goroutine 的调度，管理 goroutine 和物理线程的运行。这些数据结构分别是结构体 G、结构体 M、结构体 P，以及 Sched 结构体。前三个的定
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-10-25
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-01
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/Docker/" class="post-category" target="_blank">
-                                    Docker
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -873,8 +851,8 @@ REPOSITORY           TAG                 IMAGE ID            CR
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/Docker/" target="_blank">
-                            <span class="chip bg-color">Docker</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -883,12 +861,22 @@ REPOSITORY           TAG                 IMAGE ID            CR
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -899,7 +887,7 @@ REPOSITORY           TAG                 IMAGE ID            CR
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">13 / 28</div>
+            <div class="center-align b-text-gray">13 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -912,6 +900,10 @@ REPOSITORY           TAG                 IMAGE ID            CR
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -920,29 +912,13 @@ REPOSITORY           TAG                 IMAGE ID            CR
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -973,14 +949,12 @@ REPOSITORY           TAG                 IMAGE ID            CR
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -990,7 +964,7 @@ REPOSITORY           TAG                 IMAGE ID            CR
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -1012,15 +986,7 @@ REPOSITORY           TAG                 IMAGE ID            CR
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -1029,8 +995,110 @@ REPOSITORY           TAG                 IMAGE ID            CR
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1060,12 +1128,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1074,8 +1142,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1092,8 +1158,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>

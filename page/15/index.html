@@ -31,15 +31,18 @@
     </style>
 
     <script src="/libs/jquery/jquery-2.2.0.min.js"></script>
-    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
     <script>
-        var _hmt = _hmt || [];
-        (function () {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
+        // Deferred to after page load so it never blocks rendering
+        window.addEventListener('load', function () {
+            var _hmt = _hmt || [];
+            (function () {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?ce84511d3df71640a9378a69f6293044";
+                hm.async = true;
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
+        });
     </script>
 
     
@@ -60,10 +63,14 @@
     
 
     <script>
-        (function(){
-        var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
-        document.write('<script src="' + src + '" id="sozz"><\/script>');
-        })();
+        // Deferred 360 analytics - no document.write, no render blocking
+        window.addEventListener('load', function () {
+            var script = document.createElement('script');
+            script.src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+            script.id = "sozz";
+            script.async = true;
+            document.head.appendChild(script);
+        });
     </script>
 
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css">
@@ -258,12 +265,12 @@
 </div>
 <script>
 // 优先使用最新必应壁纸,否则每天切换本地 banner 图.
-$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.jpg)');
+$('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261015.jpg)');
 </script>
 
 <div class="bing-copyright">
-    <a href="https://www.bing.com/search?q=%E5%A8%81%E5%B0%94%E5%A3%AB%E6%9B%BC%E5%B8%83%E5%B0%94%E6%96%AF%E7%A0%81%E5%A4%B4&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
-    图源:必应每日壁纸 &middot; 曼布尔斯码头，斯旺西，威尔士 (© Helen Hotson/Shutterstock)
+    <a href="https://www.bing.com/search?q=%E6%96%AF%E5%A5%88%E8%B4%B9%E5%B0%94%E6%96%AF%E5%B1%B1&form=hpcapt&mkt=zh-cn" target="_blank" rel="noopener">
+    图源:必应每日壁纸 &middot; 斯奈费尔斯山，里奇韦附近的圣胡安山脉，科罗拉多州，美国 (© lightphoto/Getty Images)
     </a>
 </div>
 
@@ -280,37 +287,37 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
-        <div class="row article-row">
+        <div class="row article-row" id="article-list">
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/08/02/cmake-21-lian-jie-dong-tai-ku-bing-zhi-ding-lu-jing/" target="_blank">
+                    <a href="/2022/04/26/xing-neng-you-hua-12-xing-neng-you-hua-fang-fa-lun/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260929.jpg" class="responsive-img" alt="CMake 系列（二十一）：链接动态库并指定路径的多种方法">
+                            <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="性能优化系列（十二）：性能优化的方法论" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（二十一）：链接动态库并指定路径的多种方法</span>
+                            <span class="card-title">性能优化系列（十二）：性能优化的方法论</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            实际开发中，需要链接的动态库往往不在系统默认的搜索路径上，这时就需要在 CMake 中显式指定库的位置。本文整理了链接动态库并指定其路径的几种常用方法，并比较各自的适用场景和优缺点。
-方法 1：使用 link_directories 指定全
+                            前面几篇讲了内存方面的优化，从本文开始，我们聚焦性能优化，主要体现在优化程序速度上。程序的速度很大程度上影响用户体验和程序的实际效用，因此性能优化是程序员需要关注的一个重要方面。本文先介绍性能优化的方法论，后续几篇再展开具体的工具与实践。
+
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-08-02
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-26
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -321,8 +328,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -332,32 +339,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/26/cmake-20-target-sources-bi-mian-quan-ju-bian-liang/" target="_blank">
+                    <a href="/2022/04/22/go-18-xiao-xi-dui-lie-de-gai-nian-yu-shi-jian/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260914.jpg" class="responsive-img" alt="CMake 系列（二十）：用 target_sources 避免全局变量">
+                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="Go 系列（十八）：消息队列的概念与实践" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（二十）：用 target_sources 避免全局变量</span>
+                            <span class="card-title">Go 系列（十八）：消息队列的概念与实践</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            上一篇使用 add_subdirectory() 把项目分割成几个范围有限的 CMakeLists.txt 文件。本文讨论另一种方法：不使用 add_subdirectory()，而是使用模块 include 来组装不同的 CMakeLis
+                            什么是消息队列姐姐真是把我愁坏了，自己写的精通 kafka，竟然不知道什么是消息队列。于是，一向好脾气的我开始给姐姐讲一讲什么是消息队列。
+消息队列，我们一般称它为 MQ（Message Queue），两个单词的结合，这两个英文单词想必大家
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-26
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-22
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -368,8 +376,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -379,32 +387,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/19/cmake-19-add-subdirectory-zuo-yong-yu/" target="_blank">
+                    <a href="/2022/04/19/xing-neng-you-hua-11-io-wait-yu-io-ping-jing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="CMake 系列（十九）：add_subdirectory 的作用域">
+                            <img src="/medias/featureimages/15.jpg" class="responsive-img" alt="性能优化系列（十一）：I/O Wait ≠ I/O 瓶颈" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十九）：add_subdirectory 的作用域</span>
+                            <span class="card-title">性能优化系列（十一）：I/O Wait ≠ I/O 瓶颈</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            随着项目规模的增长，把所有构建逻辑都集中在一个 CMakeLists.txt 文件里，会让项目越来越难维护。接下来几篇我们讨论构建项目的策略，并限制变量的作用范围和副作用，目的是降低代码的复杂性、简化项目的维护。本文将把一个项目分割成几个范
+                            排查系统性能问题时，很多人习惯先看 top 里的 wa（I/O wait）一项，数值一高就断定磁盘出了瓶颈。但这个指标比想象中”狡猾”得多：它可能虚报，也可能漏报。本文通过一组 sysbench 压测实验和内核源码分析，说清楚 I/O Wa
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-19
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-19
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -415,8 +423,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -426,32 +434,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/12/cmake-18-yuan-ma-fen-cheng-mo-kuai/" target="_blank">
+                    <a href="/2022/04/17/go-17-go-de-csp-bing-fa-mo-xing/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260920.jpg" class="responsive-img" alt="CMake 系列（十八）：将 CMake 源码分成模块">
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="Go 系列（十七）：Go 的 CSP 并发模型" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十八）：将 CMake 源码分成模块</span>
+                            <span class="card-title">Go 系列（十七）：Go 的 CSP 并发模型</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            项目通常从单个 CMakeLists.txt 文件开始，随着时间的推移，这个文件会逐渐增长。本篇演示一种将 CMakeLists.txt 拆分成更小单元的机制。将 CMakeLists.txt 拆分为模块有几个动机，这些模块可以包含在主 C
+                            在并发编程中，许多编程语言采用共享内存/状态模型。然而，Go 通过实现通信顺序进程（CSP）区别于众多语言。在 CSP 中，一个程序由并行的进程组成，这些进程不共享状态，而是使用通道进行通信和同步它们的操作。因此，对于有意采用 Go 的开发
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-12
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-17
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -462,8 +470,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -473,32 +481,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/07/05/cmake-17-han-shu-yu-hong-chong-yong-dai-ma/" target="_blank">
+                    <a href="/2022/04/12/go-16-encoding-json-shi-yong-zhi-nan/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="CMake 系列（十七）：用函数和宏重用代码">
+                            <img src="/medias/featureimages/bing-20260926.jpg" class="responsive-img" alt="Go 系列（十六）：encoding/json 使用指南" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十七）：用函数和宏重用代码</span>
+                            <span class="card-title">Go 系列（十六）：encoding/json 使用指南</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            任何编程语言中，函数都允许我们抽象（隐藏）细节并避免代码重复，CMake 也不例外。本篇将以宏和函数为例进行讨论，并介绍一个宏，用于方便地定义测试并设置测试的顺序。我们的目标是定义一个宏，用来替换 add_test 和 set_tests_
+                            JSON (JavaScript Object Notation) is a simple data interchange format. Syntactically it resembles the objects and lists 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-07-05
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -509,8 +517,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -520,32 +528,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/28/cmake-16-googletest-dan-yuan-ce-shi/" target="_blank">
+                    <a href="/2022/04/12/xing-neng-you-hua-10-cpu-li-yong-lu/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260913.jpg" class="responsive-img" alt="CMake 系列（十六）：用 Google Test 做单元测试">
+                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="性能优化系列（十）：CPU 利用率" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十六）：用 Google Test 做单元测试</span>
+                            <span class="card-title">性能优化系列（十）：CPU 利用率</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            本篇演示如何在 CMake 的帮助下使用 Google Test 框架实现单元测试。Google Test 不仅仅是一个头文件，更是一个库，包含需要构建和链接的源文件。可以把它们与我们的代码项目放在一起，但为了使代码项目更加轻量级，我们选择
+                            导读：本文编译自 Brendan Gregg 的博客文章《CPU Utilization is Wrong》，从标题就能想到这篇文章将会引起争议。文章一上来就说，我们”人人皆用、处处使用，每个性能监控工具里都在用”的 top 命令里的 %C
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-28
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-12
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -556,8 +564,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -567,32 +575,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/21/cmake-15-jian-ce-boost-ku/" target="_blank">
+                    <a href="/2022/04/07/go-15-bian-cheng-mo-shi-cuo-wu-chu-li/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261006.jpg" class="responsive-img" alt="CMake 系列（十五）：检测 Boost 库">
+                            <img src="/medias/featureimages/bing-20260928.jpg" class="responsive-img" alt="Go 系列（十五）：编程模式·错误处理" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十五）：检测 Boost 库</span>
+                            <span class="card-title">Go 系列（十五）：编程模式·错误处理</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Boost 是一组 C++ 通用库。这些库提供了许多现代 C++ 项目不可或缺、但 C++ 标准尚未提供的功能，例如元编程、处理可选参数和文件系统操作等组件。其中许多特性后来被 C++11、C++14 和 C++17 标准所采纳，但对于需要
+                            
+错误处理一直以来是编程必需要面对的问题，错误处理如果做得好的话，代码的稳定性会很好。不同的语言有不同的错误处理的方式，Go 语言也一样。在本篇文章中，我们来讨论一下 Go 语言的错误处理，尤其是那令人抓狂的 if err != nil。
+
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-21
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -603,8 +613,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -614,33 +624,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/14/cmake-14-jian-ce-eigen-ku/" target="_blank">
+                    <a href="/2022/04/05/xing-neng-you-hua-09-load-average/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="CMake 系列（十四）：检测 Eigen 库">
+                            <img src="/medias/featureimages/bing-20260915.jpg" class="responsive-img" alt="性能优化系列（九）：当面试官问你 load average 时，怎么回答" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十四）：检测 Eigen 库</span>
+                            <span class="card-title">性能优化系列（九）：当面试官问你 load average 时，怎么回答</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            BLAS 库为矩阵和向量操作提供了标准化接口，不过这个接口是用 Fortran 语言书写的。虽然已经展示过如何在 C++ 中直接使用这些库，但在现代 C++ 程序中，我们希望有更高级的接口。
-纯头文件实现的 Eigen 库使用模板编程来提供
+                            一、什么是 load averageLinux 系统中的 Load 是对当前 CPU 工作量的度量（WikiPedia: the system load is a measure of the amount of work that a c
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-14
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-05
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -651,8 +660,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -662,32 +671,34 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/06/07/cmake-13-jian-ce-python-ku/" target="_blank">
+                    <a href="/2022/04/02/go-14-bian-cheng-mo-shi-qie-pian-jie-kou-shi-jian-yu-xing-neng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260924.jpg" class="responsive-img" alt="CMake 系列（十三）：检测 Python 库">
+                            <img src="/medias/featureimages/bing-20261011.jpg" class="responsive-img" alt="Go 系列（十四）：编程模式·切片、接口、时间与性能" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十三）：检测 Python 库</span>
+                            <span class="card-title">Go 系列（十四）：编程模式·切片、接口、时间与性能</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            可以使用 Python 工具来分析和操作程序的输出。然而，还有更强大的方法可以将解释语言（如 Python）与编译语言（如 C 或 C++）组合在一起使用。一种是扩展 Python，通过编译成共享库的 C 或 C++ 模块为 Python 
+                            
+在本篇文章中，我会介绍 Go 语言编程模式的一些基本技术和要点，这样可以让你更容易掌握 Go 语言编程。其中主要包括数组切片的一些小坑，还有接口编程，以及时间和程序运行性能相关的话题。
+Slice首先，我们先来讨论一下 Slice，中文翻
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-06-07
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-04-02
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -698,8 +709,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -709,32 +720,33 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/31/cmake-12-jian-ce-python-jie-shi-qi/" target="_blank">
+                    <a href="/2022/03/29/xing-neng-you-hua-08-gdb-diao-shi-li-qi/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="CMake 系列（十二）：检测 Python 解释器">
+                            <img src="/medias/featureimages/4.jpg" class="responsive-img" alt="性能优化系列（八）：gdb 调试利器" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十二）：检测 Python 解释器</span>
+                            <span class="card-title">性能优化系列（八）：gdb 调试利器</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            Python 是一种非常流行的语言。许多项目使用 Python 编写的工具来打包主程序和库，或者在配置或构建过程中使用 Python 脚本。在这些情况下，需要确保运行时对 Python 解释器的依赖也得到满足。本示例将展示如何检测和使用 P
+                            GDB 是一个由 GNU 开源组织发布的、UNIX/Linux 操作系统下的、基于命令行的、功能强大的程序调试工具。对于一名在 Linux 下工作的 C/C++ 程序员来说，gdb 是必不可少的工具。
+启动 gdb对 C/C++ 程序的调试
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-31
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-29
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/性能优化/" class="post-category" target="_blank">
+                                    性能优化
                                 </a>
                                 
                                 
@@ -745,8 +757,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/性能优化/" target="_blank">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -756,32 +768,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/24/cmake-11-chu-li-bian-yi-qi-xiang-guan-de-yuan-dai-ma/" target="_blank">
+                    <a href="/2022/03/28/go-13-fei-lei-xing-an-quan-zhi-zhen-yu-unsafe/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20260919.jpg" class="responsive-img" alt="CMake 系列（十一）：处理与编译器相关的源代码">
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="Go 系列（十三）：非类型安全指针与 unsafe" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十一）：处理与编译器相关的源代码</span>
+                            <span class="card-title">Go 系列（十三）：非类型安全指针与 unsafe</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            这个方法与前面的方法类似：我们将使用 CMake 来编译依赖于环境的条件源代码，本例中该依赖是编译器。为了可移植性，我们应尽量避免编写新代码，但遇到有依赖的情况也要去解决，特别是在使用历史代码或处理编译器相关工具（如 sanitizers）
+                            Golang 语言中的 unsafe 包中包含的操作会绕过 Golang 程序的类型安全检查，直接操作内存，从而达到提升性能的目的。导入 unsafe 包可能是不可移植的（non-portable，随着 Golang 的版本迭代可能会失效）
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-24
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-28
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -792,8 +804,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -803,34 +815,32 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/05/17/cmake-10-chu-li-ping-tai-xiang-guan-de-yuan-dai-ma/" target="_blank">
+                    <a href="/2022/03/23/go-12-go-guan-jian-zi-yu-goroutine-de-dan-sheng/" target="_blank">
                         <div class="card-image">
                             
                             
-                            <img src="/medias/featureimages/bing-20261007.jpg" class="responsive-img" alt="CMake 系列（十）：处理与平台相关的源代码">
+                            <img src="/medias/featureimages/bing-20261015.jpg" class="responsive-img" alt="Go 系列（十二）：go 关键字与 goroutine 的诞生" loading="lazy">
                             
-                            <span class="card-title">CMake 系列（十）：处理与平台相关的源代码</span>
+                            <span class="card-title">Go 系列（十二）：go 关键字与 goroutine 的诞生</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                            理想情况下，应该避免依赖于平台的源代码，但是有时我们没有选择，特别是当要求配置和编译不是自己编写的代码时。本示例中，将演示如何使用 CMake 根据操作系统编译源代码。
-
-提示：本示例包含一个 C++ 示例，在 CMake 3.5 或更高版
+                            在 Go 语言中，表达式 go f(x, y, z) 会启动一个新的 goroutine 运行函数 f(x, y, z)。函数 f，变量 x、y、z 的值是在原 goroutine 计算的，只有函数 f 的执行是在新的 goroutine 
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-05-17
+                                <i class="fa fa-clock-o fa-fw icon-date"></i>2022-03-23
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fa fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/CMake/" class="post-category" target="_blank">
-                                    CMake
+                                <a href="/categories/Go/" class="post-category" target="_blank">
+                                    Go
                                 </a>
                                 
                                 
@@ -841,8 +851,8 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/CMake/" target="_blank">
-                            <span class="chip bg-color">CMake</span>
+                        <a href="/tags/Go/" target="_blank">
+                            <span class="chip bg-color">Go</span>
                         </a>
                         
                     </div>
@@ -851,12 +861,22 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             </div>
             
         </div>
+        <!-- Infinite Scroll Sentinel -->
+        <div id="infinite-scroll-sentinel" style="height: 50px; text-align: center; margin: 20px 0; display: none;">
+            <div class="preloader-wrapper small active">
+                <div class="spinner-layer spinner-blue-only">
+                    <div class="spinner-circle-outer"></div>
+                    <div class="spinner-circle-inner"></div>
+                    <div class="spinner-left-circle"></div>
+                    <div class="spinner-right-circle"></div>
+                </div>
+            </div>
+        </div>
     </article>
 
-</main>
-
-
-<div class="container paging">
+    
+    <div id="pagination-container">
+    <div class="container paging">
     <div class="row">
         <div class="col s6 m4 l4">
             
@@ -867,7 +887,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">15 / 28</div>
+            <div class="center-align b-text-gray">15 / 40</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -880,6 +900,10 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
     </div>
 </div>
 
+    </div>
+    
+
+</main>
 
     <footer class="page-footer bg-color">
     <div class="container row center-align">
@@ -888,29 +912,13 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 
             
             &nbsp;<i class="fa fa-area-chart"></i>&nbsp;站点总字数:&nbsp;
-            <span class="white-color">567.2k</span>
+            <span class="white-color">914.7k</span>
             
 
             <br>
             <span id="sitetime"></span>
-
-            
-            
-            <br>
-            
-            <span id="busuanzi_container_site_pv" style='display:none'>
-                <i class="fa fa-heart-o"></i>
-                本站总访问量 <span id="busuanzi_value_site_pv" class="white-color"></span>
-            </span>
-            
-            
-            <span id="busuanzi_container_site_uv" style='display:none'>
-                人次,&nbsp;访客数 <span id="busuanzi_value_site_uv" class="white-color"></span> 人.
-            </span>
-            
-            
         </div>
-        <div class="col s12 m4 l4 social-link social-statis">
+        <div class="col s12 m4 l4 social-link ">
     <a href="https://github.com/wuhangchen" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fa fa-github"></i>
     </a>
@@ -941,14 +949,12 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
 <!-- 不蒜子计数初始值纠正 -->
 <script>
     $(document).ready(function () {
-
         var int = setInterval(fixCount, 50);
         var fixTries = 0;
         var pvcountOffset = 80000;
         var uvcountOffset = 20000;
 
         function fixCount() {
-            // 本地环境不加载不蒜子时避免无限轮询：最多等待 10 秒
             if (++fixTries > 200) {
                 clearInterval(int);
                 return;
@@ -958,7 +964,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
                 clearInterval(int);
             }
             if ($("#busuanzi_container_site_pv").css("display") != "none") {
-                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset); // 加上初始数据 
+                $("#busuanzi_value_site_uv").html(parseInt($("#busuanzi_value_site_uv").html()) + uvcountOffset);
                 clearInterval(int);
             }
         }
@@ -980,15 +986,7 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var todayHour = today.getHours();
         var todayMinute = today.getMinutes();
         var todaySecond = today.getSeconds();
-        /* Date.UTC() -- 返回date对象距世界标准时间(UTC)1970年1月1日午夜之间的毫秒数(时间戳)
-        year - 作为date对象的年份，为4位年份值
-        month - 0-11之间的整数，做为date对象的月份
-        day - 1-31之间的整数，做为date对象的天数
-        hours - 0(午夜24点)-23之间的整数，做为date对象的小时数
-        minutes - 0-59之间的整数，做为date对象的分钟数
-        seconds - 0-59之间的整数，做为date对象的秒数
-        microseconds - 0-999之间的整数，做为date对象的毫秒数 */
-        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00); //北京时间2018-2-13 00:00:00
+        var t1 = Date.UTC(2017, 09, 11, 00, 00, 00);
         var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
         var diff = t2 - t1;
         var diffYears = Math.floor(diff / years);
@@ -997,8 +995,110 @@ $('.bg-cover').css('background-image', 'url(/medias/featureimages/bing-20261011.
         var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
         var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
         document.getElementById("sitetime").innerHTML = "本站已运行 " + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
-    }/*因为建站时间还没有一年，就将之注释掉了。需要的可以取消*/
+    }
     siteTime();
+</script>
+
+<!-- Widget Lazy Loader Core -->
+<script>
+(function() {
+    window.WidgetLoader = {
+        registry: {},
+        register: function(type, initFn) {
+            this.registry[type] = initFn;
+        },
+        load: async function(el) {
+            const type = el.dataset.widget;
+            const config = JSON.parse(el.dataset.config);
+            const initFn = this.registry[type];
+            if (initFn) {
+                try {
+                    await initFn(el, config);
+                } catch (e) {
+                    console.error(`[WidgetLoader] Error loading widget "${type}":`, e);
+                }
+            } else {
+                console.warn(`[WidgetLoader] Widget type "${type}" is not registered.`);
+            }
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                window.WidgetLoader.load(el);
+                observer.unobserve(el);
+            }
+        });
+    }, { rootMargin: '100px' });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register Music
+        WidgetLoader.register('music', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new APlayer({
+                        container: el.querySelector('#aplayer'),
+                        fixed: config.theme.fixed === 'true',
+                        autoplay: config.theme.autoplay === 'true',
+                        theme: config.theme.theme,
+                        loop: config.theme.loop,
+                        order: config.theme.order,
+                        preload: config.theme.preload,
+                        volume: Number(config.theme.volume),
+                        listFolded: config.theme.listFolded === 'true',
+                        listMaxHeight: config.theme.listMaxHeight,
+                        audio: config.audios
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Register Video
+        WidgetLoader.register('video', (el, config) => {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = config.css;
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = config.js;
+                script.onload = () => {
+                    new DPlayer({
+                        container: el.querySelector('#dplayer'),
+                        autoplay: config.autoplay,
+                        theme: config.theme,
+                        loop: config.loop === 'true',
+                        lang: config.lang,
+                        preload: config.preload,
+                        volume: config.volume,
+                        video: {
+                            url: config.url,
+                            pic: config.pic,
+                            thumbnails: config.thumbnails
+                        }
+                    });
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+        });
+
+        // Observe widgets
+        document.querySelectorAll('.lazy-widget').forEach(w => observer.observe(w));
+    });
+})();
 </script>
 
 
@@ -1028,12 +1128,12 @@ $(function () {
 </div>
 
 
-    <script src="/libs/materialize/materialize.min.js"></script>
-    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
-    <script src="/libs/aos/aos.js"></script>
-    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
-    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-    <script src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js" defer></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js" defer></script>
+    <script src="/libs/aos/aos.js" defer></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js" defer></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js" defer></script>
+    <script src="/js/matery.js" defer></script>
 
     <script type="text/javascript"> var OriginTitile = document.title, st; document.addEventListener("visibilitychange", function () { document.hidden ? (document.title = "Σ(っ °Д °;)っ喔哟，崩溃啦！", clearTimeout(st)) : (document.title = "φ(゜▽゜*)♪咦，又好了！", st = setTimeout(function () { document.title = OriginTitile }, 3e3)) })
     </script>
@@ -1042,8 +1142,6 @@ $(function () {
 
 
 
-    
-    <script src="/libs/others/clicklove.js"></script>
     
 
     
@@ -1060,8 +1158,6 @@ $(function () {
     
 
     <!-- 雪花特效 -->
-    
-    <script type="text/javascript" src="/libs/others/snow.js"></script>
     
 
 </body>
